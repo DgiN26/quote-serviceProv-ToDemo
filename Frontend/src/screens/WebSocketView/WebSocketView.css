@@ -1,0 +1,143 @@
+.websocket-view {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.3s;
+    background-color: #ffffff;
+}
+
+.websocket-view.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2000;
+    border-radius: 0;
+}
+
+.ws-connect {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 16px;
+}
+
+.ws-status {
+    font-size: 16px;
+    color: #374151;
+}
+
+.ws-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.ws-portfolio-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.ws-indicator {
+    font-size: 14px;
+    color: #16a34a;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.ws-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.portfolio-card, .trades-card {
+    background-color: #f8fafc;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.portfolio-card h3, .trades-card h3 {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.capital-total {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.capital-details {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+.pnl {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.pnl.positive { color: #16a34a; }
+.pnl.negative { color: #dc2626; }
+
+.trades-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.trade-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.trade-symbol {
+    font-weight: 500;
+    color: #1e293b;
+    width: 60px;
+}
+
+.trade-type {
+    font-weight: 600;
+    width: 50px;
+    text-align: center;
+}
+
+.trade-type.long { color: #16a34a; }
+.trade-type.short { color: #dc2626; }
+
+.trade-pnl {
+    font-weight: 500;
+}
+
+.trade-pnl.positive { color: #16a34a; }
+.trade-pnl.negative { color: #dc2626; }
+
+.ws-stop {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}

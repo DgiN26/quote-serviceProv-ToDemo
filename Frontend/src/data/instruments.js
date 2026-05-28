@@ -1,0 +1,20 @@
+export default [
+    "GAZP", "NVTK", "ROSN", "TATN", "TATNP", "LKOH", "SNGS", "SGZH",
+    "SBER", "SBERP", "VTBR", "BSPB", "CBOM",
+    "GMKN", "CHMF", "NLMK", "MAGN", "RUAL", "PLZL", "POLY", "ALRS",
+    "SELG", "KMEZ", "RASP",
+    "IRAO", "HYDR", "OGKB", "MRKV", "MRKY", "MRKZ", "MSRS", "UPRO",
+    "MTSS", "AFKS", "MGNT",
+    "AFLT", "TRNFP", "NKSH", "FESH", "GTRK",
+    "PHOR", "AKRN", "NNSB", "KAZT",
+    "MVID", "ROLO", "BELU",
+    "KMAZ", "KROT",
+    "LSRG", "PIKK", "ETLN",
+    "DIOD",
+    "MOEX", "BANE", "BANEP", "BRZL", "BLNG", "ASSB", "ARSA", "DELI",
+    "EELT", "ENPG", "FEES", "GEMA", "INGR", "JNOS", "KBSB", "KOGK",
+    "KLSB", "KUZB", "LNZL", "LVHK", "MAGE", "MFGS", "MISB", "MSTT",
+    "MTLR", "NAUK", "NFAZ", "NSVZ", "PMSB", "RBCM", "RGSS", "RNFT",
+    "SMLT", "YNDX", "CNTL", "DZRD", "AMEZ", "AGRO", "APTK", "AVAN",
+    "NKNC"
+];

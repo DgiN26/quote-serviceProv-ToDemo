@@ -1,0 +1,18 @@
+clickhouse:
+  host: localhost
+  port: 8123
+  user: default
+  password: ""
+  db: trading_db
+  functions:
+    auto-install: true
+
+univers:
+  symbols: AFKS,SBER,VTBR
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.example.Univers: DEBUG

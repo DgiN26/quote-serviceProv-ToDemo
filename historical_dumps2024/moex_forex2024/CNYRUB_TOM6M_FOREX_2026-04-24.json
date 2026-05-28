@@ -1,0 +1,10 @@
+{
+  "symbol" : "CNYRUB_TOM6M",
+  "type" : "FOREX",
+  "date" : "2026-04-24",
+  "from_date" : "2024-04-22",
+  "till_date" : "2024-04-22",
+  "candles_count" : 2,
+  "candles" : [ [ 0.6254, 0.6254, 0.6254, 0.6254, 0, 10000000, "2024-04-22 12:59:00", "2024-04-22 12:59:59" ] ],
+  "columns" : [ "open", "close", "high", "low", "value", "volume", "begin", "end" ]
+}

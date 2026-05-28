@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: quote-service
+  config:
+    import: optional:file:.env[.properties]
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+    # Consumer configuration
+    consumer:
+      group-id: turtle-strategy-group
+      client-id: turtle-consumer-${random.uuid}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      properties:
+        session.timeout.ms: 60000
+        heartbeat.interval.ms: 20000
+        max.poll.interval.ms: 600000
+        partition.assignment.strategy: org.apache.kafka.clients.consumer.RangeAssignor
+        request.timeout.ms: 90000
+
+    # Producer configuration
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        batch.size: 131072
+        linger.ms: 5
+        max.in.flight.requests.per.connection: 5
+        compression.type: lz4
+        buffer.memory: 268435456
+      acks: 0
+
+finnhub:
+  api-key: ${FINNHUB_API_KEY:}
+  ws-url: wss://ws.finnhub.io
+  reconnect-delay-seconds: 5
+  max-reconnect-attempts: 10
+  heartbeat-interval-seconds: 30
+  proxy:
+    enabled: ${PROXY_ENABLED:false}
+    host: ${PROXY_HOST:squid}
+    port: ${PROXY_PORT:3128}
+
+finance-query:
+  url: http://localhost:8001
+
+server:
+  port: 8085
+
+dumps:
+  process-on-startup: ${DUMPS_PROCESS_ON_STARTUP:true}
+
+logging:
+  level:
+    com.example.quote_service: DEBUG
+    org.springframework.kafka: INFO

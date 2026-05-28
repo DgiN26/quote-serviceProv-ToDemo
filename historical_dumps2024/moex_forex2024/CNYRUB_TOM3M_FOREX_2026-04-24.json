@@ -1,0 +1,10 @@
+{
+  "symbol" : "CNYRUB_TOM3M",
+  "type" : "FOREX",
+  "date" : "2026-04-24",
+  "from_date" : "2024-11-14",
+  "till_date" : "2024-11-14",
+  "candles_count" : 2,
+  "candles" : [ [ 0.35828, 0.35828, 0.35828, 0.35828, 0, 100000, "2024-11-14 15:33:00", "2024-11-14 15:33:59" ] ],
+  "columns" : [ "open", "close", "high", "low", "value", "volume", "begin", "end" ]
+}

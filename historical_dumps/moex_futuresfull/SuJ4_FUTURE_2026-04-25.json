@@ -1,0 +1,10 @@
+{
+  "symbol" : "SuJ4",
+  "type" : "FUTURE",
+  "date" : "2026-04-25",
+  "from_date" : "2024-04-15",
+  "till_date" : "2024-04-15",
+  "candles_count" : 1,
+  "candles" : [ [ 60530.0, 60530.0, 60530.0, 60530.0, 0, 1, "2024-04-15 13:36:00", "2024-04-15 13:36:59" ] ],
+  "columns" : [ "open", "close", "high", "low", "value", "volume", "begin", "end" ]
+}

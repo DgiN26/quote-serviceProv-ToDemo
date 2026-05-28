@@ -1,0 +1,120 @@
+﻿version: '3.8'
+
+services:
+  # ClickHouse с поддержкой репликации (для production)
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    container_name: clickhouse
+    hostname: clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    ports:
+      - "${CLICKHOUSE_HTTP_PORT:-8123}:8123"   # HTTP API
+      - "${CLICKHOUSE_NATIVE_PORT:-9000}:9000" # Native protocol
+      - "${CLICKHOUSE_INTERSERVER_PORT:-9009}:9009" # Interserver HTTP
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+      - ./clickhouse-init:/docker-entrypoint-initdb.d
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-trading_db}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-default}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: ${CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT:-1}
+    networks:
+      - trading-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8123/ping"]
+      interval: ${HEALTHCHECK_INTERVAL:-10s}
+      timeout: ${HEALTHCHECK_TIMEOUT:-5s}
+      retries: ${HEALTHCHECK_RETRIES:-5}
+
+  # Сервис ingestion (загрузка дампов в ClickHouse)
+  ingestion:
+    build:
+      context: ./Backend/Ingestion
+      dockerfile: Dockerfile
+    container_name: ingestion-service
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    environment:
+      # Подключение к ClickHouse
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: ${CLICKHOUSE_HTTP_PORT:-8123}
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-trading_db}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-default}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      # Путь к дампам внутри контейнера
+      DUMPS_PATH: ${DUMPS_PATH:-/data/dumps}
+      # Режим работы: once (один раз и выход), continuous (постоянно), skip (пропустить)
+      INGESTION_MODE: ${INGESTION_MODE:-once}
+      # Логирование
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # Таймауты
+      INGESTION_TIMEOUT_SECONDS: ${INGESTION_TIMEOUT_SECONDS:-3600}
+      BATCH_SIZE: ${BATCH_SIZE:-1000}
+    volumes:
+      - ${HISTORICAL_DUMPS_PATH:-./historical_dumps}:/data/dumps:ro
+      - ./Backend/Ingestion/config:/app/config:ro
+    networks:
+      - trading-net
+    restart: "${INGESTION_RESTART:-no}"
+
+  # Web-интерфейс для ClickHouse - Tabix
+  clickhouse-ui:
+    image: spoonest/clickhouse-tabix-web:latest
+    container_name: clickhouse-ui
+    depends_on:
+      - clickhouse
+    environment:
+      CH_HOST: clickhouse
+      CH_PORT: ${CLICKHOUSE_HTTP_PORT:-8123}
+      CH_DB: ${CLICKHOUSE_DB:-trading_db}
+      CH_USER: ${CLICKHOUSE_USER:-default}
+      CH_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    ports:
+      - "${CLICKHOUSE_UI_PORT:-8081}:80"
+    networks:
+      - trading-net
+    restart: unless-stopped
+    profiles:
+      - ui
+      - full
+
+  # (Опционально) Альтернативный UI - ClickHouse Playground
+  clickhouse-play:
+    image: clickhouse/clickhouse-server:24.8
+    container_name: clickhouse-play
+    ports:
+      - "${CLICKHOUSE_PLAY_PORT:-8082}:8080"
+    environment:
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: ${CLICKHOUSE_HTTP_PORT:-8123}
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-trading_db}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-default}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    command: >
+      bash -c "clickhouse server --http-port=8080 --http-server-default-path=play"
+    networks:
+      - trading-net
+    restart: unless-stopped
+    profiles:
+      - ui
+      - full
+
+networks:
+  trading-net:
+    driver: bridge
+    name: ${NETWORK_NAME:-trading-net}
+
+volumes:
+  clickhouse_data:
+    name: ${CLICKHOUSE_DATA_VOLUME:-clickhouse_data}
+    driver: local
+  clickhouse_logs:
+    name: ${CLICKHOUSE_LOGS_VOLUME:-clickhouse_logs}
+    driver: local

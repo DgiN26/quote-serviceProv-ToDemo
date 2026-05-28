@@ -1,0 +1,32 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.modal-content {
+    padding: 60px 16px 16px 16px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.modal-back {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #2563eb;
+    padding: 8px;
+}
+
+.modal-back:hover {
+    color: #1d4ed8;
+}

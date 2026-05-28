@@ -1,0 +1,360 @@
+{
+  "userId": "google_play_user_123456",
+  "strategy": "UNIVERS",
+  "instruments": ["SBER", "GAZP", "LKOH", "ROSN", "VTBR", "TATN", "NVTK", "PLZL", "MGNT", "MOEX",
+                      "CHMF", "GMKN", "MTSS", "SNGS", "TATNP", "YNDX", "AFKS", "ALRS", "BANE", "DSKY",
+          "FEES", "FIVE", "HYDR", "IRAO", "MAGN", "MFON", "MVID", "NLMK", "PHOR", "PIKK",
+           "POLY", "RASP", "RUAL", "SBERP", "SELG", "SGZH", "SIBN", "SMLT", "TRNFP", "UPRO",
+            "AFLT", "AGRO", "AKRN", "AMEZ", "APTK", "ARSA", "ASSB", "AVAN", "BANEP", "BELU",
+           "BLNG", "BRZL", "BSPB", "BURY", "CBOM", "CHEP", "CHKZ", "CMMT", "CNTL", "COLC",
+           "DASB", "DELI", "DIOD", "DIXY", "DNEP", "DZRD", "EELT", "ELTZ", "ENPG", "EPGL",
+          "ESMO", "ETLN", "FESH", "FINT", "FORT", "FRZA", "FUEL", "GAZC", "GEMA", "GLTR",
+         "GTRK", "GTSS", "HALS", "HRUS", "HSPB", "HSTC", "IGST", "INAR", "INGR", "INTP",
+           "ISKJ", "JNOS", "KAZT", "KBSB", "KBTK", "KDSB", "KLSB", "KLZC", "KMAZ", "KMEZ",
+          "KOGK", "KRKN", "KROT", "KUZB", "LIFE", "LNZL", "LPSB", "LSRG", "LVHK", "MAGE",
+         "MBNK", "MFGS", "MGTS", "MISB", "MRKZ", "MRKV", "MRSB", "MRKY", "MSRS", "MSTT",
+         "MTLR", "NAUK", "NFAZ", "NKNC", "NKSH", "NNSB", "NSVZ", "OGKB", "PMSB", "PRMB",
+           "RBCM", "RGSS", "RNFT", "ROLO"],
+  "from_date": "2024-04-14",
+  "till_date": "2026-04-15",
+  "parameters": {
+    
+    "strategies": {
+      
+      "stochastic": {
+        "enabled": false,
+        "oscelytor": {
+          "k_period": 14,
+          "d_period": 3,
+          "slow_percent": 3,
+          "oversold": 20.0,
+          "overbought": 80.0,
+          "smoothing_type": "SMA"
+        },
+        "trend": {
+          "enabled": true,
+          "trend_period": 4,
+          "trend_smoothing": "SMA"
+        },
+        "lc": {
+          "enabled": true,
+          "divergence_lookback": 20,
+          "hidden_divergence": false
+        },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "lc",
+          "second": "oscelytor",
+          "third": "trend"
+        },
+        "trend_filter": {
+          "enabled": true,
+          "bullish": "LONG_ONLY",
+          "bearish": "SHORT_ONLY",
+          "neutral": "BOTH"
+        }
+      },
+      
+      "rsi": {
+        "enabled": true,
+        "oscelytor": {
+          "rsi_period": 14,
+          "oversold": 30.0,
+          "overbought": 70.0,
+          "ma_period": 200
+        },
+        "trend": {
+          "enabled": true,
+          "trend_ma_period": 200
+        },
+        "lc": {
+          "enabled": true,
+          "divergence_lookback": 20,
+          "enable_divergence_signals": true,
+          "enable_zone_signals": true,
+          "enable_center_cross": true,
+          "filter_by_trend": true
+        },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "lc",
+          "second": "oscelytor",
+          "third": "trend"
+        },
+        "trend_filter": {
+          "enabled": true,
+          "bullish": "LONG_ONLY",
+          "bearish": "SHORT_ONLY",
+          "neutral": "BOTH"
+        }
+      },
+      
+      "macd": {
+        "enabled": false,
+        "oscelytor": {
+          "fast_period": 12,
+          "slow_period": 26,
+          "signal_period": 9
+        },
+        "trend": {
+          "enabled": true,
+          "trend_period": 4
+        },
+        "lc": {
+          "enabled": true,
+          "divergence_lookback": 20
+        },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "lc",
+          "second": "oscelytor",
+          "third": "trend"
+        },
+        "trend_filter": {
+          "enabled": true,
+          "bullish": "LONG_ONLY",
+          "bearish": "SHORT_ONLY",
+          "neutral": "BOTH"
+        }
+      },
+      
+      "bollinger": {
+        "enabled": false,
+        "oscelytor": {
+          "bb_period": 20,
+          "bb_k": 2.0,
+          "atr_period": 14
+        },
+        "trend": { "enabled": false },
+        "lc": { "enabled": false },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "oscelytor",
+          "second": "none",
+          "third": "none"
+        },
+        "trend_filter": { "enabled": false }
+      },
+      
+      "keltner": {
+        "enabled": false,
+        "oscelytor": {
+          "kc_period": 20,
+          "kc_multiplier": 1.5,
+          "atr_period": 20
+        },
+        "trend": { "enabled": false },
+        "lc": { "enabled": false },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "oscelytor",
+          "second": "none",
+          "third": "none"
+        },
+        "trend_filter": { "enabled": false }
+      },
+      
+      "ma_cross": {
+        "enabled": false,
+        "oscelytor": {
+          "fast_period": 10,
+          "slow_period": 40
+        },
+        "trend": { "enabled": false },
+        "lc": {
+          "enabled": true,
+          "cross_threshold_percent": 1.0
+        },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "lc",
+          "second": "none",
+          "third": "none"
+        },
+        "trend_filter": { "enabled": false }
+      },
+      
+      "elliott": {
+        "enabled": false,
+        "oscelytor": {
+          "min_wave_lookback": 5,
+          "max_wave_lookback": 200,
+          "min_extreme_deviation": 0.01,
+          "min_wave_amplitude": 0.02
+        },
+        "trend": { "enabled": false },
+        "lc": {
+          "enabled": true
+        },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "lc",
+          "second": "none",
+          "third": "none"
+        },
+        "trend_filter": { "enabled": false }
+      },
+      
+      "adx": {
+        "enabled": false,
+        "oscelytor": {
+          "adx_period": 14,
+          "trend_strong": 25.0,
+          "trend_weak": 20.0
+        },
+        "trend": { "enabled": false },
+        "lc": { "enabled": false },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "oscelytor",
+          "second": "none",
+          "third": "none"
+        },
+        "trend_filter": { "enabled": false }
+      },
+      
+      "ichimoku": {
+        "enabled": false,
+        "oscelytor": {
+          "tenkan_period": 9,
+          "kijun_period": 26,
+          "senkou_b_period": 52,
+          "shift": 26
+        },
+        "trend": { "enabled": false },
+        "lc": {
+          "enabled": true
+        },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "oscelytor",
+          "second": "lc",
+          "third": "none"
+        },
+        "trend_filter": { "enabled": false }
+      },
+      
+      "turtle": {
+        "enabled": false,
+        "oscelytor": {
+          "system1_entry": 20,
+          "system1_exit": 10,
+          "system2_entry": 55,
+          "system2_exit": 20,
+          "use_system1": true,
+          "use_system2": true
+        },
+        "trend": { "enabled": false },
+        "lc": { "enabled": false },
+        "money_management": {
+          "initial_capital": 1000000,
+          "position_size_percent": 5.0,
+          "stop_loss_percent": 5.0,
+          "max_holding_days": 0
+        },
+        "entry": {
+          "entry_at_first_minute": true,
+          "entry_hour": 10,
+          "entry_minute": 0
+        },
+        "signal_priority": {
+          "first": "oscelytor",
+          "second": "none",
+          "third": "none"
+        },
+        "trend_filter": { "enabled": false }
+      }
+      
+    }
+  }
+}

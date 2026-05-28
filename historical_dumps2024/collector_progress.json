@@ -1,0 +1,3648 @@
+[ {
+  "symbol" : "GBPUSD_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:05:52.7652561"
+}, {
+  "symbol" : "TJSRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:09:54.9443996"
+}, {
+  "symbol" : "GBPU6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:16:25.763887"
+}, {
+  "symbol" : "GBPU4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:38:28.2102181"
+}, {
+  "symbol" : "NKNC",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 91064,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T13:05:48.6697002"
+}, {
+  "symbol" : "LNZL",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 65157,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T11:12:16.5977091"
+}, {
+  "symbol" : "HSPB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:00:57.0905475"
+}, {
+  "symbol" : "TTM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 22428,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:44:34.026098"
+}, {
+  "symbol" : "SBERP",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T03:42:38.1948303"
+}, {
+  "symbol" : "GBPRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:02:56.2555902"
+}, {
+  "symbol" : "ISKJ",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:38:26.4682877"
+}, {
+  "symbol" : "NNSB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 11547,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T13:18:18.0721191"
+}, {
+  "symbol" : "RNFT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 157500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:02:37.5844437"
+}, {
+  "symbol" : "GTSS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T08:42:17.7363224"
+}, {
+  "symbol" : "LVHK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 39296,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T11:31:11.6106358"
+}, {
+  "symbol" : "TTM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:21.1909968"
+}, {
+  "symbol" : "GBPRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:03:06.8483559"
+}, {
+  "symbol" : "TTM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 11566,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:30:08.2956067"
+}, {
+  "symbol" : "SBM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:43:26.6800402"
+}, {
+  "symbol" : "SBM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:29:00.7751686"
+}, {
+  "symbol" : "SAK4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 159,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:43:47.6488256"
+}, {
+  "symbol" : "SFU6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:56:55.6609267"
+}, {
+  "symbol" : "INAR",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:19:39.0427003"
+}, {
+  "symbol" : "SFU4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 64680,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:47:37.7290734"
+}, {
+  "symbol" : "SFU5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 15968,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:34:44.6519879"
+}, {
+  "symbol" : "UZSRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:02:18.9897042"
+}, {
+  "symbol" : "SBERF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 80788,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:24:57.349621"
+}, {
+  "symbol" : "GBPUSD_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:05:46.150068"
+}, {
+  "symbol" : "CNTL",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 70666,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:18:51.4640408"
+}, {
+  "symbol" : "SAK5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 2716,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:29:23.7915682"
+}, {
+  "symbol" : "SBM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:23.8762736"
+}, {
+  "symbol" : "SAK6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:45.0945229"
+}, {
+  "symbol" : "IBM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:57:22.1689248"
+}, {
+  "symbol" : "ENPG",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158418,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:21:07.4179515"
+}, {
+  "symbol" : "IBM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:04.2051893"
+}, {
+  "symbol" : "IBM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:35:22.7053135"
+}, {
+  "symbol" : "UZSRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 1289,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:02:12.6931126"
+}, {
+  "symbol" : "USDINR_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:06:12.8686778"
+}, {
+  "symbol" : "MXM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:50:42.8594761"
+}, {
+  "symbol" : "SAN6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:50.2479892"
+}, {
+  "symbol" : "TBM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:56:11.557187"
+}, {
+  "symbol" : "TBM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29634,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:33:45.4081333"
+}, {
+  "symbol" : "SAN4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 653,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:43:52.7926051"
+}, {
+  "symbol" : "TBM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:46:50.4319802"
+}, {
+  "symbol" : "AFKS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:56:22.4187233"
+}, {
+  "symbol" : "SAN5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 206,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:29:31.2670825"
+}, {
+  "symbol" : "MXM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29470,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:39:50.3757194"
+}, {
+  "symbol" : "MXM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 40739,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:25:46.869392"
+}, {
+  "symbol" : "TRYRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:10:14.1982694"
+}, {
+  "symbol" : "S1M5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:34:58.6575121"
+}, {
+  "symbol" : "CADM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:24:16.2488867"
+}, {
+  "symbol" : "HALS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T08:48:30.9674126"
+}, {
+  "symbol" : "MFGS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 11060,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T11:50:03.2218725"
+}, {
+  "symbol" : "CADM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:16:42.4851891"
+}, {
+  "symbol" : "S1M6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:57:08.9518601"
+}, {
+  "symbol" : "S1M4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:47:51.4451679"
+}, {
+  "symbol" : "CADM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:38:53.2786588"
+}, {
+  "symbol" : "XAUCNY_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:15:55.7138842"
+}, {
+  "symbol" : "EURUSD_TOM1W",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:15:47.8340277"
+}, {
+  "symbol" : "TJSRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 32,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:02:26.6995047"
+}, {
+  "symbol" : "KLZC",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:22:14.6583282"
+}, {
+  "symbol" : "GLDRUB_TOM1W",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:12:14.7453426"
+}, {
+  "symbol" : "TJSRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 30,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:02:33.4696942"
+}, {
+  "symbol" : "AFLT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:26:26.4443351"
+}, {
+  "symbol" : "GLDRUB_TOM1M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:06:33.3021536"
+}, {
+  "symbol" : "KGSRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:09:37.092756"
+}, {
+  "symbol" : "CNYINR_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:15:24.9386393"
+}, {
+  "symbol" : "NGJ5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 39319,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:29:16.8787116"
+}, {
+  "symbol" : "OJM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:17.1635324"
+}, {
+  "symbol" : "NGJ6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:38.8491225"
+}, {
+  "symbol" : "GBPCNY_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:14:59.1990374"
+}, {
+  "symbol" : "MGM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 17684,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:45:32.3103021"
+}, {
+  "symbol" : "OJM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:28:51.21217"
+}, {
+  "symbol" : "MGM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 12425,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:31:23.5717131"
+}, {
+  "symbol" : "OJM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:43:16.0130304"
+}, {
+  "symbol" : "NGJ4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 5296,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:43:41.3230398"
+}, {
+  "symbol" : "MGM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:59.1417547"
+}, {
+  "symbol" : "SFZ5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 4772,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:34:52.5194614"
+}, {
+  "symbol" : "SFZ6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:57:02.9547337"
+}, {
+  "symbol" : "SFZ4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 78440,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:47:45.6169736"
+}, {
+  "symbol" : "CHKZ",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 11376,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:06:24.74799"
+}, {
+  "symbol" : "GNM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:37:06.4310728"
+}, {
+  "symbol" : "GNM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:49:04.2260235"
+}, {
+  "symbol" : "GNM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:24.9652371"
+}, {
+  "symbol" : "AEDRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:06:39.2339671"
+}, {
+  "symbol" : "HSTC",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:07:08.8357712"
+}, {
+  "symbol" : "MVID",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 157500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:58:48.4728998"
+}, {
+  "symbol" : "CHMF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:18:53.1522481"
+}, {
+  "symbol" : "SNGS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158477,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:37:36.481811"
+}, {
+  "symbol" : "TRYM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:17:09.4565337"
+}, {
+  "symbol" : "JPYM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:38:34.0154343"
+}, {
+  "symbol" : "JPYM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:24:04.6402409"
+}, {
+  "symbol" : "TRYM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:39:27.3935747"
+}, {
+  "symbol" : "JPYM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:16:31.3266625"
+}, {
+  "symbol" : "SGZH",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T03:55:12.0341498"
+}, {
+  "symbol" : "TRYM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:24:31.9740081"
+}, {
+  "symbol" : "UZSRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:10:28.8600465"
+}, {
+  "symbol" : "ROLO",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 140098,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:08:59.2087813"
+}, {
+  "symbol" : "TRYRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 91,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:02:04.3034809"
+}, {
+  "symbol" : "XAUUSD_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:06:20.6057618"
+}, {
+  "symbol" : "EURKZT_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:14:40.1391212"
+}, {
+  "symbol" : "UCM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:16:19.6863721"
+}, {
+  "symbol" : "UCM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 20662,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:23:58.7062586"
+}, {
+  "symbol" : "GAZPF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 78655,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:25:08.9579641"
+}, {
+  "symbol" : "CHM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:36.7210947"
+}, {
+  "symbol" : "TRYRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 25118,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:01:53.5860379"
+}, {
+  "symbol" : "CHM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 8530,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:30:51.1336578"
+}, {
+  "symbol" : "UCM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 12378,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:38:22.4575455"
+}, {
+  "symbol" : "CHM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 14395,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:44:53.5025661"
+}, {
+  "symbol" : "CHFRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:07:08.7701777"
+}, {
+  "symbol" : "CNYRUB_TOM6M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 2,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:04:55.7396179"
+}, {
+  "symbol" : "SOM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 15907,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:31:50.5607386"
+}, {
+  "symbol" : "KCM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:11.6922181"
+}, {
+  "symbol" : "KCM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:28:34.8099404"
+}, {
+  "symbol" : "SOM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:17.6220115"
+}, {
+  "symbol" : "MGNT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:06:23.0665853"
+}, {
+  "symbol" : "SOM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 14933,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:45:52.1110898"
+}, {
+  "symbol" : "WUM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 10133,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:47:23.733866"
+}, {
+  "symbol" : "WUM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 32058,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:34:29.8423198"
+}, {
+  "symbol" : "MISB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 22377,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:02:30.8693505"
+}, {
+  "symbol" : "WUM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:56:41.4161925"
+}, {
+  "symbol" : "FRZA",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T08:04:56.0733842"
+}, {
+  "symbol" : "CNYRUB_TOM9M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:11:14.1034963"
+}, {
+  "symbol" : "LDM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:49:17.1801011"
+}, {
+  "symbol" : "BTJ6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:00.7475802"
+}, {
+  "symbol" : "RNM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 20250,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:29:50.2594911"
+}, {
+  "symbol" : "BTJ5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:36:17.834677"
+}, {
+  "symbol" : "KZTRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 76827,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:00:27.0081109"
+}, {
+  "symbol" : "BTJ4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:38.5893316"
+}, {
+  "symbol" : "RNM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 830,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:08.9487613"
+}, {
+  "symbol" : "RNM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 26450,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:44:18.1903017"
+}, {
+  "symbol" : "GMKN",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:25:08.7991508"
+}, {
+  "symbol" : "RASP",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 154212,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T03:30:04.8676272"
+}, {
+  "symbol" : "FORT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:58:41.3274657"
+}, {
+  "symbol" : "KZTRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 1520,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:00:36.2462255"
+}, {
+  "symbol" : "INGR",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 12652,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:25:56.8581123"
+}, {
+  "symbol" : "NKSH",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 31380,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T13:12:01.1842882"
+}, {
+  "symbol" : "KCM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:42:54.4078672"
+}, {
+  "symbol" : "AGRO",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 99938,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:32:41.543611"
+}, {
+  "symbol" : "USDKGS_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:13:46.1638703"
+}, {
+  "symbol" : "SNM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:12.3365028"
+}, {
+  "symbol" : "BTK6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:57:55.4969128"
+}, {
+  "symbol" : "BTK5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:36:07.2724343"
+}, {
+  "symbol" : "USDCNY_TOM1M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:15:39.1695826"
+}, {
+  "symbol" : "BTK4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:33.0627152"
+}, {
+  "symbol" : "SNM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 27106,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:45:46.4992318"
+}, {
+  "symbol" : "MEM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 18008,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:30:40.4885094"
+}, {
+  "symbol" : "SIBN",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 157500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:01:28.4683441"
+}, {
+  "symbol" : "MEM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:31.5351973"
+}, {
+  "symbol" : "SNM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 17641,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:31:42.8869467"
+}, {
+  "symbol" : "HRUS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T08:54:43.3426341"
+}, {
+  "symbol" : "OGKB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 155372,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T13:30:58.1439087"
+}, {
+  "symbol" : "AZNRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:06:52.5249377"
+}, {
+  "symbol" : "X5M4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:46:38.2889265"
+}, {
+  "symbol" : "EHK4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:49.5161639"
+}, {
+  "symbol" : "EHK5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:36:43.7694991"
+}, {
+  "symbol" : "X5M5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 18694,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:33:29.7479986"
+}, {
+  "symbol" : "X5M6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:59.8998465"
+}, {
+  "symbol" : "EHK6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:13.3444418"
+}, {
+  "symbol" : "BELU",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 155500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T05:22:45.3404131"
+}, {
+  "symbol" : "S1U5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:35:12.9617584"
+}, {
+  "symbol" : "S1U6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:57:15.2319334"
+}, {
+  "symbol" : "VBM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:44:25.6287597"
+}, {
+  "symbol" : "S1U4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:47:57.4551259"
+}, {
+  "symbol" : "MFON",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:52:33.465026"
+}, {
+  "symbol" : "VBM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 31774,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:29:57.5528275"
+}, {
+  "symbol" : "VBM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:14.3610441"
+}, {
+  "symbol" : "RMM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:51:13.200294"
+}, {
+  "symbol" : "LDM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:35.5817867"
+}, {
+  "symbol" : "LDM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:37:23.4283725"
+}, {
+  "symbol" : "NGM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 31480,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:41:37.0182158"
+}, {
+  "symbol" : "RMM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 27682,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:40:23.9850902"
+}, {
+  "symbol" : "NGM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 19912,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:27:36.1346399"
+}, {
+  "symbol" : "RMM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 25962,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:26:24.2013565"
+}, {
+  "symbol" : "NGM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:52:22.2761764"
+}, {
+  "symbol" : "PLDRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 27020,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:13:07.1274354"
+}, {
+  "symbol" : "PMSB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 96252,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T13:37:16.0329475"
+}, {
+  "symbol" : "KRKN",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 4035,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:47:19.8795355"
+}, {
+  "symbol" : "AEDRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:01:45.110904"
+}, {
+  "symbol" : "W4M4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 10198,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:42:40.4481519"
+}, {
+  "symbol" : "LTM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:49:27.6536345"
+}, {
+  "symbol" : "PLDRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:13:16.1860449"
+}, {
+  "symbol" : "EHJ4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:55.8981989"
+}, {
+  "symbol" : "W4M5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 779,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:28:22.4615318"
+}, {
+  "symbol" : "EHJ5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:36:58.3421271"
+}, {
+  "symbol" : "W4M6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:00.4532107"
+}, {
+  "symbol" : "EHJ6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:19.9905215"
+}, {
+  "symbol" : "LTM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:47.1432958"
+}, {
+  "symbol" : "AEDRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:01:37.7637294"
+}, {
+  "symbol" : "LTM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:37:35.8107995"
+}, {
+  "symbol" : "USDCNY_TOM1W",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:15:31.3170372"
+}, {
+  "symbol" : "KMAZ",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 155337,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:28:36.9256612"
+}, {
+  "symbol" : "DIOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 40360,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:43:52.103031"
+}, {
+  "symbol" : "DXM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 9722,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:40:59.8278853"
+}, {
+  "symbol" : "MEM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 24808,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:44:47.796904"
+}, {
+  "symbol" : "DXM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 15861,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:27:04.9904469"
+}, {
+  "symbol" : "PIKK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158480,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T03:17:36.2398035"
+}, {
+  "symbol" : "DXM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:51:51.8647217"
+}, {
+  "symbol" : "KZTRUB_FWD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:16:18.8034074"
+}, {
+  "symbol" : "SMLT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:07:41.9165817"
+}, {
+  "symbol" : "BTM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:57:49.5639674"
+}, {
+  "symbol" : "BTM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:35:57.0803534"
+}, {
+  "symbol" : "BTM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:28.1057432"
+}, {
+  "symbol" : "MTLR",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:47:01.501902"
+}, {
+  "symbol" : "GKM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:44:58.7822337"
+}, {
+  "symbol" : "MTM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 19354,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:46:06.6170551"
+}, {
+  "symbol" : "EHM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:44.5153959"
+}, {
+  "symbol" : "KDSB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:09:40.7776823"
+}, {
+  "symbol" : "MTM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 13946,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:32:39.8435208"
+}, {
+  "symbol" : "EHM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:36:32.7124422"
+}, {
+  "symbol" : "GKM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:42.1969505"
+}, {
+  "symbol" : "EHM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:07.7619711"
+}, {
+  "symbol" : "ELTZ",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:14:51.1761193"
+}, {
+  "symbol" : "GKM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 31264,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:30:58.4279392"
+}, {
+  "symbol" : "KZTRUB_TOM3M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:11:47.9403213"
+}, {
+  "symbol" : "MAGE",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 37697,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T11:37:26.1160887"
+}, {
+  "symbol" : "CNYRUB_FWD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:16:12.859654"
+}, {
+  "symbol" : "SLVRUBF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:24:48.8564098"
+}, {
+  "symbol" : "MTM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:29.5204973"
+}, {
+  "symbol" : "EURGBP_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:05:59.3118806"
+}, {
+  "symbol" : "MAGN",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:46:22.174166"
+}, {
+  "symbol" : "PHM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 13421,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:46:13.1530665"
+}, {
+  "symbol" : "CNYRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:59:47.2635195"
+}, {
+  "symbol" : "KZTRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:09:45.6032033"
+}, {
+  "symbol" : "PIM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 25264,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:33:04.0996841"
+}, {
+  "symbol" : "PIM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 19275,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:46:19.1395749"
+}, {
+  "symbol" : "PIM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:41.2763127"
+}, {
+  "symbol" : "DZRD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 20825,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:02:28.1343557"
+}, {
+  "symbol" : "KOGK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 2631,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:41:07.5780549"
+}, {
+  "symbol" : "GLDRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 155163,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:03:47.411295"
+}, {
+  "symbol" : "GLDRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:04:05.8736368"
+}, {
+  "symbol" : "CEM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:52:27.4187389"
+}, {
+  "symbol" : "CEM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 5418,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:27:41.898412"
+}, {
+  "symbol" : "CEM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:41:44.4166758"
+}, {
+  "symbol" : "IBU6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:57:29.6485084"
+}, {
+  "symbol" : "IBU4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:10.0780177"
+}, {
+  "symbol" : "IBU5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:35:32.7582249"
+}, {
+  "symbol" : "HYDR",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158398,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:33:49.5775483"
+}, {
+  "symbol" : "ROSN",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T00:35:08.0297961"
+}, {
+  "symbol" : "TATN",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T00:47:37.8162442"
+}, {
+  "symbol" : "GNU5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:37:13.5507176"
+}, {
+  "symbol" : "GNU4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:49:10.7654441"
+}, {
+  "symbol" : "RUAL",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T03:36:21.1972693"
+}, {
+  "symbol" : "GNU6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:29.8716614"
+}, {
+  "symbol" : "FEES",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158159,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:21:24.1013104"
+}, {
+  "symbol" : "CCJ6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:30.5510075"
+}, {
+  "symbol" : "CCJ5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:29:09.7189273"
+}, {
+  "symbol" : "AZNRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:01:21.5028151"
+}, {
+  "symbol" : "CCJ4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:43:34.847413"
+}, {
+  "symbol" : "FUEL",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T08:11:09.080648"
+}, {
+  "symbol" : "EURTRY_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:14:53.6597856"
+}, {
+  "symbol" : "AZNRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:01:31.0980073"
+}, {
+  "symbol" : "COPPER6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:52:54.6179859"
+}, {
+  "symbol" : "COPPER5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:28:16.6668105"
+}, {
+  "symbol" : "DELI",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 153820,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:37:41.8129519"
+}, {
+  "symbol" : "GAZC",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T08:17:19.622672"
+}, {
+  "symbol" : "PHM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:36.0979488"
+}, {
+  "symbol" : "PHM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 12539,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:32:53.2864498"
+}, {
+  "symbol" : "COPPER4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:42:33.1592932"
+}, {
+  "symbol" : "EURRUBF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 144951,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:19:48.028877"
+}, {
+  "symbol" : "KROT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 66923,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:53:34.4562394"
+}, {
+  "symbol" : "CNYRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 155943,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:59:35.9384053"
+}, {
+  "symbol" : "USDBYN_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:13:39.4306385"
+}, {
+  "symbol" : "GAZP",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T00:22:38.3034613"
+}, {
+  "symbol" : "KMEZ",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29435,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:34:56.9231124"
+}, {
+  "symbol" : "GBPRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:07:17.0173178"
+}, {
+  "symbol" : "XAURUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:16:04.2032824"
+}, {
+  "symbol" : "MGTS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 16772,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T11:56:16.3945699"
+}, {
+  "symbol" : "USDAMD_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 223,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:13:23.872283"
+}, {
+  "symbol" : "EURCNY_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:14:34.1036577"
+}, {
+  "symbol" : "BURY",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T05:47:43.776888"
+}, {
+  "symbol" : "KBSB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 23417,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:57:14.0303071"
+}, {
+  "symbol" : "BRM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:51:59.4483805"
+}, {
+  "symbol" : "BRM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 18193,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:27:11.0158808"
+}, {
+  "symbol" : "BRM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 21930,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:41:11.0341325"
+}, {
+  "symbol" : "EURCNY_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:05:40.4148098"
+}, {
+  "symbol" : "CNYRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:59:41.9729061"
+}, {
+  "symbol" : "LDU4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:49:22.1623047"
+}, {
+  "symbol" : "USDRUBF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 146453,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:23:43.6196589"
+}, {
+  "symbol" : "NCM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:42:12.2627603"
+}, {
+  "symbol" : "NCM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 1586,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:28:02.3005561"
+}, {
+  "symbol" : "NCM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:52:43.7596223"
+}, {
+  "symbol" : "LDU6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:41.4765621"
+}, {
+  "symbol" : "JPYCNY_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:15:17.5079778"
+}, {
+  "symbol" : "LDU5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:37:29.0739951"
+}, {
+  "symbol" : "LSRG",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 151295,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T11:24:55.737568"
+}, {
+  "symbol" : "KGSRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 3702,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:02:39.025257"
+}, {
+  "symbol" : "FINT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:52:28.6151424"
+}, {
+  "symbol" : "KGSRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:02:44.6249717"
+}, {
+  "symbol" : "MRKZ",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 117434,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:08:51.41669"
+}, {
+  "symbol" : "MOEX",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:12:38.8100701"
+}, {
+  "symbol" : "MRKV",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 111777,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:15:11.7097443"
+}, {
+  "symbol" : "CCM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:06.0092184"
+}, {
+  "symbol" : "MRKY",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 93799,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:27:45.8994383"
+}, {
+  "symbol" : "CCM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:28:28.0220796"
+}, {
+  "symbol" : "CCM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:42:46.8383133"
+}, {
+  "symbol" : "YDM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 30434,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:33:20.5270403"
+}, {
+  "symbol" : "YDM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:46:31.947397"
+}, {
+  "symbol" : "YDM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:54.4742433"
+}, {
+  "symbol" : "PHOR",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158466,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T03:11:20.1354531"
+}, {
+  "symbol" : "AMEZ",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 113057,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:45:10.5218698"
+}, {
+  "symbol" : "GLTR",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 81000,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T08:29:50.1564783"
+}, {
+  "symbol" : "EELT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 94071,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:08:39.7504138"
+}, {
+  "symbol" : "N2M5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 7149,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:26:49.7034139"
+}, {
+  "symbol" : "SZM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 43908,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:34:14.8499024"
+}, {
+  "symbol" : "SZM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 15148,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:47:12.8262702"
+}, {
+  "symbol" : "N2M6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:51:38.2757248"
+}, {
+  "symbol" : "JNOS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 13060,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:44:44.1861547"
+}, {
+  "symbol" : "PLZL",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 157000,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:00:07.8055224"
+}, {
+  "symbol" : "N2M4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 2379,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:40:45.746349"
+}, {
+  "symbol" : "SZM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:56:28.6970269"
+}, {
+  "symbol" : "CHFM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:24:10.7123111"
+}, {
+  "symbol" : "CHFM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:38:43.7615015"
+}, {
+  "symbol" : "CHFM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:16:36.5038179"
+}, {
+  "symbol" : "NVTK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T00:53:52.5352099"
+}, {
+  "symbol" : "BSPB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158490,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T05:41:27.9419285"
+}, {
+  "symbol" : "DSKY",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:15:09.496183"
+}, {
+  "symbol" : "ASSB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 35286,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T05:03:47.4618352"
+}, {
+  "symbol" : "ARSA",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 31456,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:57:36.4609159"
+}, {
+  "symbol" : "LTU4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:49:32.8964218"
+}, {
+  "symbol" : "RIM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 257,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:50:31.3823728"
+}, {
+  "symbol" : "BANE",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 147811,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:08:57.5244346"
+}, {
+  "symbol" : "LTU6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:58:54.6546533"
+}, {
+  "symbol" : "LTU5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:37:41.4290408"
+}, {
+  "symbol" : "KBTK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:03:26.9381686"
+}, {
+  "symbol" : "RGBIF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:25:14.8044294"
+}, {
+  "symbol" : "KUZB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 50273,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:59:47.9907112"
+}, {
+  "symbol" : "MBNK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 146643,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T11:43:44.5036791"
+}, {
+  "symbol" : "RiM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29467,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:39:40.247534"
+}, {
+  "symbol" : "RiM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 35407,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:25:36.8007376"
+}, {
+  "symbol" : "UPRO",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158389,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:20:12.6558799"
+}, {
+  "symbol" : "YNDX",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 27000,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:50:01.0018418"
+}, {
+  "symbol" : "USDCNY_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 351,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:05:16.0170684"
+}, {
+  "symbol" : "MSRS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 125337,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:34:11.2994145"
+}, {
+  "symbol" : "INTP",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:32:11.9221599"
+}, {
+  "symbol" : "USDCNY_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 22872,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:05:04.8615375"
+}, {
+  "symbol" : "ETLN",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 148536,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:39:52.8099012"
+}, {
+  "symbol" : "ETM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:15.9818468"
+}, {
+  "symbol" : "ETM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:35:39.7104112"
+}, {
+  "symbol" : "SiM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 1548,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:15:47.1806612"
+}, {
+  "symbol" : "ZCM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 335,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:27:54.1896486"
+}, {
+  "symbol" : "NAM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:51:05.8751457"
+}, {
+  "symbol" : "ETM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:57:37.3457042"
+}, {
+  "symbol" : "PDM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:59:01.050175"
+}, {
+  "symbol" : "SiM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 65007,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:19:30.3199991"
+}, {
+  "symbol" : "PDM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 24045,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:37:47.5730704"
+}, {
+  "symbol" : "ZCM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:41:57.1914258"
+}, {
+  "symbol" : "SiM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29238,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:39:33.2077899"
+}, {
+  "symbol" : "ZCM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:52:38.12714"
+}, {
+  "symbol" : "NAM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29601,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:40:15.412838"
+}, {
+  "symbol" : "PDM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29071,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:49:39.8891816"
+}, {
+  "symbol" : "NAM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 60078,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:26:14.6867486"
+}, {
+  "symbol" : "JPYRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:03:27.2477515"
+}, {
+  "symbol" : "CBOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 154792,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T05:53:59.6762475"
+}, {
+  "symbol" : "MTSS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158491,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:31:22.793644"
+}, {
+  "symbol" : "DIXY",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:50:02.6390827"
+}, {
+  "symbol" : "ANM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:52:32.661026"
+}, {
+  "symbol" : "JPYRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:03:34.4587696"
+}, {
+  "symbol" : "ANM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:41:50.4060895"
+}, {
+  "symbol" : "ANM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 1475,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:27:47.8729774"
+}, {
+  "symbol" : "USDAED_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:14:09.1460362"
+}, {
+  "symbol" : "EuM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29123,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:38:14.8100997"
+}, {
+  "symbol" : "EuM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 134,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:16:13.9458192"
+}, {
+  "symbol" : "EuM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 46876,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:23:52.4929203"
+}, {
+  "symbol" : "CNYRUBF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 149500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:19:17.3312099"
+}, {
+  "symbol" : "MSTT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 113442,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:40:31.1963319"
+}, {
+  "symbol" : "KZTRUB_TOM1W",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:04:37.3313364"
+}, {
+  "symbol" : "USDTRY_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:06:06.5581872"
+}, {
+  "symbol" : "SXM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:51:45.3925614"
+}, {
+  "symbol" : "SXM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 4680,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:26:55.7770656"
+}, {
+  "symbol" : "XAGUSD_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:06:26.8166572"
+}, {
+  "symbol" : "SXM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 3041,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:40:52.9279281"
+}, {
+  "symbol" : "MRSB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 20351,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:21:29.2191795"
+}, {
+  "symbol" : "FIVE",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:27:35.0656812"
+}, {
+  "symbol" : "DNEP",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:56:14.4865094"
+}, {
+  "symbol" : "USDTJS_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:13:54.7425359"
+}, {
+  "symbol" : "IMOEXF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 154436,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:25:26.9833723"
+}, {
+  "symbol" : "TRNFP",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:13:57.5500863"
+}, {
+  "symbol" : "KZTRUB_TOM1M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:11:36.97939"
+}, {
+  "symbol" : "USDKZT_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 2850,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:05:25.871711"
+}, {
+  "symbol" : "PTM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:59:14.6868825"
+}, {
+  "symbol" : "PTM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 19809,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:38:05.4727782"
+}, {
+  "symbol" : "PTM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 27493,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:49:57.5635364"
+}, {
+  "symbol" : "USDTRY_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:14:22.9789517"
+}, {
+  "symbol" : "AMDRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:06:46.5284208"
+}, {
+  "symbol" : "RBCM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 88012,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T13:49:55.1006785"
+}, {
+  "symbol" : "USDUZS_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:14:02.8869667"
+}, {
+  "symbol" : "USDKZT_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:05:32.8555371"
+}, {
+  "symbol" : "MNM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 27808,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:44:39.8457652"
+}, {
+  "symbol" : "MNM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 25620,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:30:18.5108998"
+}, {
+  "symbol" : "MNM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:26.48625"
+}, {
+  "symbol" : "GEMA",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 56920,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T08:23:34.5617263"
+}, {
+  "symbol" : "VKM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 23249,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:46:44.5088996"
+}, {
+  "symbol" : "VKM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 32727,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:33:37.457275"
+}, {
+  "symbol" : "VKM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:56:05.8276324"
+}, {
+  "symbol" : "LIFE",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 46644,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T11:06:02.5115784"
+}, {
+  "symbol" : "PSM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:56:23.1442725"
+}, {
+  "symbol" : "ALM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:47.675659"
+}, {
+  "symbol" : "ALM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 26878,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:45:15.2809275"
+}, {
+  "symbol" : "ALM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 19179,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:31:06.2424777"
+}, {
+  "symbol" : "PSM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 25252,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:34:01.4865981"
+}, {
+  "symbol" : "BYNRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:06:59.3756381"
+}, {
+  "symbol" : "PSM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 15034,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:47:05.9011882"
+}, {
+  "symbol" : "EPGL",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:27:19.8863531"
+}, {
+  "symbol" : "ESMO",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:33:34.109942"
+}, {
+  "symbol" : "LPSB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 18410,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T11:18:32.0876798"
+}, {
+  "symbol" : "APTK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 150252,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:51:25.9044991"
+}, {
+  "symbol" : "JPYRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:07:28.0935357"
+}, {
+  "symbol" : "COLC",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:25:15.7722467"
+}, {
+  "symbol" : "MMM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:39:58.9071984"
+}, {
+  "symbol" : "GDM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 53121,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:27:18.7105781"
+}, {
+  "symbol" : "GDM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29668,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:41:21.3856366"
+}, {
+  "symbol" : "GDM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:52:10.8906232"
+}, {
+  "symbol" : "CNYRUB_TOM2W",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 72,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:10:39.8329148"
+}, {
+  "symbol" : "NZDM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:39:21.9362149"
+}, {
+  "symbol" : "SVM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:52:16.5632824"
+}, {
+  "symbol" : "CHFRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:03:18.5760774"
+}, {
+  "symbol" : "SVM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 51583,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:27:26.8378572"
+}, {
+  "symbol" : "MMM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 46243,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:26:04.4377031"
+}, {
+  "symbol" : "SVM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29654,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:41:28.6863684"
+}, {
+  "symbol" : "MMM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 1151,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:50:52.8444355"
+}, {
+  "symbol" : "CHFRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:03:12.9144425"
+}, {
+  "symbol" : "BYNRUB_FWD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:16:26.0567736"
+}, {
+  "symbol" : "AMDRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 56,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:01:12.6503296"
+}, {
+  "symbol" : "SBER",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T00:16:21.3524907"
+}, {
+  "symbol" : "BANEP",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 157482,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T05:16:23.3137063"
+}, {
+  "symbol" : "AMDRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 28663,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:01:05.6154055"
+}, {
+  "symbol" : "CNYRUB_TOM3M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 2,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:04:30.4898964"
+}, {
+  "symbol" : "CNYRUB_TOM1M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 102,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:04:14.742018"
+}, {
+  "symbol" : "ALUM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:52:49.613258"
+}, {
+  "symbol" : "ALUM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:28:08.7222731"
+}, {
+  "symbol" : "ALUM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:42:25.7215773"
+}, {
+  "symbol" : "GLDRUBF",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 155624,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:24:41.6256942"
+}, {
+  "symbol" : "RUM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:56:35.0675427"
+}, {
+  "symbol" : "CNYRUB_TOM1W",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 66,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:04:23.1146505"
+}, {
+  "symbol" : "RUM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 3200,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:47:17.7310821"
+}, {
+  "symbol" : "AKM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 18428,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:31:13.8940523"
+}, {
+  "symbol" : "CNYRUB_TOM1Y",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:11:24.7465496"
+}, {
+  "symbol" : "RUM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 20355,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:34:22.8395497"
+}, {
+  "symbol" : "AKM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:53.9259698"
+}, {
+  "symbol" : "AKM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 22869,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:45:24.9058288"
+}, {
+  "symbol" : "PRMB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 4765,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T13:43:32.6004133"
+}, {
+  "symbol" : "KAZT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 66140,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:51:03.5499421"
+}, {
+  "symbol" : "IRAO",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:40:05.6423111"
+}, {
+  "symbol" : "TATNP",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T01:43:50.4715181"
+}, {
+  "symbol" : "SFM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:56:48.7897849"
+}, {
+  "symbol" : "AVAN",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 87358,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T05:10:02.8315372"
+}, {
+  "symbol" : "SFM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 29800,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:47:30.9967943"
+}, {
+  "symbol" : "SFM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 51568,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:34:36.9448923"
+}, {
+  "symbol" : "CNYRUB_TOM2M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 8,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:10:58.7693898"
+}, {
+  "symbol" : "ETU4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:48:22.0799049"
+}, {
+  "symbol" : "ETU5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:35:47.8157179"
+}, {
+  "symbol" : "ETU6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:57:43.5029661"
+}, {
+  "symbol" : "PDU6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:59:09.0232749"
+}, {
+  "symbol" : "PDU5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 1310,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:37:55.642999"
+}, {
+  "symbol" : "KLSB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 72471,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T10:15:58.6478778"
+}, {
+  "symbol" : "PDU4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 48195,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:49:50.3661041"
+}, {
+  "symbol" : "CHFCNY_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:15:07.0363836"
+}, {
+  "symbol" : "LKM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 20458,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:29:44.0317108"
+}, {
+  "symbol" : "LKM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 28762,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:44:08.3607536"
+}, {
+  "symbol" : "SELG",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T03:48:57.1343042"
+}, {
+  "symbol" : "LKM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:54:03.7360279"
+}, {
+  "symbol" : "RTM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 18805,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:32:32.2732025"
+}, {
+  "symbol" : "NSVZ",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 80904,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T13:24:35.0650777"
+}, {
+  "symbol" : "RTM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:23.4863692"
+}, {
+  "symbol" : "RTM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 21510,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:45:58.4080672"
+}, {
+  "symbol" : "RGSS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 73438,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T13:56:12.0110492"
+}, {
+  "symbol" : "FESH",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 155962,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T07:46:13.269568"
+}, {
+  "symbol" : "BYNRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 67484,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:00:48.4248551"
+}, {
+  "symbol" : "BYNRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 6180,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:00:56.6720704"
+}, {
+  "symbol" : "R2M4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 2564,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:40:31.0477128"
+}, {
+  "symbol" : "ONM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:33:11.0939908"
+}, {
+  "symbol" : "ONM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:46:26.982323"
+}, {
+  "symbol" : "HKDRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 4679,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:59:55.9615298"
+}, {
+  "symbol" : "BYNRUB_TOM1M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:12:01.0477163"
+}, {
+  "symbol" : "ONM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:48.311475"
+}, {
+  "symbol" : "CMMT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:12:33.8179591"
+}, {
+  "symbol" : "R2M5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 3543,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:26:36.7983173"
+}, {
+  "symbol" : "R2M6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:51:19.8845988"
+}, {
+  "symbol" : "DASB",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:31:24.717343"
+}, {
+  "symbol" : "HKDRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 32,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:00:13.6209423"
+}, {
+  "symbol" : "BLNG",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 71520,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T05:28:59.4112653"
+}, {
+  "symbol" : "BRZL",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 73009,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T05:35:12.9251896"
+}, {
+  "symbol" : "PTU6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:59:21.8535804"
+}, {
+  "symbol" : "PTU5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 1484,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:50:18.1018478"
+}, {
+  "symbol" : "AUDM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:16:48.0981868"
+}, {
+  "symbol" : "NMM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 24236,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:45:39.6681271"
+}, {
+  "symbol" : "AUDM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:24:21.6436242"
+}, {
+  "symbol" : "NMM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 17343,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:31:33.9707264"
+}, {
+  "symbol" : "VTBR",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 156500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T00:41:22.3977691"
+}, {
+  "symbol" : "PTU4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 46803,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:50:07.6607002"
+}, {
+  "symbol" : "AUDM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:39:05.7348048"
+}, {
+  "symbol" : "SuM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:53:57.4415469"
+}, {
+  "symbol" : "NMM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:55:06.0660272"
+}, {
+  "symbol" : "NAUK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 28981,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:53:19.554914"
+}, {
+  "symbol" : "SuM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 635,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:29:37.7649053"
+}, {
+  "symbol" : "SuM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 46,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:43:58.6256218"
+}, {
+  "symbol" : "ALRS",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T02:02:39.7327228"
+}, {
+  "symbol" : "BYNRUB_TOM1W",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:04:47.786305"
+}, {
+  "symbol" : "GLDRUB_TOM3M",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:12:29.7544319"
+}, {
+  "symbol" : "LKOH",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T00:28:53.0360916"
+}, {
+  "symbol" : "EURBYN_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:14:46.5940766"
+}, {
+  "symbol" : "SSM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 21657,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:46:57.4117141"
+}, {
+  "symbol" : "GTRK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 107829,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T08:36:06.5103173"
+}, {
+  "symbol" : "SLVRUB_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 126051,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:12:47.3257501"
+}, {
+  "symbol" : "SSM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 33425,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:33:53.3388138"
+}, {
+  "symbol" : "CHEP",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T06:00:11.1950019"
+}, {
+  "symbol" : "SSM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:56:17.1084673"
+}, {
+  "symbol" : "SLVRUB_TOD",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:12:57.1389613"
+}, {
+  "symbol" : "NFAZ",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 35493,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T12:59:33.3014332"
+}, {
+  "symbol" : "IGST",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 13624,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T09:13:23.7993387"
+}, {
+  "symbol" : "USDAZN_TOM",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:13:32.5282521"
+}, {
+  "symbol" : "POLY",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 70000,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T03:23:49.9901905"
+}, {
+  "symbol" : "HKDRUB_SPT",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T15:07:22.261276"
+}, {
+  "symbol" : "HSM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 21822,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:26:44.3211827"
+}, {
+  "symbol" : "HSM4",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 24216,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:40:38.4895681"
+}, {
+  "symbol" : "NZDM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:16:54.7081084"
+}, {
+  "symbol" : "NZDM5",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:24:26.4853863"
+}, {
+  "symbol" : "HSM6",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 0,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T14:51:27.8593329"
+}, {
+  "symbol" : "NLMK",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 158500,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T03:05:03.6921302"
+}, {
+  "symbol" : "AKRN",
+  "startDate" : "2024-04-15T00:00:00",
+  "lastSavedTime" : "2025-04-14T00:00:00",
+  "totalCandles" : 70261,
+  "requestCount" : 0,
+  "lastUpdate" : "2026-04-24T04:38:52.4361457"
+} ]

@@ -1,0 +1,51 @@
+.create-portfolio {
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #2563eb;
+    cursor: pointer;
+    padding: 8px 0;
+    margin-bottom: 16px;
+}
+
+.create-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 32px;
+}
+
+.create-section {
+    margin-bottom: 24px;
+}
+
+.section-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.date-row {
+    display: flex;
+    gap: 16px;
+}
+
+.selected-info {
+    font-size: 14px;
+    color: #16a34a;
+    margin-top: 4px;
+}
+
+.create-submit {
+    margin-top: auto;
+    padding-top: 40px;
+}
