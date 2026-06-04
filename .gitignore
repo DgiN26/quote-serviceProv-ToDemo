@@ -14,7 +14,7 @@ target/
 .sts4-cache
 
 *.txt
-logs/*.log
+logs/**/*.log
 !logs/.gitkeep
 
 ### IntelliJ IDEA ###
