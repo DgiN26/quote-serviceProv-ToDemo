@@ -15,7 +15,7 @@ target/
 
 *.txt
 logs/**/*.log
-!logs/.gitkeep
+!logs/**/*.gitkeep
 
 ### IntelliJ IDEA ###
 .idea
