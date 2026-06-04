@@ -1,4 +1,4 @@
-package com.example.Univers.orchestration;
+package com.example.Univers.model;
 
 import java.util.Map;
 

@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.logick.strategii;
 
 import java.util.*;
 
+*/
 /**
  * TurtleStrategy — Стратегия Черепах (Turtle Trading System).
  * Основана на LevelsCalculator.java и MinuteExecutor.java.
@@ -18,8 +20,9 @@ import java.util.*;
  *   SHORT: цена < Low20 (или Low55)
  *   EXIT LONG: цена < Low10Exit (или Low20Exit)
  *   EXIT SHORT: цена > High10Exit (или High20Exit)
- */
-public class TurtleStrategy implements Strategy {
+ *//*
+
+public class TurtleStrategy implements SignalStrategy {
 
     @Override
     public String getName() { return "turtle"; }
@@ -141,4 +144,4 @@ public class TurtleStrategy implements Strategy {
         if (value instanceof Boolean) return (Boolean) value;
         return Boolean.parseBoolean(value.toString());
     }
-}
+}*/

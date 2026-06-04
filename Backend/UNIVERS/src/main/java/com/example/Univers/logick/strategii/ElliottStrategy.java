@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.logick.strategii;
 
 import java.util.*;
 
+*/
 /**
  * ElliottStrategy — Теория волн Эллиотта.
  *
@@ -9,8 +11,9 @@ import java.util.*;
  * 1. Oscelytor: поиск экстремумов, фильтрация, дневные волны A-B-C, Фибоначчи
  * 2. Trend: не используется
  * 3. LC: ТОЛЬКО проверка Фибоначчи, БЕЗ комбинирования!
- */
-public class ElliottStrategy implements Strategy {
+ *//*
+
+public class ElliottStrategy implements SignalStrategy {
 
     @Override
     public String getName() { return "elliott"; }
@@ -195,4 +198,4 @@ public class ElliottStrategy implements Strategy {
         double waveCPrice;
         double fibRatio;
     }
-}
+}*/

@@ -1,12 +1,16 @@
 package com.example.Univers.controller;
 
+import com.example.Univers.config.ClickHouseConfig;
 import com.example.Univers.config.ClickHouseFunctionInstaller;
 import com.example.Univers.logging.Logger;
-import com.example.Univers.orchestration.CalculationRequest;
-import com.example.Univers.orchestration.UniversOrchestrator;
+import com.example.Univers.model.CalculationRequest;
+import com.example.Univers.service.OrchestratorService;
+import com.example.Univers.service.DataLoadService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,27 +22,59 @@ public class UniversController {
     private final Logger log = Logger.getLogger(UniversController.class);
 
     @Autowired
-    private UniversOrchestrator orchestrator;
+    private OrchestratorService orchestratorService;
+
+    @Autowired
+    private DataLoadService dataLoadService;
+
+    @Autowired
+    private ClickHouseConfig clickHouseConfig;
+
+    @Autowired
+    private ClickHouseFunctionInstaller functionInstaller;
 
     @PostMapping("/calculate")
     public String calculate(@RequestBody CalculationRequest request) {
         log.info("Получен запрос на расчёт от пользователя: {}", request.getUserId());
-        orchestrator.calculate(request);
+
+        try (Connection conn = clickHouseConfig.getConnection()) {
+            orchestratorService.calculate(request, conn);
+        } catch (SQLException e) {
+            log.error("Ошибка подключения к ClickHouse: {}", e.getMessage());
+            return "Ошибка подключения к ClickHouse: " + e.getMessage();
+        } catch (Exception e) {
+            log.error("Ошибка при расчёте: {}", e.getMessage());
+            return "Ошибка: " + e.getMessage();
+        }
+
         return "Расчёт запущен. Результаты будут сохранены в логах.";
     }
 
     @GetMapping("/symbols")
     public List<String> getSymbols() {
-        return orchestrator.getAvailableSymbols();
+        try (Connection conn = clickHouseConfig.getConnection()) {
+            return dataLoadService.getAvailableSymbols(conn);
+        } catch (SQLException e) {
+            log.error("Ошибка подключения к ClickHouse: {}", e.getMessage());
+            return List.of();
+        } catch (Exception e) {
+            log.error("Ошибка получения списка символов: {}", e.getMessage());
+            return List.of();
+        }
     }
 
     @GetMapping("/dates/{symbol}")
     public List<String> getDates(@PathVariable String symbol) {
-        return orchestrator.getAvailableDates(symbol);
+        try (Connection conn = clickHouseConfig.getConnection()) {
+            return dataLoadService.getAvailableDates(conn, symbol);
+        } catch (SQLException e) {
+            log.error("Ошибка подключения к ClickHouse: {}", e.getMessage());
+            return List.of();
+        } catch (Exception e) {
+            log.error("Ошибка получения дат: {}", e.getMessage());
+            return List.of();
+        }
     }
-
-    @Autowired
-    private ClickHouseFunctionInstaller functionInstaller;
 
     @GetMapping("/functions/status")
     public Map<String, Object> getFunctionsStatus() {

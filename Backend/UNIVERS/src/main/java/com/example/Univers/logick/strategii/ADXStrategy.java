@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.logick.strategii;
 
 import java.util.*;
 
+*/
 /**
  * ADXStrategy — Индекс направленного движения (ADX/DMI) по Уайлдеру.
  *
@@ -17,8 +19,9 @@ import java.util.*;
  *   +DI = smoothed(+DM) / smoothed(TR) * 100
  *   -DI = smoothed(-DM) / smoothed(TR) * 100
  *   ADX = EMA от DX (где DX = |+DI - -DI| / (+DI + -DI) * 100)
- */
-public class ADXStrategy implements Strategy {
+ *//*
+
+public class ADXStrategy implements SignalStrategy {
 
     @Override
     public String getName() { return "adx"; }
@@ -179,4 +182,4 @@ public class ADXStrategy implements Strategy {
         if (value instanceof Number) return ((Number) value).doubleValue();
         try { return Double.parseDouble(value.toString()); } catch (NumberFormatException e) { return defaultValue; }
     }
-}
+}*/

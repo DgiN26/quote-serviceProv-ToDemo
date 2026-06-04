@@ -16,3 +16,26 @@ server:
 logging:
   level:
     com.example.Univers: DEBUG
+    ########################################
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+      cache:
+        ttl: 3600  # время жизни кеша в секундах
+
+redis:
+  cache:
+    enabled: true
+    ttl:
+      signals: 3600      # сигналы (1 час)
+      minute-data: 7200  # минутные данные (2 часа)
+      results: 86400     # результаты симуляции (24 часа)

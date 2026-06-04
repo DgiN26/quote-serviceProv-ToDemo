@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.logick.strategii;
 
 import java.util.*;
 
+*/
 /**
  * MACDStrategy — ПОЛНЫЙ классический MACD по Мерфи.
  *
@@ -14,8 +16,9 @@ import java.util.*;
  *   MACD_line = EMA(12) - EMA(26)
  *   Signal_line = EMA(9) от MACD_line
  *   Histogram = MACD_line - Signal_line
- */
-public class MACDStrategy implements Strategy {
+ *//*
+
+public class MACDStrategy implements SignalStrategy {
 
     @Override
     public String getName() { return "macd"; }
@@ -182,4 +185,4 @@ public class MACDStrategy implements Strategy {
         if (value instanceof Number) return ((Number) value).intValue();
         try { return Integer.parseInt(value.toString()); } catch (NumberFormatException e) { return defaultValue; }
     }
-}
+}*/

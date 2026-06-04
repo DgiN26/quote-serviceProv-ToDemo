@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.orchestration;
 
 import com.example.Univers.logging.Logger;
-import com.example.Univers.logick.MEUniversal;
+import com.example.Univers.model.CalculationRequest;
+import com.example.Univers.simulation.MEUniversal;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.clickhouse.jdbc.ClickHouseDataSource;
@@ -9,6 +11,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
+import com.example.Univers.model.Signal;
+import org.springframework.beans.factory.annotation.Autowired;
+import com.example.Univers.service.DataLoadService;
 
 import jakarta.annotation.PreDestroy;
 import java.sql.*;
@@ -60,9 +65,11 @@ public class UniversOrchestrator {
                 clickHouseHost, clickHousePort, database);
     }
 
-    /**
+    */
+/**
      * Главный метод обработки запроса
-     */
+     *//*
+
     public void calculate(CalculationRequest request) {
         LocalDateTime startTime = LocalDateTime.now();
         String userId = request.getUserId();
@@ -137,7 +144,7 @@ public class UniversOrchestrator {
                 for (Map.Entry<String, List<Signal>> sigEntry : signalsList.entrySet()) {
                     Map<String, Signal> daySignalMap = new HashMap<>();
                     for (Signal s : sigEntry.getValue()) {
-                        daySignalMap.put(s.date, s);
+                        daySignalMap.put(s.getDate(), s);  // ← используем getDate()
                     }
                     signalMap.put(sigEntry.getKey(), daySignalMap);
                 }
@@ -173,9 +180,11 @@ public class UniversOrchestrator {
         }
     }
 
-    /**
+    */
+/**
      * Получает сигналы из ClickHouse (прямой SQL запрос)
-     */
+     *//*
+
     private Map<String, List<Signal>> getSignalsFromClickHouse(
             Connection conn, String strategyName, Map<String, Object> oscelytorParams,
             Map<String, Object> trendParams, Map<String, Object> lcParams,
@@ -193,28 +202,30 @@ public class UniversOrchestrator {
 
             while (rs.next()) {
                 Signal signal = new Signal();
-                signal.symbol = rs.getString("symbol");
-                signal.date = rs.getString("date");
-                signal.signalType = rs.getString("signal");
-                signal.strength = rs.getDouble("strength");
+                signal.setSymbol(rs.getString("symbol"));
+                signal.setDate(rs.getString("date"));
+                signal.setSignalType(rs.getString("signal"));
+                signal.setStrength(rs.getDouble("strength"));
 
-                // Дополнительные поля для конкретной стратегии
-                if (hasColumn(rs, "rsi")) signal.rsi = rs.getDouble("rsi");
-                if (hasColumn(rs, "macd_line")) signal.macdLine = rs.getDouble("macd_line");
-                if (hasColumn(rs, "histogram")) signal.histogram = rs.getDouble("histogram");
-                if (hasColumn(rs, "cross_type")) signal.crossType = rs.getString("cross_type");
-                if (hasColumn(rs, "zone")) signal.zone = rs.getString("zone");
+                // Дополнительные поля
+                if (hasColumn(rs, "rsi")) signal.setRsi(rs.getDouble("rsi"));
+                if (hasColumn(rs, "macd_line")) signal.setMacdLine(rs.getDouble("macd_line"));
+                if (hasColumn(rs, "histogram")) signal.setHistogram(rs.getDouble("histogram"));
+                if (hasColumn(rs, "cross_type")) signal.setCrossType(rs.getString("cross_type"));
+                if (hasColumn(rs, "zone")) signal.setZone(rs.getString("zone"));
 
-                signals.computeIfAbsent(signal.symbol, k -> new ArrayList<>()).add(signal);
+                signals.computeIfAbsent(signal.getSymbol(), k -> new ArrayList<>()).add(signal);
             }
         }
 
         return signals;
     }
 
-    /**
+    */
+/**
      * Формирует SQL запрос для получения сигналов
-     */
+     *//*
+
     private String buildSignalQuery(String strategyName, Map<String, Object> oscParams,
                                     Map<String, Object> trendParams, Map<String, Object> lcParams,
                                     List<String> instruments, String fromDate, String toDate) {
@@ -228,37 +239,50 @@ public class UniversOrchestrator {
                 double oversold = getDoubleParam(oscParams, "oversold", 30.0);
                 double overbought = getDoubleParam(oscParams, "overbought", 70.0);
 
-                return String.format(Locale.US,"""
-                WITH price_changes AS (
+                System.out.println("🔍 RSI params: period=" + rsiPeriod +
+                        ", oversold=" + oversold +
+                        ", overbought=" + overbought);
+
+                return String.format(Locale.US, """
+                WITH rsi_calc AS (
                     SELECT 
-                        symbol, date, close,
-                        close - lagInFrame(close, 1, close) OVER (PARTITION BY symbol ORDER BY date) as change
-                    FROM daily_candles
-                    WHERE symbol IN ('%s')
-                      AND date >= '%s' AND date <= '%s'
-                ),
-                rsi_calc AS (
-                    SELECT 
-                        symbol, date, close,
-                        avgIf(change, change > 0) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as avg_gain,
-                        avgIf(-change, change < 0) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as avg_loss
-                    FROM price_changes
+                        symbol, date,
+                        100 - (100 / (1 + (avg_gain / NULLIF(avg_loss, 0)))) as rsi,
+                        lagInFrame(100 - (100 / (1 + (avg_gain / NULLIF(avg_loss, 0)))), 1, 50) OVER (PARTITION BY symbol ORDER BY date) as prev_rsi
+                    FROM (
+                        SELECT 
+                            symbol, date,
+                            avgIf(change, change > 0) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as avg_gain,
+                            avgIf(-change, change < 0) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as avg_loss,
+                            COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as days_count
+                        FROM (
+                            SELECT 
+                                symbol, date,
+                                close - lagInFrame(close, 1, close) OVER (PARTITION BY symbol ORDER BY date) as change
+                            FROM daily_candles
+                            WHERE symbol IN ('%s')
+                              AND date >= '%s' AND date <= '%s'
+                        )
+                    )
+                    WHERE days_count >= %d
                 )
                 SELECT 
                     symbol, date,
                     CASE 
-                        WHEN 100 - (100 / (1 + (avg_gain / NULLIF(avg_loss, 0)))) < %f THEN 'BUY'
-                        WHEN 100 - (100 / (1 + (avg_gain / NULLIF(avg_loss, 0)))) > %f THEN 'SELL'
+                        WHEN prev_rsi <= %f AND rsi > %f THEN 'BUY'
+                        WHEN prev_rsi >= %f AND rsi < %f THEN 'SELL'
                         ELSE 'NONE'
                     END as signal,
-                    1.0 as strength
+                    1.0 as strength,
+                    rsi
                 FROM rsi_calc
-                WHERE avg_gain IS NOT NULL
-                  AND (100 - (100 / (1 + (avg_gain / NULLIF(avg_loss, 0)))) < %f 
-                    OR 100 - (100 / (1 + (avg_gain / NULLIF(avg_loss, 0)))) > %f)
+                WHERE (prev_rsi <= %f AND rsi > %f) OR (prev_rsi >= %f AND rsi < %f)
                 ORDER BY symbol, date
-                """, instrumentsStr, fromDate, toDate, rsiPeriod-1, rsiPeriod-1,
-                        oversold, overbought, oversold, overbought);
+                """,
+                        rsiPeriod - 1, rsiPeriod - 1, rsiPeriod - 1,
+                        instrumentsStr, fromDate, toDate, rsiPeriod,
+                        oversold, oversold, overbought, overbought,
+                        oversold, oversold, overbought, overbought);
             }
 
             case "macd": {
@@ -266,12 +290,14 @@ public class UniversOrchestrator {
                 int slowPeriod = getIntParam(oscParams, "slow_period", 26);
                 int signalPeriod = getIntParam(oscParams, "signal_period", 9);
 
-                return String.format(Locale.US,"""
+                return String.format(Locale.US, """
                 WITH ema_calc AS (
                     SELECT 
-                        symbol, date,
+                        symbol, date, close,
                         avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as ema_fast,
-                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as ema_slow
+                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as ema_slow,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as fast_count,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as slow_count
                     FROM daily_candles
                     WHERE symbol IN ('%s')
                       AND date >= '%s' AND date <= '%s'
@@ -280,9 +306,11 @@ public class UniversOrchestrator {
                     SELECT 
                         symbol, date,
                         ema_fast - ema_slow as macd_line,
-                        avg(ema_fast - ema_slow) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as signal_line
+                        avg(ema_fast - ema_slow) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as signal_line,
+                        lagInFrame(ema_fast - ema_slow, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_macd,
+                        lagInFrame(avg(ema_fast - ema_slow) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW), 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_signal
                     FROM ema_calc
-                    WHERE ema_fast IS NOT NULL AND ema_slow IS NOT NULL
+                    WHERE fast_count >= %d AND slow_count >= %d
                 )
                 SELECT 
                     symbol, date,
@@ -292,28 +320,26 @@ public class UniversOrchestrator {
                         ELSE 'NONE'
                     END as signal,
                     1.0 as strength
-                FROM (
-                    SELECT 
-                        symbol, date, macd_line, signal_line,
-                        lagInFrame(macd_line, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_macd,
-                        lagInFrame(signal_line, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_signal
-                    FROM macd_calc
-                )
+                FROM macd_calc
                 WHERE signal != 'NONE'
                 ORDER BY symbol, date
-                """, fastPeriod-1, slowPeriod-1, instrumentsStr, fromDate, toDate, signalPeriod-1);
+                """,
+                        fastPeriod - 1, slowPeriod - 1, fastPeriod - 1, slowPeriod - 1,
+                        instrumentsStr, fromDate, toDate,
+                        signalPeriod - 1, signalPeriod - 1, fastPeriod, slowPeriod);
             }
 
             case "bollinger": {
                 int bbPeriod = getIntParam(oscParams, "bb_period", 20);
                 double bbK = getDoubleParam(oscParams, "bb_k", 2.0);
 
-                return String.format(Locale.US,"""
+                return String.format(Locale.US, """
                 WITH bollinger AS (
                     SELECT 
                         symbol, date, close,
                         avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as middle,
-                        stddevPop(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as std
+                        stddevPop(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as std,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as days_count
                     FROM daily_candles
                     WHERE symbol IN ('%s')
                       AND date >= '%s' AND date <= '%s'
@@ -331,11 +357,14 @@ public class UniversOrchestrator {
                         ELSE 0
                     END as strength
                 FROM bollinger
-                WHERE middle IS NOT NULL
+                WHERE days_count >= %d
                   AND (close < (middle - %f * std) OR close > (middle + %f * std))
                 ORDER BY symbol, date
-                """, bbPeriod-1, bbPeriod-1, instrumentsStr, fromDate, toDate,
-                        bbK, bbK, bbK, bbK, bbK, bbK, bbK, bbK);
+                """,
+                        bbPeriod - 1, bbPeriod - 1, bbPeriod - 1,
+                        instrumentsStr, fromDate, toDate,
+                        bbK, bbK, bbK, bbK, bbK, bbK, bbPeriod,
+                        bbK, bbK);
             }
 
             case "stochastic": {
@@ -344,11 +373,12 @@ public class UniversOrchestrator {
                 double oversold = getDoubleParam(oscParams, "oversold", 20.0);
                 double overbought = getDoubleParam(oscParams, "overbought", 80.0);
 
-                return String.format(Locale.US,"""
+                return String.format(Locale.US, """
                 WITH stoch_k_calc AS (
                     SELECT 
-                        symbol, date,
-                        (close - min_low) / (max_high - min_low) * 100 as k
+                        symbol, date, close,
+                        (close - min_low) / (max_high - min_low) * 100 as k,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as k_count
                     FROM (
                         SELECT 
                             symbol, date, close,
@@ -358,12 +388,14 @@ public class UniversOrchestrator {
                         WHERE symbol IN ('%s')
                           AND date >= '%s' AND date <= '%s'
                     )
-                    WHERE max_high != min_low
+                    WHERE max_high != min_low AND k_count >= %d
                 ),
                 stoch_d_calc AS (
                     SELECT 
                         symbol, date, k,
-                        avg(k) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as d
+                        avg(k) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as d,
+                        lagInFrame(k, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_k,
+                        lagInFrame(avg(k) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW), 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_d
                     FROM stoch_k_calc
                 )
                 SELECT 
@@ -374,29 +406,30 @@ public class UniversOrchestrator {
                         ELSE 'NONE'
                     END as signal,
                     1.0 as strength
-                FROM (
-                    SELECT 
-                        symbol, date, k, d,
-                        lagInFrame(k, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_k,
-                        lagInFrame(d, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_d
-                    FROM stoch_d_calc
-                )
+                FROM stoch_d_calc
                 WHERE signal != 'NONE'
                 ORDER BY symbol, date
-                """, kPeriod-1, kPeriod-1, instrumentsStr, fromDate, toDate,
-                        dPeriod-1, oversold, overbought);
+                """,
+                        kPeriod - 1, kPeriod - 1, kPeriod - 1,
+                        instrumentsStr, fromDate, toDate, kPeriod,
+                        dPeriod - 1, dPeriod - 1,
+                        oversold, overbought);
             }
 
             case "ma_cross": {
                 int fastPeriod = getIntParam(oscParams, "fast_period", 10);
                 int slowPeriod = getIntParam(oscParams, "slow_period", 40);
 
-                return String.format(Locale.US,"""
+                return String.format(Locale.US, """
                 WITH ma_calc AS (
                     SELECT 
                         symbol, date,
                         avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as ma_fast,
-                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as ma_slow
+                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as ma_slow,
+                        lagInFrame(avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW), 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_ma_fast,
+                        lagInFrame(avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW), 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_ma_slow,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as fast_count,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as slow_count
                     FROM daily_candles
                     WHERE symbol IN ('%s')
                       AND date >= '%s' AND date <= '%s'
@@ -409,28 +442,26 @@ public class UniversOrchestrator {
                         ELSE 'NONE'
                     END as signal,
                     1.0 as strength
-                FROM (
-                    SELECT 
-                        symbol, date, ma_fast, ma_slow,
-                        lagInFrame(ma_fast, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_ma_fast,
-                        lagInFrame(ma_slow, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_ma_slow
-                    FROM ma_calc
-                    WHERE ma_fast IS NOT NULL AND ma_slow IS NOT NULL
-                )
-                WHERE signal != 'NONE'
+                FROM ma_calc
+                WHERE fast_count >= %d AND slow_count >= %d
+                  AND signal != 'NONE'
                 ORDER BY symbol, date
-                """, fastPeriod-1, slowPeriod-1, instrumentsStr, fromDate, toDate);
+                """,
+                        fastPeriod - 1, slowPeriod - 1, fastPeriod - 1, slowPeriod - 1,
+                        fastPeriod - 1, slowPeriod - 1,
+                        instrumentsStr, fromDate, toDate, fastPeriod, slowPeriod);
             }
 
             case "turtle": {
                 int entryPeriod = getIntParam(oscParams, "system1_entry", 20);
 
-                return String.format(Locale.US,"""
+                return String.format(Locale.US, """
                 WITH high_low AS (
                     SELECT 
                         symbol, date,
                         max(high) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND 1 PRECEDING) as high_entry,
-                        min(low) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND 1 PRECEDING) as low_entry
+                        min(low) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND 1 PRECEDING) as low_entry,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND 1 PRECEDING) as days_count
                     FROM daily_candles
                     WHERE symbol IN ('%s')
                       AND date >= '%s' AND date <= '%s'
@@ -449,10 +480,12 @@ public class UniversOrchestrator {
                     END as strength
                 FROM high_low hl
                 JOIN daily_candles d ON hl.symbol = d.symbol AND hl.date = d.date
-                WHERE hl.high_entry IS NOT NULL AND hl.low_entry IS NOT NULL
+                WHERE hl.days_count >= %d
                   AND (d.close > hl.high_entry OR d.close < hl.low_entry)
                 ORDER BY hl.symbol, hl.date
-                """, entryPeriod-1, entryPeriod-1, instrumentsStr, fromDate, toDate);
+                """,
+                        entryPeriod - 1, entryPeriod - 1, entryPeriod - 1,
+                        instrumentsStr, fromDate, toDate, entryPeriod);
             }
 
             case "keltner": {
@@ -460,12 +493,14 @@ public class UniversOrchestrator {
                 double kcMultiplier = getDoubleParam(oscParams, "kc_multiplier", 1.5);
                 int atrPeriod = getIntParam(oscParams, "atr_period", 20);
 
-                return String.format(Locale.US,"""
+                return String.format(Locale.US, """
                 WITH atr_calc AS (
                     SELECT 
-                        symbol, date,
+                        symbol, date, close,
                         max(high) OVER w - min(low) OVER w as atr_raw,
-                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as middle
+                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as middle,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as kc_count,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as atr_count
                     FROM daily_candles
                     WHERE symbol IN ('%s')
                       AND date >= '%s' AND date <= '%s'
@@ -476,6 +511,7 @@ public class UniversOrchestrator {
                         symbol, date, middle,
                         avg(atr_raw) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as atr
                     FROM atr_calc
+                    WHERE kc_count >= %d AND atr_count >= %d
                 )
                 SELECT 
                     symbol, date,
@@ -489,15 +525,18 @@ public class UniversOrchestrator {
                 WHERE atr IS NOT NULL
                   AND (close < (middle - %f * atr) OR close > (middle + %f * atr))
                 ORDER BY symbol, date
-                """, kcPeriod-1, instrumentsStr, fromDate, toDate,
-                        kcPeriod-1, atrPeriod-1, kcMultiplier, kcMultiplier, kcMultiplier, kcMultiplier);
+                """,
+                        kcPeriod - 1, kcPeriod - 1, kcPeriod - 1, kcPeriod - 1,
+                        instrumentsStr, fromDate, toDate, kcPeriod - 1,
+                        atrPeriod - 1, kcPeriod, atrPeriod,
+                        kcMultiplier, kcMultiplier, kcMultiplier, kcMultiplier);
             }
 
             case "adx": {
                 int adxPeriod = getIntParam(oscParams, "adx_period", 14);
                 double trendStrong = getDoubleParam(oscParams, "trend_strong", 25.0);
 
-                return String.format(Locale.US,"""
+                return String.format(Locale.US, """
                 WITH dm_calc AS (
                     SELECT 
                         symbol, date,
@@ -517,7 +556,8 @@ public class UniversOrchestrator {
                             OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as smooth_plus,
                         avg(if(minus_dm_raw > 0 AND minus_dm_raw > plus_dm_raw, minus_dm_raw, 0)) 
                             OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as smooth_minus,
-                        avg(tr) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as smooth_tr
+                        avg(tr) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as smooth_tr,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as days_count
                     FROM dm_calc
                 ),
                 di_calc AS (
@@ -526,7 +566,7 @@ public class UniversOrchestrator {
                         100 * smooth_plus / smooth_tr as plus_di,
                         100 * smooth_minus / smooth_tr as minus_di
                     FROM smoothed
-                    WHERE smooth_tr > 0
+                    WHERE smooth_tr > 0 AND days_count >= %d
                 ),
                 dx_calc AS (
                     SELECT 
@@ -537,7 +577,8 @@ public class UniversOrchestrator {
                 adx_calc AS (
                     SELECT 
                         symbol, date,
-                        avg(dx) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as adx
+                        avg(dx) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as adx,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as adx_count
                     FROM dx_calc
                 )
                 SELECT 
@@ -550,26 +591,30 @@ public class UniversOrchestrator {
                     adx / 100.0 as strength
                 FROM adx_calc
                 JOIN di_calc USING (symbol, date)
-                WHERE adx IS NOT NULL
+                WHERE adx_count >= %d
                   AND ((plus_di > minus_di AND adx > %f) OR (minus_di > plus_di AND adx > %f))
                 ORDER BY symbol, date
-                """, instrumentsStr, fromDate, toDate,
-                        adxPeriod-1, adxPeriod-1, adxPeriod-1,
-                        adxPeriod-1, trendStrong, trendStrong, trendStrong, trendStrong);
+                """,
+                        instrumentsStr, fromDate, toDate,
+                        adxPeriod - 1, adxPeriod - 1, adxPeriod - 1, adxPeriod - 1, adxPeriod,
+                        adxPeriod - 1, adxPeriod - 1, adxPeriod,
+                        trendStrong, trendStrong, adxPeriod, trendStrong, trendStrong);
             }
 
             case "ichimoku": {
                 int tenkanPeriod = getIntParam(oscParams, "tenkan_period", 9);
                 int kijunPeriod = getIntParam(oscParams, "kijun_period", 26);
 
-                return String.format(Locale.US,"""
+                return String.format(Locale.US, """
                 WITH ichimoku_calc AS (
                     SELECT 
                         symbol, date, close,
                         (max(high) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) +
                          min(low) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW)) / 2 as tenkan,
                         (max(high) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) +
-                         min(low) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW)) / 2 as kijun
+                         min(low) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW)) / 2 as kijun,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as tenkan_count,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN %d PRECEDING AND CURRENT ROW) as kijun_count
                     FROM daily_candles
                     WHERE symbol IN ('%s')
                       AND date >= '%s' AND date <= '%s'
@@ -587,22 +632,28 @@ public class UniversOrchestrator {
                         ELSE 0
                     END as strength
                 FROM ichimoku_calc
-                WHERE tenkan IS NOT NULL AND kijun IS NOT NULL
+                WHERE tenkan_count >= %d AND kijun_count >= %d
                   AND ((close > tenkan AND close > kijun AND tenkan > kijun) OR
                        (close < tenkan AND close < kijun AND tenkan < kijun))
                 ORDER BY symbol, date
-                """, tenkanPeriod-1, tenkanPeriod-1, kijunPeriod-1, kijunPeriod-1,
-                        instrumentsStr, fromDate, toDate);
+                """,
+                        tenkanPeriod - 1, tenkanPeriod - 1,
+                        kijunPeriod - 1, kijunPeriod - 1,
+                        tenkanPeriod - 1, kijunPeriod - 1,
+                        instrumentsStr, fromDate, toDate,
+                        tenkanPeriod, kijunPeriod);
             }
 
             case "elliott": {
-                // Elliott - сложно в SQL, возвращаем простой тренд
-                return String.format(Locale.US,"""
+                // Elliott - возвращаем простой тренд с проверкой достаточности данных
+                return String.format(Locale.US, """
                 WITH price_trend AS (
                     SELECT 
                         symbol, date, close,
-                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN 20 PRECEDING AND CURRENT ROW) as ma20,
-                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN 5 PRECEDING AND CURRENT ROW) as ma5
+                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN 19 PRECEDING AND CURRENT ROW) as ma20,
+                        avg(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN 4 PRECEDING AND CURRENT ROW) as ma5,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN 19 PRECEDING AND CURRENT ROW) as ma20_count,
+                        COUNT(*) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN 4 PRECEDING AND CURRENT ROW) as ma5_count
                     FROM daily_candles
                     WHERE symbol IN ('%s')
                       AND date >= '%s' AND date <= '%s'
@@ -610,8 +661,8 @@ public class UniversOrchestrator {
                 SELECT 
                     symbol, date,
                     CASE 
-                        WHEN ma5 > ma20 AND prev_ma5 <= prev_ma20 THEN 'BUY'
-                        WHEN ma5 < ma20 AND prev_ma5 >= prev_ma20 THEN 'SELL'
+                        WHEN ma5 > ma20 AND prev_ma5 <= prev_ma20 AND ma5_count >= 5 AND ma20_count >= 20 THEN 'BUY'
+                        WHEN ma5 < ma20 AND prev_ma5 >= prev_ma20 AND ma5_count >= 5 AND ma20_count >= 20 THEN 'SELL'
                         ELSE 'NONE'
                     END as signal,
                     1.0 as strength
@@ -619,7 +670,8 @@ public class UniversOrchestrator {
                     SELECT 
                         symbol, date, ma5, ma20,
                         lagInFrame(ma5, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_ma5,
-                        lagInFrame(ma20, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_ma20
+                        lagInFrame(ma20, 1, 0) OVER (PARTITION BY symbol ORDER BY date) as prev_ma20,
+                        ma5_count, ma20_count
                     FROM price_trend
                 )
                 WHERE signal != 'NONE'
@@ -628,7 +680,7 @@ public class UniversOrchestrator {
             }
 
             default:
-                return String.format(Locale.US,"""
+                return String.format(Locale.US, """
                 SELECT symbol, date, 'NONE' as signal, 0.0 as strength
                 FROM daily_candles
                 WHERE symbol IN ('%s') AND date >= '%s' AND date <= '%s'
@@ -637,9 +689,11 @@ public class UniversOrchestrator {
         }
     }
 
-    /**
+    */
+/**
      * Загружает минутные данные только для дней с сигналами
-     */
+     *//*
+
     private Map<String, List<MEUniversal.MinuteCandle>> loadMinuteCandlesForSignals(
             Connection conn, Map<String, List<Signal>> signals,
             String fromDate, String toDate) throws SQLException {
@@ -653,7 +707,7 @@ public class UniversOrchestrator {
         for (Map.Entry<String, List<Signal>> entry : signals.entrySet()) {
             Set<String> dates = new HashSet<>();
             for (Signal s : entry.getValue()) {
-                dates.add(s.date);
+                dates.add(s.getDate());
             }
             symbolDates.put(entry.getKey(), dates);
         }
@@ -692,9 +746,11 @@ public class UniversOrchestrator {
         return minuteData;
     }
 
-    /**
+    */
+/**
      * Проверяет наличие колонки в ResultSet
-     */
+     *//*
+
     private boolean hasColumn(ResultSet rs, String column) {
         try {
             rs.findColumn(column);
@@ -734,26 +790,12 @@ public class UniversOrchestrator {
         log.info("🛑 Завершение UniversOrchestrator...");
         log.info("✅ Сервис остановлен");
     }
-
-    // ==================== ВНУТРЕННИЙ КЛАСС ДЛЯ СИГНАЛОВ ====================
-
-    public static class Signal {
-        public String symbol;
-        public String date;
-        public String signalType;  // BUY / SELL / STRONG_BUY / STRONG_SELL / NONE
-        public double strength;
-        public double rsi;
-        public double macdLine;
-        public double histogram;
-        public String crossType;   // GOLDEN_CROSS / DEATH_CROSS
-        public String zone;        // OVERSOLD / OVERBOUGHT
-        public String trend;       // BULLISH / BEARISH / NEUTRAL
-    }
-
-    /**
+    */
+/**
      * Получить информацию о доступных символах
-     */
-    public List<String> getAvailableSymbols() {
+     *//*
+
+    public List<String> getAvailableSymbols() throws SQLException {
         List<String> symbols = new ArrayList<>();
         String sql = "SELECT DISTINCT symbol FROM daily_candles ORDER BY symbol";
 
@@ -772,10 +814,12 @@ public class UniversOrchestrator {
         return symbols;
     }
 
-    /**
+    */
+/**
      * Получить доступные даты для символа
-     */
-    public List<String> getAvailableDates(String symbol) {
+     *//*
+
+    public List<String> getAvailableDates(String symbol) throws SQLException {
         List<String> dates = new ArrayList<>();
         String sql = "SELECT DISTINCT date FROM daily_candles WHERE symbol = ? ORDER BY date";
 
@@ -794,4 +838,5 @@ public class UniversOrchestrator {
 
         return dates;
     }
-}
+
+}*/

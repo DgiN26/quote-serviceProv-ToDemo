@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.logick.strategii;
 
 import java.util.*;
 
+*/
 /**
  * BollingerStrategy — Полосы Боллинджера.
  *
@@ -15,8 +17,9 @@ import java.util.*;
  *   Upper = Middle + (K × StdDev)
  *   Lower = Middle - (K × StdDev)
  *   ATR = ATR(high, low, close, atrPeriod)
- */
-public class BollingerStrategy implements Strategy {
+ *//*
+
+public class BollingerStrategy implements SignalStrategy {
 
     @Override
     public String getName() { return "bollinger"; }
@@ -66,18 +69,22 @@ public class BollingerStrategy implements Strategy {
         return result;
     }
 
-    /**
+    */
+/**
      * SMA — точная копия из LCBilindjer.java
-     */
+     *//*
+
     private double calculateSMA(List<Double> prices) {
         double sum = 0;
         for (double p : prices) sum += p;
         return sum / prices.size();
     }
 
-    /**
+    */
+/**
      * Стандартное отклонение — точная копия из LCBilindjer.java
-     */
+     *//*
+
     private double calculateStdDev(List<Double> prices, double mean) {
         if (prices.size() < 2) return 0;
         double sumSq = 0;
@@ -88,9 +95,11 @@ public class BollingerStrategy implements Strategy {
         return Math.sqrt(sumSq / prices.size());
     }
 
-    /**
+    */
+/**
      * ATR — точная копия из LCBilindjer.java
-     */
+     *//*
+
     private double calculateATR(List<Double> highs, List<Double> lows, List<Double> closes, int period, int index) {
         if (index < period) return 0;
 
@@ -148,4 +157,4 @@ public class BollingerStrategy implements Strategy {
         if (value instanceof Number) return ((Number) value).doubleValue();
         try { return Double.parseDouble(value.toString()); } catch (NumberFormatException e) { return defaultValue; }
     }
-}
+}*/

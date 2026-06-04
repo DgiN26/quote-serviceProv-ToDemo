@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.logick.strategii;
 
 import java.util.*;
 
+*/
 /**
  * KeltnerStrategy — Каналы Кельтнера.
  *
@@ -19,8 +21,9 @@ import java.util.*;
  * КЛЮЧЕВОЕ ОТЛИЧИЕ ОТ БОЛЛИНДЖЕРА:
  *   Ширина канала = Multiplier × ATR (вместо K × StdDev)
  *   ATR учитывает гэпы (true range)
- */
-public class KeltnerStrategy implements Strategy {
+ *//*
+
+public class KeltnerStrategy implements SignalStrategy {
 
     @Override
     public String getName() { return "keltner"; }
@@ -78,12 +81,14 @@ public class KeltnerStrategy implements Strategy {
         return sum / prices.size();
     }
 
-    /**
+    */
+/**
      * ATR с True Range (учитывает гэпы).
      * Точная копия из LCKetlera.java.
      *
      * True Range = max(high-low, |high-prevClose|, |low-prevClose|)
-     */
+     *//*
+
     private double calculateATR(List<Double> highs, List<Double> lows, List<Double> closes, int period, int index) {
         if (index < period) return 0;
 
@@ -140,4 +145,4 @@ public class KeltnerStrategy implements Strategy {
         if (value instanceof Number) return ((Number) value).doubleValue();
         try { return Double.parseDouble(value.toString()); } catch (NumberFormatException e) { return defaultValue; }
     }
-}
+}*/

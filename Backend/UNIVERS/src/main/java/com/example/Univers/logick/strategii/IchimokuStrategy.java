@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.logick.strategii;
 
 import java.util.*;
 
+*/
 /**
  * IchimokuStrategy — Облако Ишимоку (Ichimoku Kinko Hyo).
  *
@@ -20,8 +22,9 @@ import java.util.*;
  * СИГНАЛЫ:
  *   Tenkan > Kijun + цена над облаком → STRONG_BUY
  *   Tenkan < Kijun + цена под облаком → STRONG_SELL
- */
-public class IchimokuStrategy implements Strategy {
+ *//*
+
+public class IchimokuStrategy implements SignalStrategy {
 
     @Override
     public String getName() { return "ichimoku"; }
@@ -164,4 +167,4 @@ public class IchimokuStrategy implements Strategy {
         if (value instanceof Number) return ((Number) value).intValue();
         try { return Integer.parseInt(value.toString()); } catch (NumberFormatException e) { return defaultValue; }
     }
-}
+}*/

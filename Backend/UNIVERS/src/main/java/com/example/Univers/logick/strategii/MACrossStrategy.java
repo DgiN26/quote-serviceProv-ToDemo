@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.logick.strategii;
 
 import java.util.*;
 
+*/
 /**
  * MACrossStrategy — Стратегия скользящих средних.
  *
@@ -9,8 +11,9 @@ import java.util.*;
  * 1. Oscelytor: MA_fast, MA_slow
  * 2. Trend: не используется
  * 3. LC: ТОЛЬКО тип пересечения (Golden/Death Cross), БЕЗ комбинирования!
- */
-public class MACrossStrategy implements Strategy {
+ *//*
+
+public class MACrossStrategy implements SignalStrategy {
 
     @Override
     public String getName() { return "ma_cross"; }
@@ -95,4 +98,4 @@ public class MACrossStrategy implements Strategy {
         if (value instanceof Number) return ((Number) value).intValue();
         try { return Integer.parseInt(value.toString()); } catch (NumberFormatException e) { return defaultValue; }
     }
-}
+}*/

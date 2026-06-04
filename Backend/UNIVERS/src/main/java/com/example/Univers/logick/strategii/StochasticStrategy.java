@@ -1,7 +1,9 @@
+/*
 package com.example.Univers.logick.strategii;
 
 import java.util.*;
 
+*/
 /**
  * StochasticStrategy — ПОЛНЫЙ классический Стохастик по Мерфи.
  *
@@ -12,8 +14,9 @@ import java.util.*;
  *
  * ВАЖНО: LC НЕ комбинирует сигналы. Только возвращает divergence.
  * Комбинацию делает MEUniversal.
- */
-public class StochasticStrategy implements Strategy {
+ *//*
+
+public class StochasticStrategy implements SignalStrategy {
 
     @Override
     public String getName() { return "stochastic"; }
@@ -256,4 +259,4 @@ public class StochasticStrategy implements Strategy {
         if (params == null || !params.containsKey(key)) return defaultValue;
         return params.get(key).toString();
     }
-}
+}*/
