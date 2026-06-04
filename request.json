@@ -59,7 +59,7 @@
   "enabled": true,
   "oscelytor": {
     "rsi_period": 14,
-    "oversold": 31,
+    "oversold": 33,
     "overbought": 70,
     "ma_period": 200
   },
