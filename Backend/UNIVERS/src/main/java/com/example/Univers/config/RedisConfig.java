@@ -1,8 +1,10 @@
 package com.example.Univers.config;
 
+import com.example.Univers.service.RedisTaskListener;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,17 +13,25 @@ import org.springframework.data.redis.cache.RedisCacheManager;
 import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.listener.ChannelTopic;
+import org.springframework.data.redis.listener.RedisMessageListenerContainer;
+import org.springframework.data.redis.listener.adapter.MessageListenerAdapter;
 import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.RedisSerializationContext;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
+import com.example.Univers.logging.Logger;
+import com.example.Univers.service.RedisTaskListener;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
+
 @Configuration
 public class RedisConfig {
+
+    private final Logger log = Logger.getLogger(RedisConfig.class);
 
     @Value("${spring.data.redis.host:localhost}")
     private String redisHost;
@@ -55,7 +65,6 @@ public class RedisConfig {
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-        // НЕ добавляем activateDefaultTyping - это ломает десериализацию запросов!
         return mapper;
     }
 
@@ -65,19 +74,12 @@ public class RedisConfig {
         template.setConnectionFactory(redisConnectionFactory());
         template.setKeySerializer(new StringRedisSerializer());
 
-        // Используем Jackson2JsonRedisSerializer вместо Java-сериализации
-        Jackson2JsonRedisSerializer<Object> jackson2JsonRedisSerializer =
-                new Jackson2JsonRedisSerializer<>(Object.class);
+        // ВАЖНО: используем GenericJackson2JsonRedisSerializer вместо Jackson2JsonRedisSerializer
+        GenericJackson2JsonRedisSerializer serializer = new GenericJackson2JsonRedisSerializer(redisObjectMapper());
 
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.registerModule(new JavaTimeModule());
-        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-        mapper.activateDefaultTyping(mapper.getPolymorphicTypeValidator(),
-                ObjectMapper.DefaultTyping.NON_FINAL);
-        jackson2JsonRedisSerializer.setObjectMapper(mapper);
-
-        template.setValueSerializer(jackson2JsonRedisSerializer);
-        template.setHashValueSerializer(jackson2JsonRedisSerializer);
+        template.setValueSerializer(serializer);
+        template.setHashValueSerializer(serializer);
+        template.setHashKeySerializer(new StringRedisSerializer());
 
         template.afterPropertiesSet();
         return template;
@@ -113,5 +115,66 @@ public class RedisConfig {
                 .cacheDefaults(defaultConfig)
                 .withInitialCacheConfigurations(cacheConfigurations)
                 .build();
+    }
+
+    // ========== PUB/SUB (НОВОЕ, КОНФЛИКТОВ НЕТ) ==========
+
+    @Bean
+    public RedisMessageListenerContainer redisContainer(
+            MessageListenerAdapter taskListenerAdapter,
+            MessageListenerAdapter messageListener) {
+
+        RedisMessageListenerContainer container = new RedisMessageListenerContainer();
+        container.setConnectionFactory(redisConnectionFactory());
+
+        // Для задач (tasks)
+        container.addMessageListener(taskListenerAdapter, tasksTopic());
+
+        // Для сигналов, результатов, событий (опционально)
+        container.addMessageListener(messageListener, signalsTopic());
+        container.addMessageListener(messageListener, resultsTopic());
+        container.addMessageListener(messageListener, eventsTopic());
+
+        return container;
+    }
+
+    @Bean
+    public MessageListenerAdapter messageListener(RedisSubscriber subscriber) {
+        return new MessageListenerAdapter(subscriber);
+    }
+
+    @Bean
+    public ChannelTopic signalsTopic() {
+        return new ChannelTopic("signals");
+    }
+
+    @Bean
+    public ChannelTopic eventsTopic() {
+        return new ChannelTopic("events");
+    }
+
+    @Bean
+    public ChannelTopic tasksTopic() {
+        return new ChannelTopic("tasks");
+    }
+
+    @Bean
+    public ChannelTopic resultsTopic() {
+        return new ChannelTopic("results");
+    }
+
+    @Bean
+    public MessageListenerAdapter taskListenerAdapter(RedisTaskListener taskListener) {
+        return new MessageListenerAdapter(taskListener);
+    }
+
+    @PreDestroy
+    public void cleanup() {
+        log.info("🧹 Closing Redis connections...");
+        LettuceConnectionFactory factory = redisConnectionFactory();
+        if (factory != null) {
+            factory.destroy();
+            log.info("   ✅ Redis connection factory closed");
+        }
     }
 }

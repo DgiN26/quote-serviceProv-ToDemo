@@ -46,15 +46,25 @@ public class DataLoadService {
     /**
      * Загружает минутные данные только для дней с сигналами (БЕЗ кеширования)
      */
+    /**
+     * Оптимизированная версия с пакетной загрузкой по 100 дат за раз
+     */
+    /**
+     * Оптимизированная загрузка минутных данных
+     * - Возвращает MinuteCandle с double price и long timestamp
+     * - Загружает только торговые часы
+     */
     public Map<String, List<MEUniversal.MinuteCandle>> loadMinuteCandlesForSignals(
             Connection conn, Map<String, List<Signal>> signals,
             String fromDate, String toDate) throws SQLException {
 
         Map<String, List<MEUniversal.MinuteCandle>> minuteData = new LinkedHashMap<>();
 
-        if (signals == null || signals.isEmpty()) return minuteData;
+        if (signals == null || signals.isEmpty()) {
+            return minuteData;
+        }
 
-        // Собираем все даты с сигналами по символам
+            // Собираем даты с сигналами
         Map<String, Set<String>> symbolDates = new HashMap<>();
         for (Map.Entry<String, List<Signal>> entry : signals.entrySet()) {
             Set<String> dates = new HashSet<>();
@@ -64,31 +74,46 @@ public class DataLoadService {
             symbolDates.put(entry.getKey(), dates);
         }
 
-        // Загружаем минуты только за эти даты
+        // Параметры торговой сессии
+        int tradeStartHour = 10;
+        int tradeEndHour = 18;
+
         for (Map.Entry<String, Set<String>> entry : symbolDates.entrySet()) {
             String symbol = entry.getKey();
-            Set<String> dates = entry.getValue();
+            List<String> dates = new ArrayList<>(entry.getValue());
 
             if (dates.isEmpty()) continue;
 
-            String datesStr = String.join("','", dates);
+            String placeholders = String.join(",", Collections.nCopies(dates.size(), "?"));
             String sql = String.format("""
-                SELECT symbol, begin_time, close
-                FROM minute_candles
-                WHERE symbol = '%s'
-                  AND toDate(begin_time) IN ('%s')
-                ORDER BY begin_time
-                """, symbol, datesStr);
+            SELECT symbol, begin_time, close
+            FROM minute_candles
+            WHERE symbol = ?
+              AND toDate(begin_time) IN (%s)
+              AND toHour(begin_time) BETWEEN ? AND ?
+            ORDER BY begin_time
+            """, placeholders);
 
-            try (Statement stmt = conn.createStatement();
-                 ResultSet rs = stmt.executeQuery(sql)) {
+            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setFetchSize(10000);
+
+                int idx = 1;
+                stmt.setString(idx++, symbol);
+                for (String date : dates) {
+                    stmt.setString(idx++, date);
+                }
+                stmt.setInt(idx++, tradeStartHour);
+                stmt.setInt(idx, tradeEndHour);
 
                 List<MEUniversal.MinuteCandle> candles = new ArrayList<>();
-                while (rs.next()) {
-                    Timestamp beginTime = rs.getTimestamp("begin_time");
-                    double close = rs.getDouble("close");
-                    candles.add(new MEUniversal.MinuteCandle(symbol, close, beginTime.toLocalDateTime()));
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        long timestamp = rs.getTimestamp("begin_time").getTime();
+                        double close = rs.getDouble("close");
+                        candles.add(new MEUniversal.MinuteCandle(symbol, close, timestamp));
+                    }
                 }
+
                 if (!candles.isEmpty()) {
                     minuteData.put(symbol, candles);
                 }
@@ -159,6 +184,9 @@ public class DataLoadService {
     /**
      * Загружает минутные свечи для симуляции (БЕЗ кеширования)
      */
+    /**
+     * Загружает минутные свечи для симуляции (БЕЗ кеширования)
+     */
     public Map<String, List<MEUniversal.MinuteCandle>> loadMinuteCandles(Connection conn,
                                                                          List<String> symbols,
                                                                          String dateFrom,
@@ -168,12 +196,12 @@ public class DataLoadService {
 
         String placeholders = String.join(",", Collections.nCopies(symbols.size(), "?"));
         String sql = String.format("""
-            SELECT symbol, begin_time, open, high, low, close, volume
-            FROM minute_candles
-            WHERE symbol IN (%s)
-              AND toDate(begin_time) >= ? AND toDate(begin_time) <= ?
-            ORDER BY symbol, begin_time
-            """, placeholders);
+        SELECT symbol, begin_time, close
+        FROM minute_candles
+        WHERE symbol IN (%s)
+          AND toDate(begin_time) >= ? AND toDate(begin_time) <= ?
+        ORDER BY symbol, begin_time
+        """, placeholders);
 
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             int idx = 1;
@@ -183,15 +211,18 @@ public class DataLoadService {
             stmt.setString(idx++, dateFrom);
             stmt.setString(idx, dateTo);
 
-            ResultSet rs = stmt.executeQuery();
+            stmt.setFetchSize(10000);
 
-            while (rs.next()) {
-                String symbol = rs.getString("symbol");
-                Timestamp beginTime = rs.getTimestamp("begin_time");
-                double close = rs.getDouble("close");
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    String symbol = rs.getString("symbol");
+                    long timestamp = rs.getTimestamp("begin_time").getTime();
+                    double close = rs.getDouble("close");
 
-                MEUniversal.MinuteCandle candle = new MEUniversal.MinuteCandle(symbol, close, beginTime.toLocalDateTime());
-                allData.computeIfAbsent(symbol, k -> new ArrayList<>()).add(candle);
+                    // ИСПРАВЛЕНО: используем конструктор с long timestamp
+                    MEUniversal.MinuteCandle candle = new MEUniversal.MinuteCandle(symbol, close, timestamp);
+                    allData.computeIfAbsent(symbol, k -> new ArrayList<>()).add(candle);
+                }
             }
         }
 

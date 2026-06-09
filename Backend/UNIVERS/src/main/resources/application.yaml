@@ -4,20 +4,34 @@ clickhouse:
   user: default
   password: ""
   db: trading_db
-  functions:
-    auto-install: true
+  tables:
+    auto-create: true
+  query:
+    timeout: 30s         # ← ДОБАВЛЕНО: таймаут запросов к ClickHouse
+    fetch-size: 10000    # ← ДОБАВЛЕНО: размер пачки при чтении
+    max-rows: 1000000    # ← ДОБАВЛЕНО: максимальное количество строк в ответе
 
 univers:
   symbols: AFKS,SBER,VTBR
 
 server:
   port: 8080
+  shutdown: graceful                     # ← ДОБАВЛЕНО: graceful shutdown Tomcat
+  tomcat:
+    connection-timeout: 30s              # ← ДОБАВЛЕНО: таймаут соединения
+    threads:
+      max: 200                          # ← ДОБАВЛЕНО: макс потоков
+      min-spare: 10                     # ← ДОБАВЛЕНО: мин потоков
 
 logging:
   level:
     com.example.Univers: DEBUG
-    ########################################
+    com.clickhouse: WARN                # ← ДОБАВЛЕНО: меньше шума от ClickHouse
+    org.springframework.data.redis: WARN # ← ДОБАВЛЕНО: меньше шума от Redis
+
 spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s     # ← ДОБАВЛЕНО: таймаут для @PreDestroy
   data:
     redis:
       host: ${REDIS_HOST:localhost}
@@ -30,12 +44,29 @@ spring:
           max-idle: 8
           min-idle: 0
       cache:
-        ttl: 3600  # время жизни кеша в секундах
+        ttl: 3600
 
 redis:
   cache:
     enabled: true
     ttl:
-      signals: 3600      # сигналы (1 час)
-      minute-data: 7200  # минутные данные (2 часа)
-      results: 86400     # результаты симуляции (24 часа)
+      signals: 3600
+      minute-data: 7200
+      results: 86400
+
+simulation:
+  batch:
+    size: 50000        # ← ДОБАВЛЕНО: макс минутных свечей в памяти
+    days: 5            # ← ДОБАВЛЕНО: дней в одном пакете
+  trend:
+    trade-start-hour: 10   # ← ДОБАВЛЕНО: начало торговой сессии
+    trade-end-hour: 18     # ← ДОБАВЛЕНО: конец торговой сессии
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics   # ← ДОБАВЛЕНО: для мониторинга
+  endpoint:
+    health:
+      show-details: always

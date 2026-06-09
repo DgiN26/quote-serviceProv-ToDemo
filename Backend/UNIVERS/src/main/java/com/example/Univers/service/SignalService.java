@@ -96,24 +96,40 @@ public class SignalService {
 
             while (rs.next()) {
                 Signal signal = new Signal();
+
+                // ========== ТОЛЬКО ОСНОВНЫЕ ПОЛЯ ==========
                 signal.setSymbol(rs.getString("symbol"));
                 signal.setDate(rs.getString("date"));
                 signal.setSignalType(rs.getString("signal"));
                 signal.setStrength(getDoubleSafe(rs, "strength"));
 
+                // ========== СПЕЦИФИЧНЫЕ ПОЛЯ ЧИТАЕМ, ТОЛЬКО ЕСЛИ ОНИ ЕСТЬ ==========
                 // RSI
-                signal.setRsi(getDoubleSafe(rs, "rsi"));
-                signal.setZone(getStringSafe(rs, "zone"));
+                try { signal.setRsi(rs.getDouble("rsi")); } catch (SQLException ignored) {}
+                try { signal.setZone(rs.getString("zone")); } catch (SQLException ignored) {}
 
                 // MACD
-                signal.setMacdLine(getDoubleSafe(rs, "macd_line"));
-                signal.setSignalLine(getDoubleSafe(rs, "signal_line"));
-                signal.setHistogram(getDoubleSafe(rs, "histogram"));
+                try { signal.setMacdLine(rs.getDouble("macd_line")); } catch (SQLException ignored) {}
+                try { signal.setSignalLine(rs.getDouble("signal_line")); } catch (SQLException ignored) {}
+                try { signal.setHistogram(rs.getDouble("histogram")); } catch (SQLException ignored) {}
 
                 // Bollinger
-                signal.setUpperBand(getDoubleSafe(rs, "upper_band"));
-                signal.setMiddleBand(getDoubleSafe(rs, "middle_band"));
-                signal.setLowerBand(getDoubleSafe(rs, "lower_band"));
+                try { signal.setUpperBand(rs.getDouble("upper_band")); } catch (SQLException ignored) {}
+                try { signal.setMiddleBand(rs.getDouble("middle_band")); } catch (SQLException ignored) {}
+                try { signal.setLowerBand(rs.getDouble("lower_band")); } catch (SQLException ignored) {}
+
+                // Stochastic
+                try { signal.setSlowK(rs.getDouble("slow_k")); } catch (SQLException ignored) {}
+                try { signal.setSlowD(rs.getDouble("slow_d")); } catch (SQLException ignored) {}
+                try { signal.setCrossType(rs.getString("cross_type")); } catch (SQLException ignored) {}
+
+                // MA Cross
+                try { signal.setMaFast(rs.getDouble("ma_fast")); } catch (SQLException ignored) {}
+                try { signal.setMaSlow(rs.getDouble("ma_slow")); } catch (SQLException ignored) {}
+
+                // ADX
+                try { signal.setAdx(rs.getDouble("adx")); } catch (SQLException ignored) {}
+                try { signal.setDirection(rs.getString("direction")); } catch (SQLException ignored) {}
 
                 signals.computeIfAbsent(signal.getSymbol(), k -> new ArrayList<>()).add(signal);
             }
@@ -122,11 +138,20 @@ public class SignalService {
         return signals;
     }
 
+    // ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ (добавить в конец класса)
     private double getDoubleSafe(ResultSet rs, String column) {
-        try { return rs.getDouble(column); } catch (SQLException e) { return 0.0; }
+        try {
+            return rs.getDouble(column);
+        } catch (SQLException e) {
+            return 0.0;
+        }
     }
 
     private String getStringSafe(ResultSet rs, String column) {
-        try { return rs.getString(column); } catch (SQLException e) { return null; }
+        try {
+            return rs.getString(column);
+        } catch (SQLException e) {
+            return null;
+        }
     }
 }

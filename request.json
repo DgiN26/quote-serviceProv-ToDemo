@@ -59,7 +59,7 @@
   "enabled": true,
   "oscelytor": {
     "rsi_period": 14,
-    "oversold": 33,
+    "oversold": 30,
     "overbought": 70,
     "ma_period": 200
   },
@@ -71,10 +71,10 @@
   },
   "money_management": {
     "initial_capital": 1000000,
-    "position_size_percent": 5.0,
-    "stop_loss_percent": 5.0,
+    "position_size_percent": 2.0,
+    "stop_loss_percent": 2.0,
     "max_holding_days": 0,
-    "apply_commission": false
+    "apply_commission": true
   },
   "entry": {
     "entry_at_first_minute": true,
@@ -94,7 +94,7 @@
       "macd": {
         "enabled": true,
         "oscelytor": {
-          "fast_period": 18,
+          "fast_period": 12,
           "slow_period": 26,
           "signal_period": 9
         },
@@ -134,7 +134,7 @@
   "enabled": true,
   "oscelytor": {
     "bb_period": 20,
-    "bb_k": 2.5,
+    "bb_k": 2.0,
     "atr_period": 14
   },
   "money_management": {

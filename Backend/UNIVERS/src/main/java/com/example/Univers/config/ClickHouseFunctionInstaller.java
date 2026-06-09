@@ -1,3 +1,4 @@
+/*
 package com.example.Univers.config;
 
 import com.example.Univers.logging.Logger;
@@ -11,10 +12,12 @@ import jakarta.annotation.PostConstruct;
 import java.sql.*;
 import java.util.Properties;
 
+*/
 /**
  * Установщик SQL функций для ClickHouse
  * Запускается автоматически при старте приложения
- */
+ *//*
+
 @Component
 public class ClickHouseFunctionInstaller {
 
@@ -75,9 +78,11 @@ public class ClickHouseFunctionInstaller {
         }
     }
 
-    /**
+    */
+/**
      * Проверяет, установлены ли функции
-     */
+     *//*
+
     private boolean areFunctionsInstalled(Connection conn) throws SQLException {
         String checkSql = """
             SELECT COUNT(*) 
@@ -95,9 +100,11 @@ public class ClickHouseFunctionInstaller {
         return false;
     }
 
-    /**
+    */
+/**
      * Устанавливает все SQL функции
-     */
+     *//*
+
     private void installAllFunctions(Connection conn) throws SQLException {
         log.info("   📥 Установка SQL функций...");
 
@@ -132,9 +139,11 @@ public class ClickHouseFunctionInstaller {
         log.info("   ✅ Установлено функций: {}/{}", installed, functions.length);
     }
 
-    /**
+    */
+/**
      * RSI функция
-     */
+     *//*
+
     private String createRsiFunction() {
         return """
             CREATE OR REPLACE FUNCTION rsi_custom AS (close Float64, period UInt16) -> 
@@ -156,9 +165,11 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * MACD функция
-     */
+     *//*
+
     private String createMacdFunction() {
         return """
             CREATE OR REPLACE FUNCTION macd_custom AS (close Float64, fast UInt16, slow UInt16, signal UInt16) ->
@@ -184,9 +195,11 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * Bollinger Upper Band
-     */
+     *//*
+
     private String createBbUpperFunction() {
         return """
             CREATE OR REPLACE FUNCTION bb_upper AS (price Float64, period UInt16, k Float64) ->
@@ -197,9 +210,11 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * Bollinger Middle Band
-     */
+     *//*
+
     private String createBbMiddleFunction() {
         return """
             CREATE OR REPLACE FUNCTION bb_middle AS (price Float64, period UInt16) ->
@@ -209,9 +224,11 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * Bollinger Lower Band
-     */
+     *//*
+
     private String createBbLowerFunction() {
         return """
             CREATE OR REPLACE FUNCTION bb_lower AS (price Float64, period UInt16, k Float64) ->
@@ -222,9 +239,11 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * Stochastic %K
-     */
+     *//*
+
     private String createStochKFunction() {
         return """
             CREATE OR REPLACE FUNCTION stoch_k AS (high Float64, low Float64, close Float64, k_period UInt16) ->
@@ -239,9 +258,11 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * Stochastic %D (SMA of %K)
-     */
+     *//*
+
     private String createStochDFunction() {
         return """
             CREATE OR REPLACE FUNCTION stoch_d AS (high Float64, low Float64, close Float64, k_period UInt16, d_period UInt16) ->
@@ -254,9 +275,11 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * ADX функция (упрощённая)
-     */
+     *//*
+
     private String createAdxFunction() {
         return """
             CREATE OR REPLACE FUNCTION adx_custom AS (high Float64, low Float64, close Float64, period UInt16) ->
@@ -303,9 +326,11 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * Keltner Channel Upper
-     */
+     *//*
+
     private String createKeltnerUpperFunction() {
         return """
             CREATE OR REPLACE FUNCTION keltner_upper AS (price Float64, period UInt16, multiplier Float64, atr_period UInt16) ->
@@ -316,9 +341,11 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * Keltner Channel Lower
-     */
+     *//*
+
     private String createKeltnerLowerFunction() {
         return """
             CREATE OR REPLACE FUNCTION keltner_lower AS (price Float64, period UInt16, multiplier Float64, atr_period UInt16) ->
@@ -329,16 +356,20 @@ public class ClickHouseFunctionInstaller {
             """;
     }
 
-    /**
+    */
+/**
      * Получить статус установки функций
-     */
+     *//*
+
     public boolean isFunctionsInstalled() {
         return functionsInstalled;
     }
 
-    /**
+    */
+/**
      * Принудительная переустановка функций
-     */
+     *//*
+
     public void reinstallFunctions() {
         log.info("🔄 Принудительная переустановка SQL функций...");
         functionsInstalled = false;
@@ -361,4 +392,4 @@ public class ClickHouseFunctionInstaller {
         ClickHouseDataSource dataSource = new ClickHouseDataSource(clickHouseUrl, props);
         return dataSource.getConnection();
     }
-}
+}*/

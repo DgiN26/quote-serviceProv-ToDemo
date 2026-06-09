@@ -1,7 +1,6 @@
 package com.example.Univers.controller;
 
 import com.example.Univers.config.ClickHouseConfig;
-import com.example.Univers.config.ClickHouseFunctionInstaller;
 import com.example.Univers.logging.Logger;
 import com.example.Univers.model.CalculationRequest;
 import com.example.Univers.service.OrchestratorService;
@@ -11,9 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/univers")
@@ -30,8 +27,7 @@ public class UniversController {
     @Autowired
     private ClickHouseConfig clickHouseConfig;
 
-    @Autowired
-    private ClickHouseFunctionInstaller functionInstaller;
+    // ClickHouseFunctionInstaller полностью удалён
 
     @PostMapping("/calculate")
     public String calculate(@RequestBody CalculationRequest request) {
@@ -76,17 +72,5 @@ public class UniversController {
         }
     }
 
-    @GetMapping("/functions/status")
-    public Map<String, Object> getFunctionsStatus() {
-        Map<String, Object> status = new HashMap<>();
-        status.put("installed", functionInstaller.isFunctionsInstalled());
-        status.put("auto_install", true);
-        return status;
-    }
-
-    @PostMapping("/functions/reinstall")
-    public String reinstallFunctions() {
-        functionInstaller.reinstallFunctions();
-        return "Функции переустановлены";
-    }
+    // Эндпоинты /functions/status и /functions/reinstall УДАЛЕНЫ
 }

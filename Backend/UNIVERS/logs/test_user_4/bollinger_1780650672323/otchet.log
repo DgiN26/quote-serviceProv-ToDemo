@@ -1,0 +1,10 @@
+OTCHET LOG — bollinger — 2026-06-05T14:11:12.325422900
+========================================================================================================================
+FORMAT: JSON events (OPEN_POSITION, TRADE_CLOSED, PORTFOLIO_SNAPSHOT)
+========================================================================================================================
+{"type":"TRADE_CLOSED","tradeId":"5dd599d3","marketDate":"2025-12-30","marketTime":"2025-12-30 10:31","symbol":"PLZL","positionType":"SHORT","entryPrice":2376.40,"exitPrice":2387.40,"profit":-47.07,"profitPercent":0.00,"closeReason":"FORCED_CLOSE","entryTime":"2025-12-30 10:30","exitTime":"2025-12-30 10:31","currentCapital":1000000.00,"totalPnl":0.00,"totalPnlPercent":0.00,"totalTrades":1,"seq":1,"timestamp":"2026-06-05T14:11:12.326417"}
+{"type":"PORTFOLIO_SNAPSHOT","marketDate":"2025-12-30","marketTime":"2025-12-30 10:31","freeCapital":1000000.00,"stockCapital":0.00,"totalCapital":1000000.00,"openPositionsCount":0,"dayPnl":0.00,"totalPnl":0.00,"totalPnlPercent":0.00,"seq":2,"timestamp":"2026-06-05T14:11:12.326417"}
+
+========================================================================================================================
+OTCHET LOG CLOSED — 2026-06-05T14:11:12.327416100
+Total events: 2

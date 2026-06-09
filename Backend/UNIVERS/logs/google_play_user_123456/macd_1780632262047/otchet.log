@@ -1,0 +1,5 @@
+OTCHET LOG — macd — 2026-06-05T09:04:22.049555300
+========================================================================================================================
+FORMAT: JSON events (OPEN_POSITION, TRADE_CLOSED, PORTFOLIO_SNAPSHOT)
+========================================================================================================================
+{"type":"OPEN_POSITION","marketDate":"2024-05-22","marketTime":"2024-05-22 10:00","symbol":"TATN","positionType":"LONG","entryPrice":735.30,"positionSize":50000.00,"freeCapital":950000.00,"stockCapital":50000.00,"totalCapital":1000000.00,"openPositionsCount":1,"seq":1,"timestamp":"2026-06-05T09:04:22.683414100"}

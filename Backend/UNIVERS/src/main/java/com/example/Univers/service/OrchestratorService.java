@@ -6,12 +6,14 @@ import com.example.Univers.model.Signal;
 import com.example.Univers.model.SimulationResult;
 import com.example.Univers.model.SimulationResultCache;
 import com.example.Univers.simulation.MEUniversal;
+import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
+import com.example.Univers.logging.Logger;
 import java.util.*;
 
 @Service
@@ -39,7 +41,7 @@ public class OrchestratorService {
         this.meUniversal = new MEUniversal();
     }
 
-    public void calculate(CalculationRequest request, Connection conn) throws SQLException {
+    public void calculate(CalculationRequest request, Connection conn) {
         LocalDateTime startTime = LocalDateTime.now();
         String userId = request.getUserId();
         List<String> instruments = request.getInstruments();
@@ -68,79 +70,93 @@ public class OrchestratorService {
             processedCount++;
             log.info("   🔄 Обработка стратегии: {} [{}/{}]", strategyName, processedCount, strategies.size());
 
-            // ========== ЧТЕНИЕ ИЗ КЕША ==========
-            String resultCacheKey = buildResultCacheKey(userId, strategyName, instruments,
-                    request.getFromDate(), request.getTillDate(), strategyConfig);
-
-            if (cacheEnabled && cacheService != null) {
-                SimulationResultCache cacheEntry = cacheService.get(resultCacheKey, SimulationResultCache.class);
-                if (cacheEntry != null) {
-                    SimulationResult cachedResult = cacheEntry.toSimulationResult();
-                    log.info("      📦 Cache HIT! Результат из кеша");
-                    log.info("      📊 Капитал: {} | Сделок: {} | LONG: {} | SHORT: {}",
-                            cachedResult.getFinalCapital(),
-                            cachedResult.getTotalTrades(),
-                            cachedResult.getLongTrades(),
-                            cachedResult.getShortTrades());
-                    log.info("      ⏱️ Время из кеша: {} ms", cachedResult.getDurationMs());
-                    continue;
-                }
-                log.info("      📦 Cache MISS - выполняем симуляцию");
+            try {
+                processStrategy(request, conn, userId, instruments, strategyName, strategyConfig);
+            } catch (Exception e) {
+                log.error("      ❌ Ошибка при обработке стратегии '{}': {}", strategyName, e.getMessage(), e);
+                // Продолжаем со следующей стратегией
             }
-            // =================================
-
-            // Получаем параметры
-            Map<String, Object> oscParams = (Map<String, Object>) strategyConfig.get("oscelytor");
-            Map<String, Object> trendParams = (Map<String, Object>) strategyConfig.get("trend");
-            Map<String, Object> lcParams = (Map<String, Object>) strategyConfig.get("lc");
-            Map<String, Object> meConfig = buildMeConfig(strategyConfig);
-
-            if (!(boolean) meConfig.getOrDefault("enabled", false)) {
-                log.info("      ⏭️ ME отключена");
-                continue;
-            }
-
-            // Получаем сигналы
-            Map<String, List<Signal>> signals = signalService.getSignals(
-                    conn, strategyName, oscParams, trendParams, lcParams,
-                    instruments, request.getFromDate(), request.getTillDate()
-            );
-
-            log.info("      📊 Получено сигналов: {}", signals.values().stream().mapToInt(List::size).sum());
-
-            if (signals.isEmpty()) continue;
-
-            // Преобразуем в Map для быстрого доступа
-            Map<String, Map<String, Signal>> signalMap = toSignalMap(signals);
-
-            // Загружаем минутные данные
-            Map<String, List<MEUniversal.MinuteCandle>> minuteData = dataLoadService.loadMinuteCandlesForSignals(
-                    conn, signals, request.getFromDate(), request.getTillDate()
-            );
-
-            // Запускаем симуляцию
-            SimulationResult result = meUniversal.simulateFromData(
-                    minuteData, signalMap, strategyName, meConfig, userId
-            );
-
-            // ========== СОХРАНЕНИЕ В КЕШ ==========
-            if (cacheEnabled && cacheService != null && result != null) {
-                SimulationResultCache cacheEntry = new SimulationResultCache(result);
-                cacheService.put(resultCacheKey, cacheEntry, resultsTtl);
-                log.info("      📦 Результат сохранён в кеш");
-            }
-            // ====================================
-
-            log.info("      ✅ Симуляция завершена");
-        }
-
-        if (processedCount == 0) {
-            log.warning("⚠️ Ни одна стратегия не включена!");
-        } else {
-            log.success("Обработано стратегий: {}", processedCount);
         }
 
         log.finish("РАСЧЁТ ЗАВЕРШЁН", startTime);
+    }
+
+    private void processStrategy(CalculationRequest request, Connection conn, String userId,
+                                 List<String> instruments, String strategyName,
+                                 Map<String, Object> strategyConfig) throws Exception {
+
+        String resultCacheKey = buildResultCacheKey(userId, strategyName, instruments,
+                request.getFromDate(), request.getTillDate(), strategyConfig);
+
+        if (cacheEnabled && cacheService != null) {
+            try {
+                SimulationResultCache cacheEntry = cacheService.get(resultCacheKey, SimulationResultCache.class);
+                if (cacheEntry != null) {
+                    log.info("      📦 Cache HIT! Результат из кеша");
+                    log.info("      📊 Капитал: {} | Сделок: {} | LONG: {} | SHORT: {}",
+                            cacheEntry.getFinalCapital(),
+                            cacheEntry.getTotalTrades(),
+                            cacheEntry.getLongTrades(),
+                            cacheEntry.getShortTrades());
+                    return;
+                }
+            } catch (Exception e) {
+                log.warning("      ⚠️ Ошибка чтения кеша: {}", e.getMessage());
+                // Если ошибка кеша - игнорируем и идём дальше
+            }
+            log.info("      📦 Cache MISS - выполняем симуляцию");
+        }
+
+        Map<String, Object> oscParams = (Map<String, Object>) strategyConfig.get("oscelytor");
+        Map<String, Object> trendParams = (Map<String, Object>) strategyConfig.get("trend");
+        Map<String, Object> lcParams = (Map<String, Object>) strategyConfig.get("lc");
+        Map<String, Object> meConfig = buildMeConfig(strategyConfig);
+
+        if (!(boolean) meConfig.getOrDefault("enabled", false)) {
+            log.info("      ⏭️ ME отключена");
+            return;
+        }
+
+        log.info("      🔍 Получение сигналов для стратегии '{}'...", strategyName);
+        Map<String, List<Signal>> signals = signalService.getSignals(
+                conn, strategyName, oscParams, trendParams, lcParams,
+                instruments, request.getFromDate(), request.getTillDate()
+        );
+
+        log.info("      📊 Получено сигналов: {}", signals.values().stream().mapToInt(List::size).sum());
+
+        if (signals.isEmpty()) {
+            log.info("      ⚠️ Нет сигналов для стратегии {}", strategyName);
+            return;
+        }
+
+        log.info("      🔄 Преобразование сигналов в Map...");
+        Map<String, Map<String, Signal>> signalMap = toSignalMap(signals);
+
+        log.info("      📥 Загрузка минутных данных...");
+        Map<String, List<MEUniversal.MinuteCandle>> minuteData = dataLoadService.loadMinuteCandlesForSignals(
+                conn, signals, request.getFromDate(), request.getTillDate()
+        );
+
+        log.info("      📊 Загружено минутных свечей: {}",
+                minuteData.values().stream().mapToInt(List::size).sum());
+
+        log.info("      🚀 Запуск симуляции...");
+        SimulationResult result = meUniversal.simulateFromData(
+                minuteData, signalMap, strategyName, meConfig, userId
+        );
+
+        if (cacheEnabled && cacheService != null && result != null) {
+            try {
+                SimulationResultCache cacheEntry = new SimulationResultCache(result);
+                cacheService.put(resultCacheKey, cacheEntry, resultsTtl);
+                log.info("      📦 Результат сохранён в кеш");
+            } catch (Exception e) {
+                log.warning("      ⚠️ Ошибка сохранения в кеш: {}", e.getMessage());
+            }
+        }
+
+        log.info("      ✅ Симуляция завершена");
     }
 
     private Map<String, Object> buildMeConfig(Map<String, Object> strategyConfig) {
@@ -201,6 +217,37 @@ public class OrchestratorService {
                 String.join(",", sortedInstruments),
                 fromDate, toDate,
                 paramsHash);
+    }
+
+    public SimulationResult calculateAndReturn(CalculationRequest request, Connection conn,
+                                               String strategyName, Map<String, Object> strategyConfig) throws SQLException {
+        // Выполняем расчёт
+        calculate(request, conn);
+
+        // Забираем результат из кеша
+        String resultKey = buildResultCacheKey(
+                request.getUserId(),
+                strategyName,
+                request.getInstruments(),
+                request.getFromDate(),
+                request.getTillDate(),
+                strategyConfig
+        );
+
+        if (cacheEnabled && cacheService != null) {
+            SimulationResultCache cacheEntry = cacheService.get(resultKey, SimulationResultCache.class);
+            if (cacheEntry != null) {
+                return cacheEntry.toSimulationResult();
+            }
+        }
+
+        return null;
+    }
+
+    @PreDestroy
+    public void cleanup() {
+        log.info("🧹 OrchestratorService shutdown - no active simulations");
+        // Если есть флаг активной симуляции, можно его сбросить
     }
     // ======================================
 }

@@ -17,7 +17,10 @@ public class BollingerSignalStrategy implements SignalStrategy {
                 WHEN close > (middle + %f * std) THEN 'SELL'
                 ELSE 'NONE'
             END as signal,
-            1.0 as strength
+            1.0 as strength,
+            middle as middle_band,
+            (middle - %f * std) as lower_band,
+            (middle + %f * std) as upper_band
         FROM (
             SELECT 
                 symbol, date, close,
@@ -44,14 +47,22 @@ public class BollingerSignalStrategy implements SignalStrategy {
         double k = (double) params.getOrDefault("bb_k", 2.0);
         String instrumentsStr = String.join("','", instruments);
 
+        // ВСЕ ПАРАМЕТРЫ ДОЛЖНЫ БЫТЬ В ПРАВИЛЬНОМ ПОРЯДКЕ И ТИПЕ
         return String.format(Locale.US, QUERY_TEMPLATE,
-                k, k,                    // 1-2: для CASE
-                period - 1,              // 3: для middle
-                period - 1,              // 4: для std
-                period - 1,              // 5: для days_count
-                instrumentsStr, fromDate, toDate,  // 6-8
-                period,                  // 9: для days_count >= %d
-                k, k);                   // 10-11: для WHERE
+                k,      // 1: %f для CASE (close < middle - k * std)
+                k,      // 2: %f для CASE (close > middle + k * std)
+                k,      // 3: %f для lower_band
+                k,      // 4: %f для upper_band
+                period - 1,  // 5: %d для middle (ROWS BETWEEN)
+                period - 1,  // 6: %d для std
+                period - 1,  // 7: %d для days_count
+                instrumentsStr,  // 8: %s
+                fromDate,       // 9: %s
+                toDate,         // 10: %s
+                period,         // 11: %d для days_count >=
+                k,              // 12: %f для WHERE (close < middle - k * std)
+                k               // 13: %f для WHERE (close > middle + k * std)
+        );
     }
 
     @Override

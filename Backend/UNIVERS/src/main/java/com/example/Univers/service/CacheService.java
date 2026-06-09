@@ -29,6 +29,7 @@ public class CacheService {
     public void put(String key, Object value, long ttlSeconds) {
         if (value != null) {
             redisTemplate.opsForValue().set(key, value, ttlSeconds, TimeUnit.SECONDS);
+            System.out.println("📦 CACHE PUT: " + key);
         }
     }
 
@@ -39,12 +40,10 @@ public class CacheService {
             return null;
         }
 
-        // Если это уже нужный тип
         if (clazz.isInstance(value)) {
             return (T) value;
         }
 
-        // Пробуем десериализовать через JSON
         try {
             String json = objectMapper.writeValueAsString(value);
             return objectMapper.readValue(json, clazz);
@@ -90,7 +89,7 @@ public class CacheService {
                 strategyName,
                 String.join(",", instruments),
                 fromDate, toDate,
-                params.hashCode());
+                String.valueOf(params.hashCode()));
     }
 
     public String buildMinuteDataKey(List<String> instruments, String fromDate, String toDate) {
