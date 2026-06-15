@@ -58,9 +58,8 @@ public class RedisTaskListener implements MessageListener {
                 orchestratorService.calculate(request, conn);
             }
 
-            // 2. Получаем список всех стратегий из запроса
-            Map<String, Object> parameters = request.getParameters();
-            Map<String, Object> strategies = (Map<String, Object>) parameters.get("strategies");
+            // 2. Получаем список всех стратегий из запроса (новый формат)
+            List<StrategyConfig> strategies = request.getStrategies();
 
             if (strategies == null || strategies.isEmpty()) {
                 System.err.println("   ❌ No strategies found in request");
@@ -71,23 +70,20 @@ public class RedisTaskListener implements MessageListener {
             // 3. Собираем результаты для КАЖДОЙ стратегии
             List<SimulationResult> allResults = new ArrayList<>();
 
-            for (String strategyName : strategies.keySet()) {
-                Map<String, Object> strategyConfig = (Map<String, Object>) strategies.get(strategyName);
-                Boolean enabled = (Boolean) strategyConfig.get("enabled");
-
-                if (enabled == null || !enabled) {
-                    System.out.println("   ⏭️ Strategy '" + strategyName + "' is disabled, skipping");
+            for (StrategyConfig strategyConfig : strategies) {
+                if (!strategyConfig.isEnabled()) {
+                    System.out.println("   ⏭️ Strategy '" + strategyConfig.getName() + "' is disabled, skipping");
                     continue;
                 }
 
-                System.out.println("   📊 Fetching result for strategy: " + strategyName);
+                System.out.println("   📊 Fetching result for strategy: " + strategyConfig.getName());
 
-                SimulationResult result = getResultFromCache(request, strategyName, strategyConfig);
+                SimulationResult result = getResultFromCache(request, strategyConfig);
                 if (result != null) {
                     allResults.add(result);
                     System.out.println("      ✅ Capital: " + result.getFinalCapital() + ", Trades: " + result.getTotalTrades());
                 } else {
-                    System.out.println("      ⚠️ Result not found for strategy: " + strategyName);
+                    System.out.println("      ⚠️ Result not found for strategy: " + strategyConfig.getName());
                 }
             }
 
@@ -96,7 +92,7 @@ public class RedisTaskListener implements MessageListener {
             taskResult.setTaskId(taskId);
             taskResult.setUserId(userId);
             taskResult.setStatus("COMPLETED");
-            taskResult.setResults(allResults);  // ← список результатов
+            taskResult.setResults(allResults);
             taskResult.setTimestamp(LocalDateTime.now().toString());
 
             redisPublisher.publish("results", taskResult);
@@ -111,13 +107,24 @@ public class RedisTaskListener implements MessageListener {
         }
     }
 
-    private SimulationResult getResultFromCache(CalculationRequest request, String strategyName, Map<String, Object> strategyConfig) {
+    private SimulationResult getResultFromCache(CalculationRequest request, StrategyConfig strategyConfig) {
         if (!cacheEnabled || cacheService == null) {
             return null;
         }
 
         try {
-            String cacheKey = buildCacheKey(request, strategyName, strategyConfig);
+            // Получаем список символов для этой стратегии
+            List<String> strategyInstruments = request.getInstruments().stream()
+                    .filter(strategyConfig::shouldProcessSymbol)
+                    .collect(java.util.stream.Collectors.toList());
+
+            if (strategyInstruments.isEmpty()) {
+                return null;
+            }
+
+            String cacheKey = buildCacheKey(request, strategyConfig, strategyInstruments);
+            System.out.println("   Looking for cache key: " + cacheKey);
+
             SimulationResultCache cached = cacheService.get(cacheKey, SimulationResultCache.class);
             if (cached != null) {
                 return cached.toSimulationResult();
@@ -129,32 +136,22 @@ public class RedisTaskListener implements MessageListener {
         return null;
     }
 
-    @SuppressWarnings("unchecked")
-    private String buildCacheKey(CalculationRequest request, String strategyName, Map<String, Object> strategyConfig) {
-        java.util.List<String> sortedInstruments = new java.util.ArrayList<>(request.getInstruments());
+    private String buildCacheKey(CalculationRequest request, StrategyConfig strategyConfig, List<String> instruments) {
+        List<String> sortedInstruments = new ArrayList<>(instruments);
         java.util.Collections.sort(sortedInstruments);
 
-        Map<String, Object> oscParams = (Map<String, Object>) strategyConfig.get("oscelytor");
-        Map<String, Object> trendParams = (Map<String, Object>) strategyConfig.get("trend");
-        Map<String, Object> lcParams = (Map<String, Object>) strategyConfig.get("lc");
-        Map<String, Object> moneyManagement = (Map<String, Object>) strategyConfig.get("money_management");
-        Map<String, Object> entry = (Map<String, Object>) strategyConfig.get("entry");
-        Map<String, Object> signalPriority = (Map<String, Object>) strategyConfig.get("signal_priority");
-        Map<String, Object> trendFilter = (Map<String, Object>) strategyConfig.get("trend_filter");
-
         int paramsHash = java.util.Objects.hash(
-                oscParams != null ? oscParams.hashCode() : 0,
-                trendParams != null ? trendParams.hashCode() : 0,
-                lcParams != null ? lcParams.hashCode() : 0,
-                moneyManagement != null ? moneyManagement.hashCode() : 0,
-                entry != null ? entry.hashCode() : 0,
-                signalPriority != null ? signalPriority.hashCode() : 0,
-                trendFilter != null ? trendFilter.hashCode() : 0
+                strategyConfig.getSettings() != null ? strategyConfig.getSettings().hashCode() : 0,
+                strategyConfig.getTrend() != null ? strategyConfig.getTrend().hashCode() : 0,
+                strategyConfig.getLc() != null ? strategyConfig.getLc().hashCode() : 0,
+                strategyConfig.getMoneyManagement() != null ? strategyConfig.getMoneyManagement().hashCode() : 0,
+                strategyConfig.getEntry() != null ? strategyConfig.getEntry().hashCode() : 0,
+                strategyConfig.getSignalPriority() != null ? strategyConfig.getSignalPriority().hashCode() : 0,
+                strategyConfig.getTrendFilter() != null ? strategyConfig.getTrendFilter().hashCode() : 0
         );
 
-        return String.format("result:%s:%s:%s:%s:%s:%d",
-                request.getUserId(),
-                strategyName,
+        return String.format("result:%s:%s:%s:%s:%d",
+                strategyConfig.getName(),
                 String.join(",", sortedInstruments),
                 request.getFromDate(),
                 request.getTillDate(),

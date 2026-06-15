@@ -1,14 +1,19 @@
 package com.example.Univers.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class CalculationRequest {
-
     private String userId;
-    private String strategy;
-    private List<String> instruments;
+
+    @JsonProperty("total_capital")
+    private BigDecimal totalCapital;
+
+    @JsonProperty("capital_mode")
+    private String capitalMode = "shared";  // "allocation" или "shared"
 
     @JsonProperty("from_date")
     private String fromDate;
@@ -16,17 +21,18 @@ public class CalculationRequest {
     @JsonProperty("till_date")
     private String tillDate;
 
-    private Map<String, Object> parameters;
+    private List<String> instruments;
+    private List<StrategyConfig> strategies;
 
-    // Геттеры и сеттеры
+    // геттеры и сеттеры
     public String getUserId() { return userId; }
     public void setUserId(String userId) { this.userId = userId; }
 
-    public String getStrategy() { return strategy; }
-    public void setStrategy(String strategy) { this.strategy = strategy; }
+    public BigDecimal getTotalCapital() { return totalCapital; }
+    public void setTotalCapital(BigDecimal totalCapital) { this.totalCapital = totalCapital; }
 
-    public List<String> getInstruments() { return instruments; }
-    public void setInstruments(List<String> instruments) { this.instruments = instruments; }
+    public String getCapitalMode() { return capitalMode; }
+    public void setCapitalMode(String capitalMode) { this.capitalMode = capitalMode; }
 
     public String getFromDate() { return fromDate; }
     public void setFromDate(String fromDate) { this.fromDate = fromDate; }
@@ -34,6 +40,17 @@ public class CalculationRequest {
     public String getTillDate() { return tillDate; }
     public void setTillDate(String tillDate) { this.tillDate = tillDate; }
 
-    public Map<String, Object> getParameters() { return parameters; }
-    public void setParameters(Map<String, Object> parameters) { this.parameters = parameters; }
+    public List<String> getInstruments() { return instruments; }
+    public void setInstruments(List<String> instruments) { this.instruments = instruments; }
+
+    public List<StrategyConfig> getStrategies() { return strategies; }
+    public void setStrategies(List<StrategyConfig> strategies) { this.strategies = strategies; }
+
+    public boolean isAllocationMode() {
+        return "allocation".equalsIgnoreCase(capitalMode);
+    }
+
+    public boolean isSharedMode() {
+        return "shared".equalsIgnoreCase(capitalMode);
+    }
 }

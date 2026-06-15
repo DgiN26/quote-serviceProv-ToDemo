@@ -1,0 +1,232 @@
+{
+  "userId": "google_play_user_123460",
+  "total_capital": 1000000,
+  "capital_mode": "allocation",
+  "from_date": "2024-04-14",
+  "till_date": "2026-04-15",
+  "instruments": ["SBER", "GAZP", "LKOH", "ROSN", "VTBR", "TATN", "NVTK", "PLZL", "MGNT", "MOEX",
+    "CHMF", "GMKN", "MTSS", "SNGS", "TATNP", "YNDX", "AFKS", "ALRS", "BANE", "DSKY",
+    "FEES", "FIVE", "HYDR", "IRAO", "MAGN", "MFON", "MVID", "NLMK", "PHOR", "PIKK",
+    "POLY", "RASP", "RUAL", "SBERP", "SELG", "SGZH", "SIBN", "SMLT", "TRNFP", "UPRO",
+    "AFLT", "AGRO", "AKRN", "AMEZ", "APTK", "ARSA", "ASSB", "AVAN", "BANEP", "BELU",
+    "BLNG", "BRZL", "BSPB", "BURY", "CBOM", "CHEP", "CHKZ", "CMMT", "CNTL", "COLC",
+    "DASB", "DELI", "DIOD", "DIXY", "DNEP", "DZRD", "EELT", "ELTZ", "ENPG", "EPGL",
+    "ESMO", "ETLN", "FESH", "FINT", "FORT", "FRZA", "FUEL", "GAZC", "GEMA", "GLTR",
+    "GTRK", "GTSS", "HALS", "HRUS", "HSPB", "HSTC", "IGST", "INAR", "INGR", "INTP",
+    "ISKJ", "JNOS", "KAZT", "KBSB", "KBTK", "KDSB", "KLSB", "KLZC", "KMAZ", "KMEZ",
+    "KOGK", "KRKN", "KROT", "KUZB", "LIFE", "LNZL", "LPSB", "LSRG", "LVHK", "MAGE",
+    "MBNK", "MFGS", "MGTS", "MISB", "MRKZ", "MRKV", "MRSB", "MRKY", "MSRS", "MSTT",
+    "MTLR", "NAUK", "NFAZ", "NKNC", "NKSH", "NNSB", "NSVZ", "OGKB", "PMSB", "PRMB",
+    "RBCM", "RGSS", "RNFT", "TEST"],
+  "strategies": [
+    {
+      "name": "rsi",
+      "enabled": true,
+      "allocation": 0.1,
+      "instruments": ["ALL"],
+      "settings": {
+        "rsi_period": 14,
+        "oversold": 30,
+        "overbought": 70
+      },
+      "money_management": {
+        "position_size_percent": 2.0,
+        "stop_loss_percent": 2.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": true,
+        "hour": 10,
+        "minute": 15
+      }
+    },
+    {
+      "name": "macd",
+      "enabled": true,
+      "allocation": 0.1,
+      "instruments": ["SBER", "GAZP", "LKOH"],
+      "settings": {
+        "fast_period": 12,
+        "slow_period": 26,
+        "signal_period": 9
+      },
+      "money_management": {
+        "position_size_percent": 2.0,
+        "stop_loss_percent": 2.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": true,
+        "hour": 10,
+        "minute": 15
+      }
+    },
+    {
+      "name": "bollinger",
+      "enabled": true,
+      "allocation": 0.1,
+      "instruments": ["SBER", "GAZP", "LKOH"],
+      "settings": {
+        "bb_period": 20,
+        "bb_k": 2.0
+      },
+      "money_management": {
+        "position_size_percent": 2.0,
+        "stop_loss_percent": 2.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": true,
+        "hour": 10,
+        "minute": 15
+      }
+    },
+    {
+      "name": "stochastic",
+      "enabled": true,
+      "allocation": 0.1,
+      "instruments": ["SBER", "GAZP", "LKOH"],
+      "settings": {
+        "k_period": 14,
+        "d_period": 3,
+        "oversold": 20,
+        "overbought": 80
+      },
+      "money_management": {
+        "position_size_percent": 2.0,
+        "stop_loss_percent": 2.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": true,
+        "hour": 10,
+        "minute": 15
+      }
+    },
+    {
+      "name": "ma_cross",
+      "enabled": true,
+      "allocation": 0.1,
+      "instruments": ["ALL"],
+      "settings": {
+        "fast_period": 10,
+        "slow_period": 40
+      },
+      "money_management": {
+        "position_size_percent": 2.0,
+        "stop_loss_percent": 2.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": true,
+        "hour": 10,
+        "minute": 15
+      }
+    },
+    {
+      "name": "adx",
+      "enabled": true,
+      "allocation": 0.1,
+      "instruments": ["SBER", "GAZP", "LKOH"],
+      "settings": {
+        "adx_period": 14,
+        "trend_strong": 25.0
+      },
+      "money_management": {
+        "position_size_percent": 2.0,
+        "stop_loss_percent": 2.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": true,
+        "hour": 10,
+        "minute": 15
+      }
+    },
+    {
+      "name": "ichimoku",
+      "enabled": true,
+      "allocation": 0.1,
+      "instruments": ["SBER", "GAZP", "LKOH"],
+      "settings": {
+        "tenkan_period": 9,
+        "kijun_period": 26,
+        "senkou_b_period": 52
+      },
+      "money_management": {
+        "position_size_percent": 2.0,
+        "stop_loss_percent": 2.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": true,
+        "hour": 10,
+        "minute": 15
+      }
+    },
+    {
+      "name": "keltner",
+      "enabled": true,
+      "allocation": 0.1,
+      "instruments": ["ALL"],
+      "settings": {
+        "kc_period": 20,
+        "kc_multiplier": 1.5,
+        "atr_period": 20
+      },
+      "money_management": {
+        "position_size_percent": 2.0,
+        "stop_loss_percent": 2.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": false,
+        "hour": 10,
+        "minute": 15
+      }
+    },
+    {
+      "name": "turtle",
+      "enabled": true,
+      "allocation": 0.05,
+      "instruments": ["TEST"],
+      "settings": {
+        "system1_entry": 20,
+        "system1_exit": 10,
+        "system2_entry": 55,
+        "system2_exit": 20,
+        "use_system1": true,
+        "use_system2": false
+      },
+      "money_management": {
+        "position_size_percent": 2.0,
+        "stop_loss_percent": 2.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": false,
+        "hour": 10,
+        "minute": 0
+      }
+    },
+    {
+      "name": "elliott",
+      "enabled": true,
+      "allocation": 0.05,
+      "instruments": ["SBER", "GAZP", "LKOH"],
+      "settings": {
+        "min_wave_amplitude": 2.0
+      },
+      "money_management": {
+        "position_size_percent": 1.0,
+        "stop_loss_percent": 1.0,
+        "apply_commission": true
+      },
+      "entry": {
+        "entry_at_first_minute": true,
+        "hour": 10,
+        "minute": 0
+      }
+    }
+  ]
+}

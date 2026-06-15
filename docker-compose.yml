@@ -58,8 +58,9 @@ services:
       INGESTION_TIMEOUT_SECONDS: ${INGESTION_TIMEOUT_SECONDS:-3600}
       BATCH_SIZE: ${BATCH_SIZE:-1000}
     volumes:
-      - ${HISTORICAL_DUMPS_PATH:-./historical_dumps}:/data/dumps:ro
+      - ${HISTORICAL_DUMPS_PATH:-./historical_dumps}:/data/dumps:rw
       - ./Backend/Ingestion/config:/app/config:ro
+      - ingestion_marker:/data/.last_loaded_date 
     networks:
       - trading-net
     restart: "${INGESTION_RESTART:-no}"
@@ -125,6 +126,8 @@ networks:
     name: ${NETWORK_NAME:-trading-net}
 
 volumes:
+  ingestion_marker:
+    driver: local
   clickhouse_data:
     name: ${CLICKHOUSE_DATA_VOLUME:-clickhouse_data}
     driver: local

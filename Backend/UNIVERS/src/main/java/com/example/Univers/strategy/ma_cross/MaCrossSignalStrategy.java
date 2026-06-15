@@ -63,11 +63,11 @@ public class MaCrossSignalStrategy implements SignalStrategy {
         String instrumentsStr = String.join("','", instruments);
 
         return String.format(Locale.US, QUERY_TEMPLATE,
-                fastPeriod - 1, fastPeriod - 1,   // для ma_fast
-                instrumentsStr, fromDate, toDate,  // для ma_fast_calc
-                slowPeriod - 1, slowPeriod - 1,    // для ma_slow
-                instrumentsStr, fromDate, toDate,  // для ma_slow_calc
-                fastPeriod, slowPeriod);           // для WHERE
+                fastPeriod - 1, fastPeriod - 1,
+                instrumentsStr, fromDate, toDate,
+                slowPeriod - 1, slowPeriod - 1,
+                instrumentsStr, fromDate, toDate,
+                fastPeriod, slowPeriod);
     }
 
     @Override

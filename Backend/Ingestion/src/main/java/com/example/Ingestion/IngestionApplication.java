@@ -18,7 +18,17 @@ public class IngestionApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		System.out.println("=== STARTING DATA INGESTION ===");
-		dumpLoader.loadAll();
-		System.out.println("=== DATA INGESTION COMPLETED ===");
+
+		try {
+			dumpLoader.loadAll();
+			System.out.println("=== DATA INGESTION COMPLETED ===");
+		} catch (Exception e) {
+			System.err.println("=== DATA INGESTION FAILED: " + e.getMessage() + " ===");
+			e.printStackTrace();
+			System.exit(1);  // Выход с ошибкой
+		}
+
+		// Принудительно завершаем приложение после загрузки
+		System.exit(0);
 	}
 }

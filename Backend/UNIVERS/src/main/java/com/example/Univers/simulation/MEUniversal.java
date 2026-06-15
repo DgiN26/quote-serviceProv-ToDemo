@@ -4,12 +4,15 @@ import com.example.Univers.model.SimulationResult;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.example.Univers.model.Signal;
+import com.example.Univers.service.DataLoadService;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -85,7 +88,20 @@ public class MEUniversal {
     private final Object dayTrackingLock = new Object();
     private long lastProcessedTimestamp = 0;
 
+    // ========== DataLoadService для загрузки цен ==========
+    private DataLoadService dataLoadService;
+
+    // ========== КОНСТРУКТОРЫ ==========
+    public MEUniversal() {
+        this.dataLoadService = null;
+    }
+
+    public MEUniversal(DataLoadService dataLoadService) {
+        this.dataLoadService = dataLoadService;
+    }
+
     // ========== ОПТИМИЗИРОВАННЫЙ КЛАСС СВЕЧИ ==========
+
     /**
      * Оптимизированная свеча для экономии памяти
      * - price: double (цена не требует BigDecimal)
@@ -189,7 +205,8 @@ public class MEUniversal {
             Map<String, Map<String, Signal>> signalMap,
             String strategyName,
             Map<String, Object> meConfig,
-            String userId) {
+            String userId,
+            Connection conn) {
 
         resetState();
         parseConfig(meConfig);
@@ -213,6 +230,15 @@ public class MEUniversal {
         System.out.println("🎯 Приоритет: " + signalPriorityFirst + " → " + signalPrioritySecond + " → " + signalPriorityThird);
         System.out.println("📝 Лог сделок: " + tradeLogPath);
         System.out.println("📝 Лог отчёта: " + otchetLogPath);
+
+        // ========== ОПТИМИЗАЦИЯ: если нет минутных данных, используем дневные ==========
+        boolean useIntraday = !minuteData.isEmpty();
+        System.out.println("📊 Режим симуляции: " + (useIntraday ? "ВНУТРИДНЕВНОЙ" : "ДНЕВНОЙ"));
+
+        if (!useIntraday) {
+            return simulateFromDailyData(signalMap, strategyName, userId, conn);
+        }
+        // ============================================================
 
         long startTime = System.currentTimeMillis();
 
@@ -247,11 +273,13 @@ public class MEUniversal {
         Map<String, String> currentDayForSymbol = new ConcurrentHashMap<>();
 
         for (TimelineEvent event : timeline) {
-            lastProcessedTimestamp = event.timestamp;
             if (shutdownRequested) {
                 System.out.println("⚠️ Shutdown requested, stopping simulation...");
                 break;
             }
+
+            lastProcessedTimestamp = event.timestamp;  // сохраняем последнее время
+
             String symbol = event.symbol;
             double price = event.price;
             long timestamp = event.timestamp;
@@ -263,7 +291,7 @@ public class MEUniversal {
             String currentDay = currentDayForSymbol.get(symbol);
             if (!day.equals(currentDay)) {
                 currentDayForSymbol.put(symbol, day);
-                // ИСПРАВЛЕНО: не кладём null в Map
+                // НЕ кладём null в Map
                 if (event.signalForDay != null) {
                     pendingSignal.put(symbol, event.signalForDay);
                 } else {
@@ -285,10 +313,10 @@ public class MEUniversal {
                 if (getCurrentCapital().compareTo(size) >= 0) {
                     if (shouldEnterLong(todaysSignal) && isTrendAllowed("LONG", getTrend(symbol, day))) {
                         executeLong(symbol, price, timestamp);
-                        pendingSignal.remove(symbol);  // ИСПРАВЛЕНО: remove вместо put(null)
+                        pendingSignal.remove(symbol);
                     } else if (shouldEnterShort(todaysSignal) && isTrendAllowed("SHORT", getTrend(symbol, day))) {
                         executeShort(symbol, price, timestamp);
-                        pendingSignal.remove(symbol);  // ИСПРАВЛЕНО: remove вместо put(null)
+                        pendingSignal.remove(symbol);
                     }
                 }
                 pos = openPositions.get(symbol);
@@ -315,10 +343,10 @@ public class MEUniversal {
             if (pos != null && todaysSignal != null) {
                 if (pos.type.equals("LONG") && shouldExitLong(todaysSignal)) {
                     closeLong(pos, price, timestamp);
-                    pendingSignal.remove(symbol);  // ИСПРАВЛЕНО: remove вместо put(null)
+                    pendingSignal.remove(symbol);
                 } else if (pos.type.equals("SHORT") && shouldExitShort(todaysSignal)) {
                     closeShort(pos, price, timestamp);
-                    pendingSignal.remove(symbol);  // ИСПРАВЛЕНО: remove вместо put(null)
+                    pendingSignal.remove(symbol);
                 }
             }
 
@@ -355,6 +383,142 @@ public class MEUniversal {
                 duration,
                 tradeLogPath,
                 otchetLogPath
+        );
+    }
+
+    /**
+     * Упрощённая симуляция на дневных данных (без минут)
+     * Вход/выход по сигналам на дневных свечах с РЕАЛЬНЫМИ ЦЕНАМИ
+     */
+    private SimulationResult simulateFromDailyData(
+            Map<String, Map<String, Signal>> signalMap,
+            String strategyName,
+            String userId,
+            Connection conn) {
+
+        long startTime = System.currentTimeMillis();
+
+        if (dataLoadService == null || conn == null) {
+            System.err.println("⚠️ Невозможно загрузить цены: dataLoadService или conn = null");
+            return createEmptyResult(strategyName, userId, startTime);
+        }
+
+        // 1. Загружаем реальные цены из daily_candles
+        Set<String> symbols = signalMap.keySet();
+        Map<String, Map<String, BigDecimal>> dailyPrices;
+
+        try {
+            dailyPrices = dataLoadService.loadDailyPrices(conn, symbols,
+                    "2024-04-14", "2026-04-15");
+            System.out.println("📊 Загружено цен для " + dailyPrices.size() + " символов");
+        } catch (SQLException e) {
+            System.err.println("❌ Ошибка загрузки дневных цен: " + e.getMessage());
+            return createEmptyResult(strategyName, userId, startTime);
+        }
+
+        // 2. Собираем все сигналы с ценами
+        List<DailySignalWithPrice> allSignals = new ArrayList<>();
+
+        for (Map.Entry<String, Map<String, Signal>> symbolEntry : signalMap.entrySet()) {
+            String symbol = symbolEntry.getKey();
+            Map<String, BigDecimal> symbolPrices = dailyPrices.get(symbol);
+
+            if (symbolPrices == null) {
+                System.err.println("⚠️ Нет цен для символа: " + symbol);
+                continue;
+            }
+
+            for (Map.Entry<String, Signal> dayEntry : symbolEntry.getValue().entrySet()) {
+                String date = dayEntry.getKey();
+                Signal signal = dayEntry.getValue();
+
+                BigDecimal price = symbolPrices.get(date);
+                if (price == null) continue;
+
+                allSignals.add(new DailySignalWithPrice(symbol, date, signal, price));
+            }
+        }
+
+        // 3. Сортируем по дате
+        allSignals.sort(Comparator.comparing(ds -> ds.date));
+
+        System.out.println("📊 Всего дневных сигналов: " + allSignals.size());
+
+        // 4. Обрабатываем сигналы
+        for (DailySignalWithPrice ds : allSignals) {
+            String symbol = ds.symbol;
+            Signal signal = ds.signal;
+            BigDecimal price = ds.price;
+            String date = ds.date;
+
+            long timestamp = toTimestamp(LocalDateTime.parse(date + "T" +
+                    (entryAtFirstMinute ? "10:00:00" : String.format("%02d:%02d:00", entryHour, entryMinute))));
+
+            Position pos = openPositions.get(symbol);
+
+            // Выход по сигналу
+            if (pos != null) {
+                boolean shouldExit = (pos.type.equals("LONG") && shouldExitLong(signal)) ||
+                        (pos.type.equals("SHORT") && shouldExitShort(signal));
+
+                if (shouldExit) {
+                    BigDecimal profit = pos.type.equals("LONG") ?
+                            pos.size.multiply(price.subtract(pos.entryPrice).divide(pos.entryPrice, 4, RoundingMode.HALF_UP)) :
+                            pos.size.multiply(pos.entryPrice.subtract(price).divide(pos.entryPrice, 4, RoundingMode.HALF_UP));
+
+                    BigDecimal commission = calculateCommission(pos.size);
+                    updateCapital(pos.size.add(profit).subtract(commission));
+
+                    long closeTimestamp = toTimestamp(LocalDateTime.parse(date + "T" + "18:00:00"));
+
+                    trades.add(new Trade(pos.symbol, pos.type, pos.entryPrice, price, profit, "SIGNAL", pos.openTimestamp, closeTimestamp));
+                    logTrade(pos, price, "SIGNAL", profit, closeTimestamp);
+                    sendOtchetTradeClosed(pos, price, profit, "SIGNAL", toLocalDateTime(closeTimestamp));
+                    sendOtchetPortfolioSnapshot(toLocalDateTime(closeTimestamp));
+
+                    openPositions.remove(symbol);
+                    continue;
+                }
+            }
+
+            // Вход по сигналу
+            if (pos == null) {
+                if (shouldEnterLong(signal)) {
+                    executeLongAtDay(symbol, price, timestamp);
+                } else if (shouldEnterShort(signal)) {
+                    executeShortAtDay(symbol, price, timestamp);
+                }
+            }
+        }
+
+        // 5. Закрываем все оставшиеся позиции
+        closeAllPositionsAtEnd(dailyPrices);
+
+        long duration = System.currentTimeMillis() - startTime;
+        BigDecimal finalCapital = getCurrentCapital();
+
+        appendSummary();
+        closeOtchetLog();
+
+        System.out.println("✅ Дневная симуляция завершена за " + duration + " ms");
+        System.out.println("   Капитал: " + finalCapital.setScale(2, RoundingMode.HALF_UP) +
+                " | Сделок: " + trades.size() + " | LONG: " + longSignals.get() + " | SHORT: " + shortSignals.get());
+
+        return new SimulationResult(
+                strategyName, userId, initialCapital, finalCapital,
+                trades.size(), (int) longSignals.get(), (int) shortSignals.get(),
+                (int) stopLossExecuted.get(), duration, tradeLogPath, otchetLogPath
+        );
+    }
+
+    /**
+     * Создаёт пустой результат при ошибке
+     */
+    private SimulationResult createEmptyResult(String strategyName, String userId, long startTime) {
+        long duration = System.currentTimeMillis() - startTime;
+        return new SimulationResult(
+                strategyName, userId, initialCapital, initialCapital,
+                0, 0, 0, 0, duration, tradeLogPath, otchetLogPath
         );
     }
 
@@ -480,7 +644,7 @@ public class MEUniversal {
         List<String> symbols = new ArrayList<>(openPositions.keySet());
 
         // Находим максимальное время из всех обработанных минут
-        long maxTimestamp = lastProcessedTimestamp; // нужно сохранить последнее время
+        long maxTimestamp = lastProcessedTimestamp;
 
         for (String symbol : symbols) {
             Position pos = openPositions.get(symbol);
@@ -501,11 +665,76 @@ public class MEUniversal {
 
             updateCapital(capitalChange);
 
-            // Теперь closeTimestamp = реальное время последней минуты
             trades.add(new Trade(pos.symbol, pos.type, pos.entryPrice, price, profit, "FORCED_CLOSE", pos.openTimestamp, closeTimestamp));
             logTrade(pos, price, "FORCED_CLOSE", profit, closeTimestamp);
             sendOtchetTradeClosed(pos, price, profit, "FORCED_CLOSE", toLocalDateTime(closeTimestamp));
             sendOtchetPortfolioSnapshot(toLocalDateTime(closeTimestamp));
+
+            openPositions.remove(symbol);
+        }
+    }
+
+    /**
+     * Вход в LONG позицию по дневному сигналу
+     */
+    private void executeLongAtDay(String symbol, BigDecimal price, long timestamp) {
+        BigDecimal size = getCurrentCapital().multiply(positionSizePercent);
+        BigDecimal commission = calculateCommission(size);
+
+        Position position = new Position(symbol, "LONG", price, size, timestamp);
+        openPositions.put(symbol, position);
+
+        updateCapital(size.negate().subtract(commission));
+        longSignals.incrementAndGet();
+
+        sendOtchetOpenPosition("LONG", symbol, price, size, toLocalDateTime(timestamp));
+    }
+
+    /**
+     * Вход в SHORT позицию по дневному сигналу
+     */
+    private void executeShortAtDay(String symbol, BigDecimal price, long timestamp) {
+        BigDecimal size = getCurrentCapital().multiply(positionSizePercent);
+        BigDecimal commission = calculateCommission(size);
+
+        Position position = new Position(symbol, "SHORT", price, size, timestamp);
+        openPositions.put(symbol, position);
+
+        updateCapital(size.negate().subtract(commission));
+        shortSignals.incrementAndGet();
+
+        sendOtchetOpenPosition("SHORT", symbol, price, size, toLocalDateTime(timestamp));
+    }
+
+    /**
+     * Закрытие всех позиций в конце периода с реальными ценами
+     */
+    private void closeAllPositionsAtEnd(Map<String, Map<String, BigDecimal>> dailyPrices) {
+        String endDate = "2026-04-15";
+        for (String symbol : new ArrayList<>(openPositions.keySet())) {
+            Position pos = openPositions.get(symbol);
+            if (pos == null) continue;
+
+            BigDecimal price = null;
+            Map<String, BigDecimal> symbolPrices = dailyPrices.get(symbol);
+            if (symbolPrices != null) {
+                price = symbolPrices.get(endDate);
+            }
+            if (price == null) price = pos.entryPrice;
+
+            long timestamp = toTimestamp(LocalDateTime.parse(endDate + "T" + "18:00:00"));
+
+            BigDecimal profit = pos.type.equals("LONG") ?
+                    pos.size.multiply(price.subtract(pos.entryPrice).divide(pos.entryPrice, 4, RoundingMode.HALF_UP)) :
+                    pos.size.multiply(pos.entryPrice.subtract(price).divide(pos.entryPrice, 4, RoundingMode.HALF_UP));
+
+            BigDecimal commission = calculateCommission(pos.size);
+            updateCapital(pos.size.add(profit).subtract(commission));
+
+            trades.add(new Trade(pos.symbol, pos.type, pos.entryPrice, price, profit, "FORCED_CLOSE", pos.openTimestamp, timestamp));
+            logTrade(pos, price, "FORCED_CLOSE", profit, timestamp);
+            sendOtchetTradeClosed(pos, price, profit, "FORCED_CLOSE", toLocalDateTime(timestamp));
+            sendOtchetPortfolioSnapshot(toLocalDateTime(timestamp));
 
             openPositions.remove(symbol);
         }
@@ -572,7 +801,6 @@ public class MEUniversal {
                         BigDecimal.ZERO :
                         profit.multiply(new BigDecimal("100")).divide(totalCost, 2, RoundingMode.HALF_UP);
 
-                // ИСПРАВЛЕНО: последняя колонка показывает ТЕКУЩИЙ КАПИТАЛ, а не прибыль
                 w.println(String.format("%-17s | %-17s | %-6s | %-10s | %12s | %12s | %+7.2f%% | %12s | %-20s | %12s",
                         toLocalDateTime(pos.openTimestamp).format(TRADE_TIME_FORMATTER),
                         toLocalDateTime(closeTimestamp).format(TRADE_TIME_FORMATTER),
@@ -581,9 +809,9 @@ public class MEUniversal {
                         pos.entryPrice.setScale(2, RoundingMode.HALF_UP),
                         exitPrice.setScale(2, RoundingMode.HALF_UP),
                         profitPercent,
-                        profit.setScale(2, RoundingMode.HALF_UP),      // ← P&L АБС (реальная прибыль сделки)
+                        profit.setScale(2, RoundingMode.HALF_UP),
                         reason,
-                        getCurrentCapital().setScale(2, RoundingMode.HALF_UP)  // ← КАПИТАЛ (общий капитал после сделки)
+                        getCurrentCapital().setScale(2, RoundingMode.HALF_UP)
                 ));
             } catch (Exception ignored) {}
         }
@@ -713,7 +941,6 @@ public class MEUniversal {
         event.put("profit", profit.setScale(2, RoundingMode.HALF_UP));
         event.put("profitPercent", profitPercent.setScale(2, RoundingMode.HALF_UP));
         event.put("closeReason", closeReason);
-        // ИСПРАВЛЕНО: pos.openTimestamp вместо pos.openTime
         event.put("entryTime", toLocalDateTime(pos.openTimestamp).format(TRADE_TIME_FORMATTER));
         event.put("exitTime", exitTime.format(TRADE_TIME_FORMATTER));
         event.put("currentCapital", getCurrentCapital().setScale(2, RoundingMode.HALF_UP));
@@ -787,7 +1014,6 @@ public class MEUniversal {
             openTimestamp = ot;
         }
 
-        // Для обратной совместимости
         LocalDateTime getOpenTime() {
             return LocalDateTime.ofInstant(
                     java.time.Instant.ofEpochMilli(openTimestamp),
@@ -818,7 +1044,24 @@ public class MEUniversal {
         }
     }
 
-    // ========== МЕТОДЫ СТРАТЕГИЙ (без изменений) ==========
+    /**
+     * Вспомогательный класс для дневных сигналов с ценой
+     */
+    private static class DailySignalWithPrice {
+        final String symbol;
+        final String date;
+        final Signal signal;
+        final BigDecimal price;
+
+        DailySignalWithPrice(String symbol, String date, Signal signal, BigDecimal price) {
+            this.symbol = symbol;
+            this.date = date;
+            this.signal = signal;
+            this.price = price;
+        }
+    }
+
+    // ========== МЕТОДЫ СТРАТЕГИЙ ==========
 
     private boolean shouldEnterLong(Signal signal) {
         if (signal == null) return false;
@@ -863,10 +1106,40 @@ public class MEUniversal {
 
     @SuppressWarnings("unchecked")
     private void parseConfig(Map<String, Object> config) {
-        Map<String, Object> mm = (Map<String, Object>) config.getOrDefault("money_management", Collections.emptyMap());
-        initialCapital = new BigDecimal(mm.getOrDefault("initial_capital", 1000000).toString());
+        if (config == null) {
+            config = Collections.emptyMap();
+        }
+
+        // ========== СНАЧАЛА ЧИТАЕМ initial_capital ИЗ КОРНЯ КОНФИГА ==========
+        BigDecimal capitalFromRoot = null;
+        if (config.containsKey("initial_capital")) {
+            Object ic = config.get("initial_capital");
+            if (ic instanceof Number) {
+                capitalFromRoot = new BigDecimal(ic.toString());
+            } else if (ic instanceof String) {
+                capitalFromRoot = new BigDecimal((String) ic);
+            } else if (ic instanceof BigDecimal) {
+                capitalFromRoot = (BigDecimal) ic;
+            }
+            System.out.println("📊 initial_capital из корня: " + capitalFromRoot);
+        }
+        // ===================================================================
+
+        // money_management
+        Map<String, Object> mm = (Map<String, Object>) config.get("money_management");
+        if (mm == null) mm = Collections.emptyMap();
+
+        // Приоритет: initial_capital из корня > money_management > дефолт 1_000_000
+        if (capitalFromRoot != null) {
+            initialCapital = capitalFromRoot;
+        } else {
+            initialCapital = new BigDecimal(mm.getOrDefault("initial_capital", 1000000).toString());
+        }
         currentCapital = initialCapital;
         maxCapital = initialCapital;
+
+        System.out.println("💰 Капитал установлен: " + initialCapital);
+
         positionSizePercent = new BigDecimal(mm.getOrDefault("position_size_percent", 5.0).toString())
                 .divide(new BigDecimal("100"), 4, RoundingMode.HALF_UP);
         stopLossPercent = new BigDecimal(mm.getOrDefault("stop_loss_percent", 5.0).toString())
@@ -874,17 +1147,23 @@ public class MEUniversal {
         applyCommission = (boolean) mm.getOrDefault("apply_commission", false);
         maxHoldingDays = Integer.parseInt(mm.getOrDefault("max_holding_days", 0).toString());
 
-        Map<String, Object> entry = (Map<String, Object>) config.getOrDefault("entry", Collections.emptyMap());
+        // entry
+        Map<String, Object> entry = (Map<String, Object>) config.get("entry");
+        if (entry == null) entry = Collections.emptyMap();
         entryAtFirstMinute = (boolean) entry.getOrDefault("entry_at_first_minute", true);
         entryHour = Integer.parseInt(entry.getOrDefault("entry_hour", 10).toString());
         entryMinute = Integer.parseInt(entry.getOrDefault("entry_minute", 0).toString());
 
-        Map<String, Object> sp = (Map<String, Object>) config.getOrDefault("signal_priority", Collections.emptyMap());
-        signalPriorityFirst = (String) sp.getOrDefault("first", "lc");
-        signalPrioritySecond = (String) sp.getOrDefault("second", "oscelytor");
-        signalPriorityThird = (String) sp.getOrDefault("third", "trend");
+        // signal_priority
+        Map<String, Object> sp = (Map<String, Object>) config.get("signal_priority");
+        if (sp == null) sp = Collections.emptyMap();
+        signalPriorityFirst = (String) sp.getOrDefault("first", "oscelytor");
+        signalPrioritySecond = (String) sp.getOrDefault("second", "none");
+        signalPriorityThird = (String) sp.getOrDefault("third", "none");
 
-        Map<String, Object> tf = (Map<String, Object>) config.getOrDefault("trend_filter", Collections.emptyMap());
+        // trend_filter
+        Map<String, Object> tf = (Map<String, Object>) config.get("trend_filter");
+        if (tf == null) tf = Collections.emptyMap();
         trendFilterEnabled = (boolean) tf.getOrDefault("enabled", false);
         bullishRule = (String) tf.getOrDefault("bullish", "LONG_ONLY");
         bearishRule = (String) tf.getOrDefault("bearish", "SHORT_ONLY");

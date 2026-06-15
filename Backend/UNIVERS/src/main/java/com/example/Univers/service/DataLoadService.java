@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -376,5 +377,50 @@ public class DataLoadService {
         public boolean hasEnoughData(int minRequired) {
             return dates.size() >= minRequired;
         }
+    }
+
+    /**
+     * Загружает цены закрытия для всех символов и дат
+     */
+    public Map<String, Map<String, BigDecimal>> loadDailyPrices(Connection conn,
+                                                                Set<String> symbols, String fromDate, String toDate) throws SQLException {
+
+        Map<String, Map<String, BigDecimal>> prices = new HashMap<>();
+
+        if (symbols == null || symbols.isEmpty()) {
+            return prices;
+        }
+
+        String placeholders = String.join(",", Collections.nCopies(symbols.size(), "?"));
+        String sql = String.format("""
+        SELECT symbol, date, close
+        FROM daily_candles
+        WHERE symbol IN (%s)
+          AND date >= ? AND date <= ?
+        ORDER BY symbol, date
+        """, placeholders);
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            int idx = 1;
+            for (String symbol : symbols) {
+                stmt.setString(idx++, symbol);
+            }
+            stmt.setString(idx++, fromDate);
+            stmt.setString(idx, toDate);
+
+            stmt.setFetchSize(10000);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    String symbol = rs.getString("symbol");
+                    String date = rs.getString("date");
+                    BigDecimal close = rs.getBigDecimal("close");
+
+                    prices.computeIfAbsent(symbol, k -> new HashMap<>()).put(date, close);
+                }
+            }
+        }
+
+        return prices;
     }
 }

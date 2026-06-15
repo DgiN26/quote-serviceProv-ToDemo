@@ -45,11 +45,10 @@ public class DumpLoader {
 
     private String clickHouseUrl;
     private final ObjectMapper mapper = new ObjectMapper();
-    private final Path markerFile = Paths.get("/data/.last_loaded_date");
 
     @jakarta.annotation.PostConstruct
     public void init() {
-        this.clickHouseUrl = String.format("jdbc:clickhouse://%s:%d/%s",
+        this.clickHouseUrl = String.format("jdbc:clickhouse://%s:%d/%s?jdbcCompliant=false",
                 clickHouseHost, clickHousePort, database);
     }
 
@@ -65,9 +64,19 @@ public class DumpLoader {
         }
 
         try {
-            // Получаем дату последней загрузки
+            // Получаем дату последней загрузки из маркерного файла
             LocalDate lastLoadDate = getLastLoadDate();
-            log("📅 Последняя загрузка: " + (lastLoadDate != null ? lastLoadDate : "никогда"));
+            LocalDate today = LocalDate.now();
+
+            log("📅 Дата в маркере: " + (lastLoadDate != null ? lastLoadDate : "нет маркера"));
+            log("📅 Сегодняшняя дата: " + today);
+
+            // ГЛАВНОЕ УСЛОВИЕ: если дата в маркере СОВПАДАЕТ с сегодняшней - пропускаем
+            if (lastLoadDate != null && lastLoadDate.equals(today)) {
+                log("✅ Загрузка уже выполнялась сегодня. Пропускаем.");
+                log("========== ЗАГРУЗКА ПРОПУЩЕНА ==========");
+                return;
+            }
 
             List<Path> allFiles = Files.walk(dir)
                     .filter(Files::isRegularFile)
@@ -75,20 +84,10 @@ public class DumpLoader {
                     .filter(p -> !p.getFileName().toString().contains("collector_progress"))
                     .toList();
 
-            // Фильтруем файлы по дате (берём только новые)
-            List<Path> filesToLoad;
-            if (lastLoadDate != null) {
-                filesToLoad = allFiles.stream()
-                        .filter(f -> isFileNewerThan(f, lastLoadDate))
-                        .collect(Collectors.toList());
-            } else {
-                filesToLoad = allFiles;
-            }
+            log("📄 Найдено файлов: " + allFiles.size());
 
-            log("📄 Найдено новых файлов: " + filesToLoad.size() + " из " + allFiles.size());
-
-            if (filesToLoad.isEmpty()) {
-                log("✅ Нет новых данных для загрузки");
+            if (allFiles.isEmpty()) {
+                log("✅ Нет файлов для загрузки");
                 return;
             }
 
@@ -97,7 +96,7 @@ public class DumpLoader {
             long startTime = System.currentTimeMillis();
 
             try (Connection conn = getConnection()) {
-                conn.setAutoCommit(false);
+               // conn.setAutoCommit(false);
 
                 try (Statement stmt = conn.createStatement()) {
                     stmt.execute("SET mutations_sync = 0");
@@ -108,30 +107,33 @@ public class DumpLoader {
                         "INSERT INTO minute_candles (symbol, open, high, low, close, volume, begin_time, end_time) " +
                                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)")) {
 
-                    for (Path file : filesToLoad) {
+                    for (Path file : allFiles) {
                         long count = processFile(file, pstmt);
                         totalFiles++;
                         totalCandles += count;
 
                         if (totalFiles % 10 == 0) {
-                            conn.commit();
+                            //conn.commit();
                         }
                     }
-                    conn.commit();
+                    //conn.commit();
                 }
             }
 
             long loadTime = (System.currentTimeMillis() - startTime) / 1000;
-            log(String.format("📊 Загружено: %d файлов, %s новых свечей за %d сек",
+            log(String.format("📊 Загружено: %d файлов, %s свечей за %d сек",
                     totalFiles, formatNumber(totalCandles), loadTime));
 
             if (totalCandles > 0) {
-                // Обновляем агрегации только для новых данных
-                log("🔄 Инкрементальная агрегация...");
+                // ДЕДУПЛИКАЦИЯ - удаляем дубликаты
+                log("🔄 Запуск дедупликации таблиц...");
+                runDeduplication();
+
+                log("🔄 Агрегация...");
                 incrementalAggregate();
 
-                // Сохраняем дату загрузки
-                saveLastLoadDate(LocalDate.now());
+                // СОХРАНЯЕМ СЕГОДНЯШНЮЮ ДАТУ в маркер
+                saveLastLoadDate(today);
             }
 
             verifyTables();
@@ -141,6 +143,105 @@ public class DumpLoader {
 
         } catch (Exception e) {
             throw new RuntimeException("Ошибка загрузки: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Выполняет дедупликацию всех таблиц
+     */
+    private void runDeduplication() {
+        String[] tables = {"minute_candles", "hour_candles", "daily_candles", "week_candles", "month_candles"};
+
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement()) {
+
+            for (String table : tables) {
+                log(String.format("  🧹 Дедупликация таблицы %s...", table));
+                try {
+                    // Используем FINAL DEDUPLICATE для полной очистки
+                    stmt.execute(String.format("OPTIMIZE TABLE %s FINAL DEDUPLICATE", table));
+                    log(String.format("  ✅ Таблица %s дедуплицирована", table));
+                } catch (SQLException e) {
+                    log(String.format("  ⚠️ Ошибка дедупликации %s: %s", table, e.getMessage()));
+                }
+
+                // Небольшая пауза между таблицами, чтобы не нагружать БД
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ignored) {}
+            }
+
+        } catch (SQLException e) {
+            log("⚠️ Ошибка при выполнении дедупликации: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Дедупликация только для указанной таблицы и диапазона дат (опционально)
+     */
+    private void deduplicateTable(String table, LocalDate fromDate, LocalDate toDate) {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement()) {
+
+            String partitionCondition = "";
+            if (fromDate != null && toDate != null) {
+                // Для партиционированных таблиц можно указать конкретные партиции
+                for (int year = fromDate.getYear(); year <= toDate.getYear(); year++) {
+                    for (int month = 1; month <= 12; month++) {
+                        if (year == fromDate.getYear() && month < fromDate.getMonthValue()) continue;
+                        if (year == toDate.getYear() && month > toDate.getMonthValue()) break;
+
+                        String partition = String.format("%d%02d", year, month);
+                        try {
+                            stmt.execute(String.format("OPTIMIZE TABLE %s PARTITION %s FINAL DEDUPLICATE", table, partition));
+                            log(String.format("    Дедупликация партиции %s таблицы %s", partition, table));
+                        } catch (SQLException e) {
+                            // Игнорируем ошибки для отсутствующих партиций
+                        }
+                    }
+                }
+            } else {
+                // Дедупликация всей таблицы
+                stmt.execute(String.format("OPTIMIZE TABLE %s FINAL DEDUPLICATE", table));
+            }
+
+        } catch (SQLException e) {
+            log(String.format("  ⚠️ Ошибка дедупликации %s: %s", table, e.getMessage()));
+        }
+    }
+
+    /**
+     * Дедупликация только последних загруженных данных (быстрее)
+     */
+    private void deduplicateRecentData(LocalDate fromDate) {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement()) {
+
+            log("  🧹 Быстрая дедупликация последних данных...");
+
+            // Получаем список партиций за последние 2 месяца
+            int currentYear = LocalDate.now().getYear();
+            int currentMonth = LocalDate.now().getMonthValue();
+
+            for (int i = 0; i < 3; i++) { // последние 3 месяца
+                int month = currentMonth - i;
+                int year = currentYear;
+                if (month <= 0) {
+                    month += 12;
+                    year--;
+                }
+                String partition = String.format("%d%02d", year, month);
+
+                try {
+                    stmt.execute(String.format("OPTIMIZE TABLE minute_candles PARTITION %s FINAL DEDUPLICATE", partition));
+                    log(String.format("    Дедупликация партиции %s", partition));
+                } catch (SQLException e) {
+                    // Партиция может не существовать
+                }
+            }
+
+        } catch (SQLException e) {
+            log("⚠️ Ошибка быстрой дедупликации: " + e.getMessage());
         }
     }
 
@@ -168,7 +269,7 @@ public class DumpLoader {
                 """,
 
                     """
-                CREATE TABLE IF NOT EXISTS hourly_candles (
+                CREATE TABLE IF NOT EXISTS hour_candles (
                     symbol String,
                     open Decimal(10, 3),
                     high Decimal(10, 3),
@@ -204,7 +305,7 @@ public class DumpLoader {
                 """,
 
                     """
-                CREATE TABLE IF NOT EXISTS weekly_candles (
+                CREATE TABLE IF NOT EXISTS week_candles (
                     symbol String,
                     open Decimal(10, 3),
                     high Decimal(10, 3),
@@ -222,7 +323,7 @@ public class DumpLoader {
                 """,
 
                     """
-                CREATE TABLE IF NOT EXISTS monthly_candles (
+                CREATE TABLE IF NOT EXISTS month_candles (
                     symbol String,
                     open Decimal(10, 3),
                     high Decimal(10, 3),
@@ -247,10 +348,10 @@ public class DumpLoader {
             // Индексы
             String[] indexes = {
                     "ALTER TABLE minute_candles ADD INDEX IF NOT EXISTS idx_symbol_begin (symbol, begin_time) TYPE minmax GRANULARITY 1",
-                    "ALTER TABLE hourly_candles ADD INDEX IF NOT EXISTS idx_symbol_hour (symbol, hour_start) TYPE minmax GRANULARITY 1",
+                    "ALTER TABLE hour_candles ADD INDEX IF NOT EXISTS idx_symbol_hour (symbol, hour_start) TYPE minmax GRANULARITY 1",
                     "ALTER TABLE daily_candles ADD INDEX IF NOT EXISTS idx_symbol_date (symbol, date) TYPE minmax GRANULARITY 1",
-                    "ALTER TABLE weekly_candles ADD INDEX IF NOT EXISTS idx_symbol_week (symbol, week_start) TYPE minmax GRANULARITY 1",
-                    "ALTER TABLE monthly_candles ADD INDEX IF NOT EXISTS idx_symbol_month (symbol, month_start) TYPE minmax GRANULARITY 1"
+                    "ALTER TABLE week_candles ADD INDEX IF NOT EXISTS idx_symbol_week (symbol, week_start) TYPE minmax GRANULARITY 1",
+                    "ALTER TABLE month_candles ADD INDEX IF NOT EXISTS idx_symbol_month (symbol, month_start) TYPE minmax GRANULARITY 1"
             };
 
             for (String sql : indexes) {
@@ -287,7 +388,7 @@ public class DumpLoader {
 
             // Часовые свечи (только за новые даты)
             stmt.execute(String.format("""
-                INSERT INTO hourly_candles (symbol, open, high, low, close, volume, hour_start, year, month, day, hour, candles_count)
+                INSERT INTO hour_candles (symbol, open, high, low, close, volume, hour_start, year, month, day, hour, candles_count)
                 SELECT
                     symbol,
                     any(open) as open,
@@ -325,7 +426,7 @@ public class DumpLoader {
 
             // Недельные свечи
             stmt.execute(String.format("""
-                INSERT INTO weekly_candles (symbol, open, high, low, close, volume, week_start, year, week_num, candles_count)
+                INSERT INTO week_candles (symbol, open, high, low, close, volume, week_start, year, week_num, candles_count)
                 SELECT
                     symbol,
                     any(open) as open,
@@ -344,7 +445,7 @@ public class DumpLoader {
 
             // Месячные свечи
             stmt.execute(String.format("""
-                INSERT INTO monthly_candles (symbol, open, high, low, close, volume, month_start, year, month, candles_count)
+                INSERT INTO month_candles (symbol, open, high, low, close, volume, month_start, year, month, candles_count)
                 SELECT
                     symbol,
                     any(open) as open,
@@ -368,42 +469,37 @@ public class DumpLoader {
         }
     }
 
-    private boolean isFileNewerThan(Path file, LocalDate date) {
-        try {
-            String filename = file.getFileName().toString();
-            // Извлекаем дату из имени файла (например, SBER_2024-04-24.json)
-            String[] parts = filename.split("_");
-            if (parts.length >= 2) {
-                String datePart = parts[1].replace(".json", "");
-                LocalDate fileDate = LocalDate.parse(datePart);
-                return fileDate.isAfter(date);
-            }
-        } catch (Exception e) {
-            // Не удалось распарсить дату из имени - загружаем файл
-            return true;
-        }
-        return true;
-    }
-
     private LocalDate getLastLoadDate() {
+        Path markerFile = getMarkerFilePath();
         try {
-            if (Files.exists(markerFile)) {
+            if (Files.exists(markerFile) && Files.isRegularFile(markerFile)) {
                 String dateStr = Files.readString(markerFile).trim();
-                return LocalDate.parse(dateStr);
+                if (!dateStr.isEmpty()) {
+                    return LocalDate.parse(dateStr);
+                }
             }
         } catch (Exception e) {
-            log("⚠️ Ошибка чтения даты последней загрузки: " + e.getMessage());
+            log("⚠️ Ошибка чтения даты: " + e.getMessage());
         }
         return null;
     }
 
     private void saveLastLoadDate(LocalDate date) {
+        Path markerFile = getMarkerFilePath();
         try {
+            Path parent = markerFile.getParent();
+            if (parent != null && !Files.exists(parent)) {
+                Files.createDirectories(parent);
+            }
             Files.writeString(markerFile, date.toString());
-            log("📅 Сохранена дата последней загрузки: " + date);
+            log("📅 Сохранена дата в файл: " + markerFile + " = " + date);
         } catch (Exception e) {
-            log("⚠️ Ошибка сохранения даты загрузки: " + e.getMessage());
+            log("⚠️ Ошибка сохранения даты: " + e.getMessage());
         }
+    }
+
+    private Path getMarkerFilePath() {
+        return Paths.get(dumpsPath, ".last_loaded_date");
     }
 
     private void verifyTables() {
@@ -412,7 +508,7 @@ public class DumpLoader {
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
 
-            String[] tables = {"minute_candles", "hourly_candles", "daily_candles", "weekly_candles", "monthly_candles"};
+            String[] tables = {"minute_candles", "hour_candles", "daily_candles", "week_candles", "month_candles"};
 
             for (String table : tables) {
                 try {

@@ -3,14 +3,17 @@ package com.example.Univers.controller;
 import com.example.Univers.config.ClickHouseConfig;
 import com.example.Univers.logging.Logger;
 import com.example.Univers.model.CalculationRequest;
+import com.example.Univers.model.CalculationTask;
 import com.example.Univers.service.OrchestratorService;
 import com.example.Univers.service.DataLoadService;
+import com.example.Univers.service.RedisPublisher;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/univers")
@@ -26,6 +29,9 @@ public class UniversController {
 
     @Autowired
     private ClickHouseConfig clickHouseConfig;
+
+    @Autowired
+    private RedisPublisher redisPublisher;
 
     // ClickHouseFunctionInstaller полностью удалён
 
@@ -70,6 +76,21 @@ public class UniversController {
             log.error("Ошибка получения дат: {}", e.getMessage());
             return List.of();
         }
+    }
+
+    @PostMapping("/calculate/async")
+    public String calculateAsync(@RequestBody CalculationRequest request) {
+        String taskId = UUID.randomUUID().toString();
+
+        CalculationTask task = new CalculationTask();
+        task.setTaskId(taskId);
+        task.setUserId(request.getUserId());
+        task.setRequest(request);
+        task.setTimestamp(System.currentTimeMillis());
+
+        redisPublisher.publish("tasks", task);
+
+        return "Task accepted: " + taskId;
     }
 
     // Эндпоинты /functions/status и /functions/reinstall УДАЛЕНЫ
