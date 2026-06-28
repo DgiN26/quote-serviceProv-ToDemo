@@ -33,17 +33,12 @@ public class UniversController {
     @Autowired
     private RedisPublisher redisPublisher;
 
-    // ClickHouseFunctionInstaller полностью удалён
-
     @PostMapping("/calculate")
     public String calculate(@RequestBody CalculationRequest request) {
         log.info("Получен запрос на расчёт от пользователя: {}", request.getUserId());
 
-        try (Connection conn = clickHouseConfig.getConnection()) {
-            orchestratorService.calculate(request, conn);
-        } catch (SQLException e) {
-            log.error("Ошибка подключения к ClickHouse: {}", e.getMessage());
-            return "Ошибка подключения к ClickHouse: " + e.getMessage();
+        try {
+            orchestratorService.calculate(request);
         } catch (Exception e) {
             log.error("Ошибка при расчёте: {}", e.getMessage());
             return "Ошибка: " + e.getMessage();
@@ -92,6 +87,4 @@ public class UniversController {
 
         return "Task accepted: " + taskId;
     }
-
-    // Эндпоинты /functions/status и /functions/reinstall УДАЛЕНЫ
 }

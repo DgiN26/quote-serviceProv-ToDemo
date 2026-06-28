@@ -1,355 +1,315 @@
 package com.example.Univers.service;
 
+import com.example.Univers.config.ClickHouseConfig;
 import com.example.Univers.logging.Logger;
+import com.example.Univers.logick.LC;
+import com.example.Univers.logick.Oscelytor;
+import com.example.Univers.logick.Trend;
 import com.example.Univers.model.CalculationRequest;
 import com.example.Univers.model.Signal;
 import com.example.Univers.model.SimulationResult;
 import com.example.Univers.model.SimulationResultCache;
 import com.example.Univers.model.StrategyConfig;
 import com.example.Univers.simulation.MEUniversal;
-import jakarta.annotation.PreDestroy;
+import com.example.Univers.strategy.Strategy;
+import com.example.Univers.strategy.StrategyFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 public class OrchestratorService {
 
     private final Logger log = Logger.getLogger(OrchestratorService.class);
-    private final SignalService signalService;
-    private final DataLoadService dataLoadService;
-    private final MEUniversal meUniversal;
+
+    @Autowired
+    private StrategyFactory strategyFactory;
+
+    @Autowired
+    private Oscelytor oscelytor;
+
+    @Autowired
+    private Trend trend;
+
+    @Autowired
+    private LC lc;
+
+    @Autowired
+    private DataLoadService dataLoadService;
+
+    @Autowired
+    private MEUniversal meUniversal;
+
+    @Autowired
+    private ClickHouseConfig clickHouseConfig;
 
     @Autowired(required = false)
     private CacheService cacheService;
 
-    @Value("${redis.cache.enabled:true}")
-    private boolean cacheEnabled;
-
-    @Value("${redis.cache.ttl.results:86400}")
-    private long resultsTtl;
-
-    public OrchestratorService(SignalService signalService, DataLoadService dataLoadService) {
-        this.signalService = signalService;
-        this.dataLoadService = dataLoadService;
-        this.meUniversal = new MEUniversal(dataLoadService);
-    }
-
-    public void calculate(CalculationRequest request, Connection conn) {
+    public void calculate(CalculationRequest request) {
         LocalDateTime startTime = LocalDateTime.now();
         String userId = request.getUserId();
-        List<String> globalInstruments = request.getInstruments();
-        List<StrategyConfig> strategies = request.getStrategies();
 
         log.header("РАСЧЁТ ДЛЯ ПОЛЬЗОВАТЕЛЯ: " + userId);
-        log.info("💰 Общий капитал: {}", request.getTotalCapital());
-        log.info("📊 Режим капитала: {}", request.getCapitalMode());
-        log.info("📊 Инструментов: {}", globalInstruments.size());
+        log.info("💰 Капитал: {}", request.getTotalCapital());
+        log.info("📊 Режим: {}", request.getCapitalMode());
+        log.info("📊 Стратегий: {}", request.getStrategies().size());
         log.info("📅 Период: {} - {}", request.getFromDate(), request.getTillDate());
 
-        if (strategies == null || strategies.isEmpty()) {
-            log.warning("Нет стратегий для расчёта!");
-            return;
-        }
+        try (Connection conn = clickHouseConfig.getConnection()) {
 
-        int processedCount = 0;
+            // 1. Загружаем данные ОДИН РАЗ для всех стратегий (глобальный список)
+            Map<String, DataLoadService.DailyHistory> allData = dataLoadService.loadDailyCandles(
+                    conn,
+                    request.getInstruments(),
+                    request.getFromDate(),
+                    request.getTillDate()
+            );
 
-        if (request.isAllocationMode()) {
-            // Режим распределения: разные капиталы для каждой стратегии
-            log.info("📊 Режим ALLOCATION - капитал распределяется между стратегиями");
+            log.info("📥 Загружено символов: {}", allData.size());
 
-            // Проверяем сумму allocation
-            double totalAllocation = strategies.stream()
-                    .filter(StrategyConfig::isEnabled)
-                    .mapToDouble(s -> s.getAllocation() != null ? s.getAllocation() : 0)
-                    .sum();
+            // 2. Агрегированная мапка для всех стратегий
+            Map<String, Map<String, Map<String, Signal>>> aggregatedSignals = new LinkedHashMap<>();
 
-            if (Math.abs(totalAllocation - 1.0) > 0.01) {
-                log.warning("⚠️ Сумма allocation ({}) != 1.0, результаты могут быть некорректны", totalAllocation);
-            }
+            // 3. Собираем конфиги для MEUniversal
+            List<Map<String, Object>> strategyConfigsForME = new ArrayList<>();
 
-            for (StrategyConfig strategyConfig : strategies) {
-                if (!strategyConfig.isEnabled()) {
-                    log.info("   ⏭️ Стратегия '{}' отключена", strategyConfig.getName());
+            // 4. Промежуточные результаты для ME
+            Map<String, Map<String, Map<String, Object>>> oscAllResults = new LinkedHashMap<>();
+            Map<String, Map<String, String>> trendAllResults = new LinkedHashMap<>();
+            Map<String, Map<String, Map<String, Signal>>> lcAllResults = new LinkedHashMap<>();
+
+            // 5. Обрабатываем каждую стратегию
+            for (StrategyConfig config : request.getStrategies()) {
+                if (!config.isEnabled()) {
+                    log.info("   ⏭️ Стратегия '{}' отключена", config.getName());
                     continue;
                 }
 
-                processedCount++;
-                log.info("   🔄 Обработка стратегии: {} [{}/{}]", strategyConfig.getName(), processedCount, strategies.size());
-                log.info("      📊 Выделено капитала: {} ({}%)",
-                        strategyConfig.getStrategyCapital(request.getTotalCapital()),
-                        strategyConfig.getAllocation() * 100);
+                String strategyName = config.getName();
+                log.info("🔄 Обработка стратегии: {}", strategyName);
 
                 try {
-                    processStrategy(request, conn, userId, globalInstruments, strategyConfig);
+                    Strategy strategy = strategyFactory.getStrategy(strategyName);
+
+                    // ===== ФИЛЬТРАЦИЯ ИНСТРУМЕНТОВ ДЛЯ СТРАТЕГИИ =====
+                    List<String> strategyInstruments;
+                    if (config.getInstruments() != null && config.getInstruments().contains("ALL")) {
+                        strategyInstruments = request.getInstruments();
+                    } else if (config.getInstruments() != null && !config.getInstruments().isEmpty()) {
+                        strategyInstruments = config.getInstruments();
+                    } else {
+                        strategyInstruments = request.getInstruments();
+                    }
+
+                    // Фильтруем данные для этой стратегии
+                    Map<String, DataLoadService.DailyHistory> filteredData = new LinkedHashMap<>();
+                    for (String symbol : strategyInstruments) {
+                        if (allData.containsKey(symbol)) {
+                            filteredData.put(symbol, allData.get(symbol));
+                        }
+                    }
+
+                    if (filteredData.isEmpty()) {
+                        log.info("   ⚠️ Нет данных для стратегии '{}' (символы: {})", strategyName, strategyInstruments);
+                        continue;
+                    }
+
+                    log.info("   📊 Символов для стратегии '{}': {}", strategyName, filteredData.size());
+
+                    // ===== 5a. OSCELYTOR =====
+                    Map<String, Object> oscParams = new HashMap<>(config.getOscelytor() != null ?
+                            config.getOscelytor() : Collections.emptyMap());
+                    oscParams.put("instruments", strategyInstruments);
+                    oscParams.put("fromDate", request.getFromDate());
+                    oscParams.put("toDate", request.getTillDate());
+
+                    Map<String, Map<String, Map<String, Object>>> oscResult =
+                            oscelytor.calculate(
+                                    filteredData,
+                                    strategy,
+                                    oscParams,
+                                    conn,
+                                    request.getFromDate(),
+                                    request.getTillDate()
+                            );
+
+                    log.info("   ✅ Oscelytor: {} символов", oscResult.size());
+                    oscAllResults.putAll(oscResult);
+
+                    // ===== 5b. TREND =====
+                    Map<String, Object> trendParams = new HashMap<>(config.getTrend() != null ?
+                            config.getTrend() : Collections.emptyMap());
+                    trendParams.put("instruments", strategyInstruments);
+                    trendParams.put("fromDate", request.getFromDate());
+                    trendParams.put("toDate", request.getTillDate());
+
+                    Map<String, Map<String, String>> trendResult =
+                            trend.calculate(
+                                    filteredData,
+                                    strategy,
+                                    trendParams,
+                                    conn,
+                                    request.getFromDate(),
+                                    request.getTillDate()
+                            );
+
+                    log.info("   ✅ Trend: {} символов", trendResult.size());
+                    trendAllResults.putAll(trendResult);
+
+                    // ===== 5c. LC (дивергенции + комбинирование) =====
+                    Map<String, Object> lcParams = new HashMap<>(config.getLc() != null ?
+                            config.getLc() : Collections.emptyMap());
+                    lcParams.put("instruments", strategyInstruments);
+                    lcParams.put("fromDate", request.getFromDate());
+                    lcParams.put("toDate", request.getTillDate());
+
+                    Map<String, Map<String, Map<String, Signal>>> lcResult =
+                            lc.calculate(
+                                    filteredData,
+                                    strategy,
+                                    oscResult,
+                                    trendResult,
+                                    lcParams,
+                                    strategyName
+                            );
+
+                    log.info("   ✅ LC: {} символов", lcResult.size());
+                    lcAllResults.putAll(lcResult);
+
+                    // 5d. Агрегируем сигналы в общую мапку
+                    for (Map.Entry<String, Map<String, Map<String, Signal>>> symbolEntry : lcResult.entrySet()) {
+                        String symbol = symbolEntry.getKey();
+                        Map<String, Map<String, Signal>> dateMap = symbolEntry.getValue();
+
+                        for (Map.Entry<String, Map<String, Signal>> dateEntry : dateMap.entrySet()) {
+                            String date = dateEntry.getKey();
+                            Map<String, Signal> strategySignalMap = dateEntry.getValue();
+
+                            aggregatedSignals
+                                    .computeIfAbsent(symbol, k -> new LinkedHashMap<>())
+                                    .computeIfAbsent(date, k -> new LinkedHashMap<>())
+                                    .putAll(strategySignalMap);
+                        }
+                    }
+
+                    // 5e. Сохраняем конфиг стратегии для MEUniversal
+                    Map<String, Object> strategyConfigForME = new HashMap<>();
+                    strategyConfigForME.put("name", strategyName);
+                    strategyConfigForME.put("allocation", config.getAllocation() != null ? config.getAllocation() : 0.0);
+                    strategyConfigForME.put("money_management", config.getMoneyManagement() != null ? config.getMoneyManagement() : Collections.emptyMap());
+                    strategyConfigForME.put("entry", config.getEntry() != null ? config.getEntry() : Collections.emptyMap());
+                    strategyConfigForME.put("signal_priority", config.getSignalPriority() != null ? config.getSignalPriority() : Collections.emptyMap());
+                    strategyConfigForME.put("trend_filter", config.getTrendFilter() != null ? config.getTrendFilter() : Collections.emptyMap());
+                    strategyConfigForME.put("initial_capital", config.getStrategyCapital(request.getTotalCapital()));
+
+                    strategyConfigsForME.add(strategyConfigForME);
+
                 } catch (Exception e) {
-                    log.error("      ❌ Ошибка при обработке стратегии '{}': {}", strategyConfig.getName(), e.getMessage(), e);
+                    log.error("   ❌ Ошибка в стратегии '{}': {}", strategyName, e.getMessage(), e);
                 }
             }
-        } else {
-            // Режим общего портфеля: один капитал для всех стратегий
-            log.info("📊 Режим SHARED - общий капитал для всех стратегий");
 
-            for (StrategyConfig strategyConfig : strategies) {
-                if (!strategyConfig.isEnabled()) {
-                    log.info("   ⏭️ Стратегия '{}' отключена", strategyConfig.getName());
-                    continue;
-                }
-
-                processedCount++;
-                log.info("   🔄 Обработка стратегии: {} [{}/{}]", strategyConfig.getName(), processedCount, strategies.size());
-
-                try {
-                    processStrategyWithSharedCapital(request, conn, userId, globalInstruments, strategyConfig);
-                } catch (Exception e) {
-                    log.error("      ❌ Ошибка при обработке стратегии '{}': {}", strategyConfig.getName(), e.getMessage(), e);
-                }
+            // 6. Проверяем, есть ли сигналы
+            if (aggregatedSignals.isEmpty()) {
+                log.warning("⚠️ Нет сигналов ни от одной стратегии!");
+                return;
             }
+
+            log.info("📊 Агрегировано сигналов: {} символов", aggregatedSignals.size());
+
+            // 7. Загружаем минутные данные (по всем сигналам)
+            Map<String, List<Signal>> signalsForMinutes = convertAggregatedToSignals(aggregatedSignals);
+            Map<String, List<MEUniversal.MinuteCandle>> minuteData =
+                    dataLoadService.loadMinuteCandlesForSignals(
+                            conn,
+                            signalsForMinutes,
+                            request.getFromDate(),
+                            request.getTillDate()
+                    );
+
+            log.info("📥 Загружено минутных свечей: {}",
+                    minuteData.values().stream().mapToInt(List::size).sum());
+
+            // 8. MEUniversal — ОДНА ПРОХОДКА для всех стратегий с приоритетами и трендами
+            SimulationResult result = meUniversal.simulateFromData(
+                    minuteData,
+                    aggregatedSignals,
+                    oscAllResults,
+                    trendAllResults,
+                    lcAllResults,
+                    strategyConfigsForME,
+                    userId,
+                    conn,
+                    request.getFromDate(),
+                    request.getTillDate()
+            );
+
+            log.info("✅ Симуляция завершена. Капитал: {}, Сделок: {}",
+                    result.getFinalCapital(), result.getTotalTrades());
+
+        } catch (Exception e) {
+            log.error("❌ Критическая ошибка: {}", e.getMessage(), e);
         }
 
         log.finish("РАСЧЁТ ЗАВЕРШЁН", startTime);
     }
 
-    /**
-     * Обработка стратегии с выделенным капиталом (режим allocation)
-     */
-    private void processStrategy(CalculationRequest request, Connection conn, String userId,
-                                 List<String> globalInstruments, StrategyConfig strategyConfig) throws Exception {
+    // ===================================================================
+    // ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ
+    // ===================================================================
 
-        // Получаем список символов для этой стратегии
-        List<String> strategyInstruments = globalInstruments.stream()
-                .filter(strategyConfig::shouldProcessSymbol)
-                .collect(Collectors.toList());
+    private Map<String, List<Signal>> convertAggregatedToSignals(
+            Map<String, Map<String, Map<String, Signal>>> aggregatedSignals) {
 
-        if (strategyInstruments.isEmpty()) {
-            log.info("      ⏭️ Нет символов для стратегии {}", strategyConfig.getName());
-            return;
-        }
+        Map<String, List<Signal>> signals = new HashMap<>();
 
-        String resultCacheKey = buildResultCacheKey(
-                strategyConfig.getName(),
-                strategyInstruments,
-                request.getFromDate(),
-                request.getTillDate(),
-                strategyConfig
-        );
+        for (Map.Entry<String, Map<String, Map<String, Signal>>> symbolEntry : aggregatedSignals.entrySet()) {
+            String symbol = symbolEntry.getKey();
+            List<Signal> signalList = new ArrayList<>();
 
-        if (cacheEnabled && cacheService != null) {
-            try {
-                SimulationResultCache cacheEntry = cacheService.get(resultCacheKey, SimulationResultCache.class);
-                if (cacheEntry != null) {
-                    log.info("      📦 Cache HIT! Результат из кеша");
-                    log.info("      📊 Капитал: {} | Сделок: {} | LONG: {} | SHORT: {}",
-                            cacheEntry.getFinalCapital(),
-                            cacheEntry.getTotalTrades(),
-                            cacheEntry.getLongTrades(),
-                            cacheEntry.getShortTrades());
-                    return;
+            for (Map.Entry<String, Map<String, Signal>> dateEntry : symbolEntry.getValue().entrySet()) {
+                String date = dateEntry.getKey();
+                for (Signal signal : dateEntry.getValue().values()) {
+                    Signal copy = new Signal();
+                    copy.setSymbol(symbol);
+                    copy.setDate(date);
+                    copy.setSignalType(signal.getSignalType());
+                    copy.setStrength(signal.getStrength());
+                    signalList.add(copy);
                 }
-            } catch (Exception e) {
-                log.warning("      ⚠️ Ошибка чтения кеша: {}", e.getMessage());
             }
-            log.info("      📦 Cache MISS - выполняем симуляцию");
-        }
 
-        // Получаем капитал для этой стратегии
-        BigDecimal strategyCapital = strategyConfig.getStrategyCapital(request.getTotalCapital());
-
-        // Строим конфиг для MEUniversal
-        Map<String, Object> meConfig = buildMeConfig(strategyConfig);
-        meConfig.put("initial_capital", strategyCapital);
-
-        log.info("      🔍 Получение сигналов для стратегии '{}'...", strategyConfig.getName());
-
-        Map<String, List<Signal>> signals = signalService.getSignals(
-                conn,
-                strategyConfig.getName(),
-                strategyConfig.getSettings(),
-                strategyConfig.getTrend(),
-                strategyConfig.getLc(),
-                strategyInstruments,
-                request.getFromDate(),
-                request.getTillDate()
-        );
-
-        log.info("      📊 Получено сигналов: {}", signals.values().stream().mapToInt(List::size).sum());
-
-        if (signals.isEmpty()) {
-            log.info("      ⚠️ Нет сигналов для стратегии {}", strategyConfig.getName());
-            return;
-        }
-
-        log.info("      🔄 Преобразование сигналов в Map...");
-        Map<String, Map<String, Signal>> signalMap = toSignalMap(signals);
-
-        // Загружаем минутные данные только если нужно
-        Map<String, List<MEUniversal.MinuteCandle>> minuteData;
-        if (needMinuteData(meConfig, strategyConfig.getName())) {
-            log.info("      📥 Загрузка минутных данных...");
-            minuteData = dataLoadService.loadMinuteCandlesForSignals(
-                    conn, signals, request.getFromDate(), request.getTillDate()
-            );
-            log.info("      📊 Загружено минутных свечей: {}",
-                    minuteData.values().stream().mapToInt(List::size).sum());
-        } else {
-            log.info("      ⚡ Минутные данные не требуются");
-            minuteData = Collections.emptyMap();
-        }
-
-        log.info("      🚀 Запуск симуляции...");
-        SimulationResult result = meUniversal.simulateFromData(
-                minuteData, signalMap, strategyConfig.getName(), meConfig, userId, conn
-        );
-
-        if (cacheEnabled && cacheService != null && result != null) {
-            try {
-                SimulationResultCache cacheEntry = new SimulationResultCache(result);
-                cacheService.put(resultCacheKey, cacheEntry, resultsTtl);
-                log.info("      📦 Результат сохранён в кеш");
-            } catch (Exception e) {
-                log.warning("      ⚠️ Ошибка сохранения в кеш: {}", e.getMessage());
+            if (!signalList.isEmpty()) {
+                signals.put(symbol, signalList);
             }
         }
 
-        log.info("      ✅ Симуляция завершена");
+        return signals;
     }
 
-    /**
-     * Обработка стратегии с общим капиталом (режим shared)
-     */
-    private void processStrategyWithSharedCapital(CalculationRequest request, Connection conn, String userId,
-                                                  List<String> globalInstruments, StrategyConfig strategyConfig) throws Exception {
-
-        List<String> strategyInstruments = globalInstruments.stream()
-                .filter(strategyConfig::shouldProcessSymbol)
-                .collect(Collectors.toList());
-
-        if (strategyInstruments.isEmpty()) {
-            log.info("      ⏭️ Нет символов для стратегии {}", strategyConfig.getName());
-            return;
-        }
-
-        Map<String, Object> meConfig = buildMeConfig(strategyConfig);
-        BigDecimal strategyCapital = strategyConfig.getStrategyCapital(request.getTotalCapital());
-        meConfig.put("initial_capital", strategyCapital);
-        meConfig.put("shared_capital", true);
-
-        log.info("      🔍 Получение сигналов для стратегии '{}'...", strategyConfig.getName());
-
-        Map<String, List<Signal>> signals = signalService.getSignals(
-                conn,
-                strategyConfig.getName(),
-                strategyConfig.getSettings(),
-                strategyConfig.getTrend(),
-                strategyConfig.getLc(),
-                strategyInstruments,
-                request.getFromDate(),
-                request.getTillDate()
-        );
-
-        log.info("      📊 Получено сигналов: {}", signals.values().stream().mapToInt(List::size).sum());
-
-        if (signals.isEmpty()) {
-            log.info("      ⚠️ Нет сигналов для стратегии {}", strategyConfig.getName());
-            return;
-        }
-
-        log.info("      🔄 Преобразование сигналов в Map...");
-        Map<String, Map<String, Signal>> signalMap = toSignalMap(signals);
-
-        Map<String, List<MEUniversal.MinuteCandle>> minuteData;
-        if (needMinuteData(meConfig, strategyConfig.getName())) {
-            log.info("      📥 Загрузка минутных данных...");
-            minuteData = dataLoadService.loadMinuteCandlesForSignals(
-                    conn, signals, request.getFromDate(), request.getTillDate()
-            );
-        } else {
-            log.info("      ⚡ Минутные данные не требуются");
-            minuteData = Collections.emptyMap();
-        }
-
-        log.info("      🚀 Запуск симуляции...");
-        SimulationResult result = meUniversal.simulateFromData(
-                minuteData, signalMap, strategyConfig.getName(), meConfig, userId, conn
-        );
-
-        log.info("      ✅ Симуляция завершена");
-    }
-
-    private boolean needMinuteData(Map<String, Object> meConfig, String strategyName) {
-        List<String> dailyStrategies = Arrays.asList(
-                "ma", "ma_cross", "adx", "ichimoku", "elliott", "turtle", "keltner"
-        );
-
-        if (dailyStrategies.contains(strategyName.toLowerCase())) {
-            return false;
-        }
-
-        Map<String, Object> entry = (Map<String, Object>) meConfig.get("entry");
-        if (entry != null) {
-            boolean entryAtFirstMinute = (boolean) entry.getOrDefault("entry_at_first_minute", true);
-            if (!entryAtFirstMinute) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private Map<String, Object> buildMeConfig(StrategyConfig strategyConfig) {
-        Map<String, Object> meConfig = new HashMap<>();
-        meConfig.put("enabled", true);
-        meConfig.put("money_management", strategyConfig.getMoneyManagement());
-        meConfig.put("entry", strategyConfig.getEntry());
-        meConfig.put("signal_priority", strategyConfig.getSignalPriority());
-        meConfig.put("trend_filter", strategyConfig.getTrendFilter());
-        return meConfig;
-    }
-
-    private Map<String, Map<String, Signal>> toSignalMap(Map<String, List<Signal>> signals) {
-        Map<String, Map<String, Signal>> signalMap = new HashMap<>();
-        for (Map.Entry<String, List<Signal>> entry : signals.entrySet()) {
-            Map<String, Signal> dayMap = new HashMap<>();
-            for (Signal s : entry.getValue()) {
-                dayMap.put(s.getDate(), s);
-            }
-            signalMap.put(entry.getKey(), dayMap);
-        }
-        return signalMap;
-    }
-
-    private String buildResultCacheKey(String strategyName, List<String> instruments,
-                                       String fromDate, String toDate, StrategyConfig strategyConfig) {
-
-        List<String> sortedInstruments = new ArrayList<>(instruments);
+    private String buildResultCacheKey(String strategyName, CalculationRequest request, StrategyConfig config) {
+        List<String> sortedInstruments = new ArrayList<>(request.getInstruments());
         Collections.sort(sortedInstruments);
 
         int paramsHash = Objects.hash(
-                strategyConfig.getSettings() != null ? strategyConfig.getSettings().hashCode() : 0,
-                strategyConfig.getTrend() != null ? strategyConfig.getTrend().hashCode() : 0,
-                strategyConfig.getLc() != null ? strategyConfig.getLc().hashCode() : 0,
-                strategyConfig.getMoneyManagement() != null ? strategyConfig.getMoneyManagement().hashCode() : 0,
-                strategyConfig.getEntry() != null ? strategyConfig.getEntry().hashCode() : 0,
-                strategyConfig.getSignalPriority() != null ? strategyConfig.getSignalPriority().hashCode() : 0,
-                strategyConfig.getTrendFilter() != null ? strategyConfig.getTrendFilter().hashCode() : 0
+                config.getOscelytor() != null ? config.getOscelytor().hashCode() : 0,
+                config.getTrend() != null ? config.getTrend().hashCode() : 0,
+                config.getLc() != null ? config.getLc().hashCode() : 0,
+                config.getMoneyManagement() != null ? config.getMoneyManagement().hashCode() : 0,
+                config.getEntry() != null ? config.getEntry().hashCode() : 0,
+                config.getSignalPriority() != null ? config.getSignalPriority().hashCode() : 0,
+                config.getTrendFilter() != null ? config.getTrendFilter().hashCode() : 0
         );
 
         return String.format("result:%s:%s:%s:%s:%d",
                 strategyName,
                 String.join(",", sortedInstruments),
-                fromDate, toDate,
+                request.getFromDate(),
+                request.getTillDate(),
                 paramsHash);
-    }
-
-    @PreDestroy
-    public void cleanup() {
-        log.info("🧹 OrchestratorService shutdown");
     }
 }

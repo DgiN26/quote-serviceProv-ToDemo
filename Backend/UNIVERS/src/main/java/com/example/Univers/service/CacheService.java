@@ -53,6 +53,7 @@ public class CacheService {
         }
     }
 
+    // НОВЫЙ МЕТОД: поддержка TypeReference для сложных объектов
     @SuppressWarnings("unchecked")
     public <T> T get(String key, TypeReference<T> typeReference) {
         Object value = redisTemplate.opsForValue().get(key);
@@ -64,7 +65,7 @@ public class CacheService {
             String json = objectMapper.writeValueAsString(value);
             return objectMapper.readValue(json, typeReference);
         } catch (Exception e) {
-            System.err.println("Failed to deserialize: " + e.getMessage());
+            System.err.println("Failed to deserialize with TypeReference: " + e.getMessage());
             return null;
         }
     }

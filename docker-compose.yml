@@ -1,6 +1,4 @@
-﻿version: '3.8'
-
-services:
+﻿services:
   # ClickHouse с поддержкой репликации (для production)
   clickhouse:
     image: clickhouse/clickhouse-server:24.8
@@ -60,7 +58,7 @@ services:
     volumes:
       - ${HISTORICAL_DUMPS_PATH:-./historical_dumps}:/data/dumps:rw
       - ./Backend/Ingestion/config:/app/config:ro
-      - ingestion_marker:/data/.last_loaded_date 
+      - ./data/ingestion_marker:/data/.last_loaded_date    # <-- ИСПРАВЛЕНО: bind mount вместо volume
     networks:
       - trading-net
     restart: "${INGESTION_RESTART:-no}"
@@ -126,14 +124,16 @@ networks:
     name: ${NETWORK_NAME:-trading-net}
 
 volumes:
-  ingestion_marker:
-    driver: local
+  # ingestion_marker БОЛЬШЕ НЕТ - используем bind mount (локальную папку)
+  
   clickhouse_data:
     name: ${CLICKHOUSE_DATA_VOLUME:-clickhouse_data}
     driver: local
+    
   clickhouse_logs:
     name: ${CLICKHOUSE_LOGS_VOLUME:-clickhouse_logs}
     driver: local
+    
   redis_data:
     name: ${REDIS_DATA_VOLUME:-redis_data}
     driver: local

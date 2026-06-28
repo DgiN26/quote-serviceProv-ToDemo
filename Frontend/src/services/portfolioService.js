@@ -1,62 +1,65 @@
 const API_URL = 'http://localhost:8072/api/strategy/start';
 
 /**
- * Формирует JSON для отправки в NeApiGateWay.
+ * Формирует JSON в формате CalculationRequest для отправки в NeApiGateWay.
+ * Структура соответствует requesti.json с массивом strategies.
+ * Все параметры приходят из UI через sections, хардкод отсутствует.
  */
 export const buildPortfolioJson = (config) => {
-    const strategies = {};
+    // Собираем секции из переданных параметров
+    const sections = config.sections || {};
     
-    const allStrategyKeys = [
-        "stochastic", "rsi", "macd", "bollinger", "keltner",
-        "ma_cross", "elliott", "adx", "ichimoku", "turtle"
-    ];
-    
-    allStrategyKeys.forEach((key) => {
-        const isSelected = (key === config.strategyKey);
-        
-        strategies[key] = {
-            enabled: isSelected,
-            oscelytor: {},
-            trend: { enabled: false },
-            lc: { enabled: false },
-            money_management: {
-                initial_capital: 1000000,
-                position_size_percent: 5.0,
-                stop_loss_percent: 5.0,
-                max_holding_days: 0
-            },
-            entry: {
-                entry_at_first_minute: true,
-                entry_hour: 10,
-                entry_minute: 0
-            },
-            signal_priority: {
-                first: "lc",
-                second: "oscelytor",
-                third: "trend"
-            },
-            trend_filter: { enabled: false }
-        };
+    // Формируем одну стратегию (выбранную пользователем)
+    // БЕЗ ХАРДКОДА moneyManagement — все параметры приходят из sections
+    const strategy = {
+        name: config.strategyKey,
+        enabled: true,
+        allocation: config.allocation || 1.0,
+        instruments: config.instruments && config.instruments.includes("ALL") 
+            ? ["ALL"] 
+            : config.instruments || [],
+        oscelytor: {},
+        trend: { enabled: false },
+        lc: { enabled: false },
+        signal_priority: { 
+            first: "lc", 
+            second: "oscelytor", 
+            third: "trend" 
+        },
+        trend_filter: { enabled: false },
+        entry: {
+            entry_at_first_minute: true,
+            hour: 10,
+            minute: 0
+        }
+    };
 
-        if (isSelected && config.sections) {
-            Object.entries(config.sections).forEach(([sectionKey, section]) => {
-                if (section.params && Object.keys(section.params).length > 0) {
-                    strategies[key][sectionKey] = { ...section.params };
-                }
-                if (section.enabled !== undefined) {
-                    strategies[key][sectionKey].enabled = section.enabled;
-                }
-            });
+    // Заполняем секции из параметров (включая money_management)
+    Object.entries(sections).forEach(([sectionKey, section]) => {
+        // Если есть параметры — копируем их
+        if (section.params && Object.keys(section.params).length > 0) {
+            strategy[sectionKey] = { ...section.params };
+        }
+        
+        // Если есть enabled — устанавливаем
+        if (section.enabled !== undefined) {
+            if (typeof strategy[sectionKey] === 'object' && strategy[sectionKey] !== null) {
+                strategy[sectionKey].enabled = section.enabled;
+            } else {
+                strategy[sectionKey] = { enabled: section.enabled };
+            }
         }
     });
 
+    // Формируем итоговый JSON
     return {
         userId: config.userId,
-        strategy: "UNIVERS",
-        instruments: config.instruments,
+        total_capital: config.total_capital || 100000,
+        capital_mode: config.capital_mode || "allocation",
         from_date: config.fromDate,
         till_date: config.tillDate,
-        parameters: { strategies }
+        instruments: config.instruments || [],
+        strategies: [strategy]
     };
 };
 
@@ -65,12 +68,15 @@ export const buildPortfolioJson = (config) => {
  */
 export const sendPortfolio = async (json) => {
     console.log("📤 Отправка портфеля в NeApiGateWay...");
-    console.log(JSON.stringify(json, null, 2));
+    console.log("📍 URL:", API_URL);
+    console.log("📦 Body:", JSON.stringify(json, null, 2));
 
     try {
         const response = await fetch(API_URL, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 
+                'Content-Type': 'application/json' 
+            },
             body: JSON.stringify(json)
         });
 
@@ -78,13 +84,24 @@ export const sendPortfolio = async (json) => {
         
         if (response.ok) {
             console.log("✅ Портфель отправлен:", result);
-            return { status: "ok", message: result.сообщение };
+            return { 
+                status: "ok", 
+                message: result.message || result.сообщение || "Задача принята",
+                taskId: result.taskId,
+                userId: result.userId
+            };
         } else {
             console.error("❌ Ошибка сервера:", result);
-            return { status: "error", message: result.сообщение };
+            return { 
+                status: "error", 
+                message: result.message || result.сообщение || "Ошибка сервера" 
+            };
         }
     } catch (error) {
         console.error("❌ Ошибка сети:", error.message);
-        return { status: "error", message: "Не удалось подключиться к серверу" };
+        return { 
+            status: "error", 
+            message: "Не удалось подключиться к серверу. Проверьте, запущен ли NeApiGateWay." 
+        };
     }
 };

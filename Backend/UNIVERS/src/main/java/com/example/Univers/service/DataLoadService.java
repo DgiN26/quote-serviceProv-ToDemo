@@ -3,6 +3,7 @@ package com.example.Univers.service;
 import com.example.Univers.logging.Logger;
 import com.example.Univers.model.Signal;
 import com.example.Univers.simulation.MEUniversal;
+import com.fasterxml.jackson.core.type.TypeReference;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
@@ -10,7 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.sql.*;
-import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
@@ -26,35 +26,20 @@ public class DataLoadService {
     private boolean cacheEnabled;
 
     @Value("${redis.cache.ttl.daily-data:86400}")
-    private long dailyDataTtl;  // TTL для дневных данных (24 часа)
+    private long dailyDataTtl;
 
     @Value("${redis.cache.ttl.symbols:86400}")
-    private long symbolsTtl;     // TTL для списка символов (24 часа)
+    private long symbolsTtl;
 
-    /**
-     * Асинхронная загрузка минутных данных
-     */
     @Async
     public CompletableFuture<Map<String, List<MEUniversal.MinuteCandle>>> loadMinuteCandlesAsync(
             Connection conn, Map<String, List<Signal>> signals,
             String fromDate, String toDate) throws SQLException {
-
         return CompletableFuture.completedFuture(
                 loadMinuteCandlesForSignals(conn, signals, fromDate, toDate)
         );
     }
 
-    /**
-     * Загружает минутные данные только для дней с сигналами (БЕЗ кеширования)
-     */
-    /**
-     * Оптимизированная версия с пакетной загрузкой по 100 дат за раз
-     */
-    /**
-     * Оптимизированная загрузка минутных данных
-     * - Возвращает MinuteCandle с double price и long timestamp
-     * - Загружает только торговые часы
-     */
     public Map<String, List<MEUniversal.MinuteCandle>> loadMinuteCandlesForSignals(
             Connection conn, Map<String, List<Signal>> signals,
             String fromDate, String toDate) throws SQLException {
@@ -65,17 +50,16 @@ public class DataLoadService {
             return minuteData;
         }
 
-            // Собираем даты с сигналами
         Map<String, Set<String>> symbolDates = new HashMap<>();
         for (Map.Entry<String, List<Signal>> entry : signals.entrySet()) {
+            String symbol = entry.getKey();
             Set<String> dates = new HashSet<>();
             for (Signal s : entry.getValue()) {
                 dates.add(s.getDate());
             }
-            symbolDates.put(entry.getKey(), dates);
+            symbolDates.put(symbol, dates);
         }
 
-        // Параметры торговой сессии
         int tradeStartHour = 10;
         int tradeEndHour = 18;
 
@@ -87,13 +71,13 @@ public class DataLoadService {
 
             String placeholders = String.join(",", Collections.nCopies(dates.size(), "?"));
             String sql = String.format("""
-            SELECT symbol, begin_time, close
-            FROM minute_candles
-            WHERE symbol = ?
-              AND toDate(begin_time) IN (%s)
-              AND toHour(begin_time) BETWEEN ? AND ?
-            ORDER BY begin_time
-            """, placeholders);
+                SELECT symbol, begin_time, open, high, low, close
+                FROM minute_candles
+                WHERE symbol = ?
+                  AND toDate(begin_time) IN (%s)
+                  AND toHour(begin_time) BETWEEN ? AND ?
+                ORDER BY begin_time
+                """, placeholders);
 
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                 stmt.setFetchSize(10000);
@@ -110,8 +94,12 @@ public class DataLoadService {
                 try (ResultSet rs = stmt.executeQuery()) {
                     while (rs.next()) {
                         long timestamp = rs.getTimestamp("begin_time").getTime();
+                        double open = rs.getDouble("open");
+                        double high = rs.getDouble("high");
+                        double low = rs.getDouble("low");
                         double close = rs.getDouble("close");
-                        candles.add(new MEUniversal.MinuteCandle(symbol, close, timestamp));
+
+                        candles.add(new MEUniversal.MinuteCandle(symbol, open, high, low, close, timestamp));
                     }
                 }
 
@@ -125,7 +113,7 @@ public class DataLoadService {
     }
 
     /**
-     * Загружает дневные свечи из таблицы daily_candles (с кешированием)
+     * Загружает дневные свечи с КЕШИРОВАНИЕМ через TypeReference
      */
     public Map<String, DailyHistory> loadDailyCandles(Connection conn, List<String> symbols,
                                                       String dateFrom, String dateTo) throws SQLException {
@@ -133,10 +121,15 @@ public class DataLoadService {
         String cacheKey = buildDailyDataCacheKey(symbols, dateFrom, dateTo);
 
         if (cacheEnabled && cacheService != null) {
-            Map<String, DailyHistory> cached = cacheService.get(cacheKey, Map.class);
-            if (cached != null) {
-                log.info("📦 Cache HIT for daily data: {}", cacheKey);
-                return cached;
+            try {
+                Map<String, DailyHistory> cached = cacheService.get(cacheKey,
+                        new TypeReference<Map<String, DailyHistory>>() {});
+                if (cached != null) {
+                    log.info("📦 Cache HIT for daily data: {}", cacheKey);
+                    return cached;
+                }
+            } catch (Exception e) {
+                log.warning("⚠️ Ошибка чтения кеша DailyHistory: {}", e.getMessage());
             }
         }
 
@@ -176,18 +169,17 @@ public class DataLoadService {
         }
 
         if (cacheEnabled && cacheService != null && !allData.isEmpty()) {
-            cacheService.put(cacheKey, allData, dailyDataTtl);
+            try {
+                cacheService.put(cacheKey, allData, dailyDataTtl);
+                log.info("📦 Cache MISS, saved daily data: {}", cacheKey);
+            } catch (Exception e) {
+                log.warning("⚠️ Ошибка сохранения кеша DailyHistory: {}", e.getMessage());
+            }
         }
 
         return allData;
     }
 
-    /**
-     * Загружает минутные свечи для симуляции (БЕЗ кеширования)
-     */
-    /**
-     * Загружает минутные свечи для симуляции (БЕЗ кеширования)
-     */
     public Map<String, List<MEUniversal.MinuteCandle>> loadMinuteCandles(Connection conn,
                                                                          List<String> symbols,
                                                                          String dateFrom,
@@ -197,12 +189,12 @@ public class DataLoadService {
 
         String placeholders = String.join(",", Collections.nCopies(symbols.size(), "?"));
         String sql = String.format("""
-        SELECT symbol, begin_time, close
-        FROM minute_candles
-        WHERE symbol IN (%s)
-          AND toDate(begin_time) >= ? AND toDate(begin_time) <= ?
-        ORDER BY symbol, begin_time
-        """, placeholders);
+            SELECT symbol, begin_time, open, high, low, close
+            FROM minute_candles
+            WHERE symbol IN (%s)
+              AND toDate(begin_time) >= ? AND toDate(begin_time) <= ?
+            ORDER BY symbol, begin_time
+            """, placeholders);
 
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             int idx = 1;
@@ -218,10 +210,12 @@ public class DataLoadService {
                 while (rs.next()) {
                     String symbol = rs.getString("symbol");
                     long timestamp = rs.getTimestamp("begin_time").getTime();
+                    double open = rs.getDouble("open");
+                    double high = rs.getDouble("high");
+                    double low = rs.getDouble("low");
                     double close = rs.getDouble("close");
 
-                    // ИСПРАВЛЕНО: используем конструктор с long timestamp
-                    MEUniversal.MinuteCandle candle = new MEUniversal.MinuteCandle(symbol, close, timestamp);
+                    MEUniversal.MinuteCandle candle = new MEUniversal.MinuteCandle(symbol, open, high, low, close, timestamp);
                     allData.computeIfAbsent(symbol, k -> new ArrayList<>()).add(candle);
                 }
             }
@@ -230,9 +224,6 @@ public class DataLoadService {
         return allData;
     }
 
-    /**
-     * Получить все доступные символы (с кешированием)
-     */
     public List<String> getAvailableSymbols(Connection conn) {
         String cacheKey = "available-symbols";
 
@@ -262,9 +253,6 @@ public class DataLoadService {
         return symbols;
     }
 
-    /**
-     * Получить доступные даты для символа (с кешированием)
-     */
     public List<String> getAvailableDates(Connection conn, String symbol) {
         String cacheKey = "available-dates:" + symbol;
 
@@ -295,9 +283,6 @@ public class DataLoadService {
         return dates;
     }
 
-    /**
-     * Очистить кеш для символа
-     */
     public void evictCache(String symbol) {
         if (cacheEnabled && cacheService != null) {
             cacheService.evictByPattern("*" + symbol + "*");
@@ -305,9 +290,6 @@ public class DataLoadService {
         }
     }
 
-    /**
-     * Очистить весь кеш
-     */
     public void evictAllCache() {
         if (cacheEnabled && cacheService != null) {
             cacheService.evictByPattern("*");
@@ -320,9 +302,6 @@ public class DataLoadService {
                 String.join(",", symbols), fromDate, toDate);
     }
 
-    /**
-     * Проверяет, есть ли данные в таблице
-     */
     public boolean hasData(Connection conn, String tableName) {
         String sql = "SELECT COUNT(*) FROM " + tableName + " LIMIT 1";
         try (Statement stmt = conn.createStatement();
@@ -333,9 +312,6 @@ public class DataLoadService {
         }
     }
 
-    /**
-     * Получить минимальную и максимальную дату для символа
-     */
     public Map<String, String> getDateRange(Connection conn, String symbol) {
         Map<String, String> range = new HashMap<>();
         String sql = "SELECT MIN(date) as min_date, MAX(date) as max_date FROM daily_candles WHERE symbol = ?";
@@ -354,14 +330,15 @@ public class DataLoadService {
         return range;
     }
 
-    /**
-     * Внутренний класс для хранения дневных данных
-     */
+    // ===================================================================
+    // ВНУТРЕННИЙ КЛАСС DailyHistory
+    // ===================================================================
+
     public static class DailyHistory {
-        public final List<Double> highs = new ArrayList<>();
-        public final List<Double> lows = new ArrayList<>();
-        public final List<Double> closes = new ArrayList<>();
-        public final List<String> dates = new ArrayList<>();
+        public List<Double> highs = new ArrayList<>();
+        public List<Double> lows = new ArrayList<>();
+        public List<Double> closes = new ArrayList<>();
+        public List<String> dates = new ArrayList<>();
 
         public void add(String date, double high, double low, double close) {
             dates.add(date);
@@ -379,9 +356,6 @@ public class DataLoadService {
         }
     }
 
-    /**
-     * Загружает цены закрытия для всех символов и дат
-     */
     public Map<String, Map<String, BigDecimal>> loadDailyPrices(Connection conn,
                                                                 Set<String> symbols, String fromDate, String toDate) throws SQLException {
 
@@ -393,12 +367,12 @@ public class DataLoadService {
 
         String placeholders = String.join(",", Collections.nCopies(symbols.size(), "?"));
         String sql = String.format("""
-        SELECT symbol, date, close
-        FROM daily_candles
-        WHERE symbol IN (%s)
-          AND date >= ? AND date <= ?
-        ORDER BY symbol, date
-        """, placeholders);
+            SELECT symbol, date, close
+            FROM daily_candles
+            WHERE symbol IN (%s)
+              AND date >= ? AND date <= ?
+            ORDER BY symbol, date
+            """, placeholders);
 
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             int idx = 1;

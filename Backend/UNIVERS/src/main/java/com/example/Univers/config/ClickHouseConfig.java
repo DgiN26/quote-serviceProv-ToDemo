@@ -50,8 +50,6 @@ public class ClickHouseConfig {
             log.info("✅ ClickHouseConfig initialized with URL: {}", url);
         } catch (SQLException e) {
             log.error("❌ Failed to initialize ClickHouse data source: {}", e.getMessage());
-            log.warning("   ClickHouse may be unavailable. Check connection settings.");
-            // Не бросаем исключение, чтобы приложение всё равно стартовало
             this.dataSource = null;
             initialized = false;
         }
@@ -59,7 +57,7 @@ public class ClickHouseConfig {
 
     public Connection getConnection() throws SQLException {
         if (dataSource == null) {
-            throw new SQLException("ClickHouse data source is not initialized. Check configuration.");
+            throw new SQLException("ClickHouse data source is not initialized.");
         }
         return dataSource.getConnection();
     }

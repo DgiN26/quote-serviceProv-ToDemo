@@ -9,11 +9,9 @@ import org.springframework.data.redis.connection.Message;
 import org.springframework.data.redis.connection.MessageListener;
 import org.springframework.stereotype.Service;
 
-import java.sql.Connection;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class RedisTaskListener implements MessageListener {
@@ -54,11 +52,9 @@ public class RedisTaskListener implements MessageListener {
             System.out.println("   User ID: " + userId);
 
             // 1. Выполняем расчёт ВСЕХ стратегий
-            try (Connection conn = clickHouseConfig.getConnection()) {
-                orchestratorService.calculate(request, conn);
-            }
+            orchestratorService.calculate(request);
 
-            // 2. Получаем список всех стратегий из запроса (новый формат)
+            // 2. Получаем список всех стратегий из запроса
             List<StrategyConfig> strategies = request.getStrategies();
 
             if (strategies == null || strategies.isEmpty()) {
@@ -113,7 +109,6 @@ public class RedisTaskListener implements MessageListener {
         }
 
         try {
-            // Получаем список символов для этой стратегии
             List<String> strategyInstruments = request.getInstruments().stream()
                     .filter(strategyConfig::shouldProcessSymbol)
                     .collect(java.util.stream.Collectors.toList());

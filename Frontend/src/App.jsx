@@ -38,18 +38,29 @@ const App = () => {
     };
 
     const handleStrategyParamsConfirm = (values, enabled) => {
+        console.log("📥 StrategyParamsConfirm - values:", values);
+        console.log("📥 StrategyParamsConfirm - enabled:", enabled);
         setStrategyParams({ values, enabled });
         setScreen('createPortfolio');
     };
 
     const handleSubmit = async () => {
+        console.log("🚀 ===== SUBMIT START =====");
+        
         // Находим выбранную стратегию чтобы получить её sections
         const strategy = strategies.find(s => s.key === selectedStrategy);
+        console.log("📌 strategy:", strategy?.key);
+        
+        // ===== БЕРЁМ КАПИТАЛ ИЗ ПАРАМЕТРОВ СТРАТЕГИИ =====
+        const strategyCapital = strategyParams?.values?.['money_management.initial_capital'] || 1000000;
+        console.log("💰 strategyCapital:", strategyCapital);
         
         // Формируем полную конфигурацию секций со значениями из формы
         const sections = {};
         if (strategy?.sections && strategyParams?.values) {
             Object.entries(strategy.sections).forEach(([sectionKey, section]) => {
+                console.log(`📂 Обработка секции: ${sectionKey}`);
+                
                 sections[sectionKey] = {
                     ...section,
                     enabled: strategyParams.enabled[sectionKey] !== false
@@ -59,35 +70,46 @@ const App = () => {
                     sections[sectionKey].params = {};
                     Object.entries(section.params).forEach(([paramKey, paramConfig]) => {
                         const fullKey = `${sectionKey}.${paramKey}`;
-                        sections[sectionKey].params[paramKey] = 
-                            strategyParams.values[fullKey] ?? paramConfig.default;
+                        const value = strategyParams.values[fullKey] ?? paramConfig.default;
+                        sections[sectionKey].params[paramKey] = value;
+                        console.log(`   📊 ${fullKey} = ${value}`);
                     });
                 }
             });
         }
 
+        console.log("📦 Итоговые sections:", JSON.stringify(sections, null, 2));
+        console.log("📦 strategyParams.values:", strategyParams?.values);
+
+        // Формируем JSON
         const json = buildPortfolioJson({
             userId: USER_ID,
+            total_capital: strategyCapital,
+            capital_mode: "allocation",
             instruments: selectedInstruments,
             fromDate,
             tillDate,
             strategyKey: selectedStrategy,
+            allocation: 1.0,
             sections
         });
 
-        await sendPortfolio(json);
+        console.log("📤 Итоговый JSON:", JSON.stringify(json, null, 2));
 
-        // Добавляем портфель в список
-        const newPortfolio = {
-            id: Date.now(),
-            name: `Портфель ${portfolios.length + 1}`,
-            strategy: selectedStrategy,
-            userId: USER_ID,
-            json
-        };
-        setPortfolios([...portfolios, newPortfolio]);
+        const result = await sendPortfolio(json);
 
-        // Возвращаемся на главную
+        if (result.status === 'ok') {
+            const newPortfolio = {
+                id: Date.now(),
+                name: `Портфель ${portfolios.length + 1}`,
+                strategy: selectedStrategy,
+                userId: USER_ID,
+                taskId: result.taskId,
+                json
+            };
+            setPortfolios([...portfolios, newPortfolio]);
+        }
+
         setScreen('home');
     };
 

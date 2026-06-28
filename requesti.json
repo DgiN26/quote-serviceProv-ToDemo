@@ -1,10 +1,11 @@
 {
   "userId": "google_play_user_123460",
-  "total_capital": 1000000,
+  "total_capital": 100000,
   "capital_mode": "allocation",
   "from_date": "2024-04-14",
-  "till_date": "2026-04-15",
-  "instruments": ["SBER", "GAZP", "LKOH", "ROSN", "VTBR", "TATN", "NVTK", "PLZL", "MGNT", "MOEX",
+  "till_date": "2024-12-16",
+  "instruments": [
+    "SBER", "GAZP", "LKOH", "ROSN", "VTBR", "TATN", "NVTK", "PLZL", "MGNT", "MOEX",
     "CHMF", "GMKN", "MTSS", "SNGS", "TATNP", "YNDX", "AFKS", "ALRS", "BANE", "DSKY",
     "FEES", "FIVE", "HYDR", "IRAO", "MAGN", "MFON", "MVID", "NLMK", "PHOR", "PIKK",
     "POLY", "RASP", "RUAL", "SBERP", "SELG", "SGZH", "SIBN", "SMLT", "TRNFP", "UPRO",
@@ -16,23 +17,48 @@
     "ISKJ", "JNOS", "KAZT", "KBSB", "KBTK", "KDSB", "KLSB", "KLZC", "KMAZ", "KMEZ",
     "KOGK", "KRKN", "KROT", "KUZB", "LIFE", "LNZL", "LPSB", "LSRG", "LVHK", "MAGE",
     "MBNK", "MFGS", "MGTS", "MISB", "MRKZ", "MRKV", "MRSB", "MRKY", "MSRS", "MSTT",
-    "MTLR", "NAUK", "NFAZ", "NKNC", "NKSH", "NNSB", "NSVZ", "OGKB", "PMSB", "PRMB",
-    "RBCM", "RGSS", "RNFT", "TEST"],
+    "MTLR", "NAUK", "NFAZ", "NKNC", "NKSH", "NNSB", "NSVZ"
+  ],
   "strategies": [
     {
       "name": "rsi",
       "enabled": true,
       "allocation": 0.1,
       "instruments": ["ALL"],
-      "settings": {
+      "oscelytor": {
         "rsi_period": 14,
         "oversold": 30,
-        "overbought": 70
+        "overbought": 70,
+        "ma_period": 200
       },
-      "money_management": {
+      "trend": {
+        "enabled": true,
+        "trend_ma_period": 200
+      },
+      "lc": {
+        "enabled": true,
+        "divergence_lookback": 20,
+        "enable_divergence_signals": true,
+        "enable_zone_signals": true,
+        "enable_center_cross": true,
+        "filter_by_trend": true
+      },
+      "signal_priority": {
+        "first": "lc",
+        "second": "oscelytor",
+        "third": "trend"
+      },
+      "trend_filter": {
+        "enabled": true,
+        "bullish": "LONG_ONLY",
+        "bearish": "SHORT_ONLY",
+        "neutral": "BOTH"
+      },
+      "moneyManagement": {
         "position_size_percent": 2.0,
         "stop_loss_percent": 2.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 7
       },
       "entry": {
         "entry_at_first_minute": true,
@@ -45,15 +71,35 @@
       "enabled": true,
       "allocation": 0.1,
       "instruments": ["SBER", "GAZP", "LKOH"],
-      "settings": {
+      "oscelytor": {
         "fast_period": 12,
         "slow_period": 26,
         "signal_period": 9
       },
-      "money_management": {
+      "trend": {
+        "enabled": true,
+        "trend_period": 4
+      },
+      "lc": {
+        "enabled": true,
+        "divergence_lookback": 20
+      },
+      "signal_priority": {
+        "first": "lc",
+        "second": "oscelytor",
+        "third": "trend"
+      },
+      "trend_filter": {
+        "enabled": true,
+        "bullish": "LONG_ONLY",
+        "bearish": "SHORT_ONLY",
+        "neutral": "BOTH"
+      },
+      "moneyManagement": {
         "position_size_percent": 2.0,
         "stop_loss_percent": 2.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 5
       },
       "entry": {
         "entry_at_first_minute": true,
@@ -66,14 +112,34 @@
       "enabled": true,
       "allocation": 0.1,
       "instruments": ["SBER", "GAZP", "LKOH"],
-      "settings": {
+      "oscelytor": {
         "bb_period": 20,
-        "bb_k": 2.0
+        "bb_k": 2.0,
+        "atr_period": 14
       },
-      "money_management": {
+      "trend": {
+        "enabled": true,
+        "trend_ma_period": 200
+      },
+      "lc": {
+        "enabled": true
+      },
+      "signal_priority": {
+        "first": "lc",
+        "second": "oscelytor",
+        "third": "none"
+      },
+      "trend_filter": {
+        "enabled": true,
+        "bullish": "LONG_ONLY",
+        "bearish": "SHORT_ONLY",
+        "neutral": "BOTH"
+      },
+      "moneyManagement": {
         "position_size_percent": 2.0,
         "stop_loss_percent": 2.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 7
       },
       "entry": {
         "entry_at_first_minute": true,
@@ -86,16 +152,40 @@
       "enabled": true,
       "allocation": 0.1,
       "instruments": ["SBER", "GAZP", "LKOH"],
-      "settings": {
+      "oscelytor": {
         "k_period": 14,
         "d_period": 3,
+        "slow_percent": 3,
         "oversold": 20,
-        "overbought": 80
+        "overbought": 80,
+        "smoothing_type": "SMA"
       },
-      "money_management": {
+      "trend": {
+        "enabled": true,
+        "trend_period": 4,
+        "trend_smoothing": "SMA"
+      },
+      "lc": {
+        "enabled": true,
+        "divergence_lookback": 20,
+        "hidden_divergence": false
+      },
+      "signal_priority": {
+        "first": "lc",
+        "second": "oscelytor",
+        "third": "trend"
+      },
+      "trend_filter": {
+        "enabled": true,
+        "bullish": "LONG_ONLY",
+        "bearish": "SHORT_ONLY",
+        "neutral": "BOTH"
+      },
+      "moneyManagement": {
         "position_size_percent": 2.0,
         "stop_loss_percent": 2.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 5
       },
       "entry": {
         "entry_at_first_minute": true,
@@ -108,14 +198,30 @@
       "enabled": true,
       "allocation": 0.1,
       "instruments": ["ALL"],
-      "settings": {
+      "oscelytor": {
         "fast_period": 10,
         "slow_period": 40
       },
-      "money_management": {
+      "trend": {
+        "enabled": false
+      },
+      "lc": {
+        "enabled": true,
+        "cross_threshold_percent": 1.0
+      },
+      "signal_priority": {
+        "first": "lc",
+        "second": "none",
+        "third": "none"
+      },
+      "trend_filter": {
+        "enabled": false
+      },
+      "moneyManagement": {
         "position_size_percent": 2.0,
         "stop_loss_percent": 2.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 0
       },
       "entry": {
         "entry_at_first_minute": true,
@@ -128,14 +234,30 @@
       "enabled": true,
       "allocation": 0.1,
       "instruments": ["SBER", "GAZP", "LKOH"],
-      "settings": {
+      "oscelytor": {
         "adx_period": 14,
-        "trend_strong": 25.0
+        "trend_strong": 25.0,
+        "trend_weak": 20.0
       },
-      "money_management": {
+      "trend": {
+        "enabled": false
+      },
+      "lc": {
+        "enabled": false
+      },
+      "signal_priority": {
+        "first": "oscelytor",
+        "second": "none",
+        "third": "none"
+      },
+      "trend_filter": {
+        "enabled": false
+      },
+      "moneyManagement": {
         "position_size_percent": 2.0,
         "stop_loss_percent": 2.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 0
       },
       "entry": {
         "entry_at_first_minute": true,
@@ -148,15 +270,31 @@
       "enabled": true,
       "allocation": 0.1,
       "instruments": ["SBER", "GAZP", "LKOH"],
-      "settings": {
+      "oscelytor": {
         "tenkan_period": 9,
         "kijun_period": 26,
-        "senkou_b_period": 52
+        "senkou_b_period": 52,
+        "shift": 26
       },
-      "money_management": {
+      "trend": {
+        "enabled": false
+      },
+      "lc": {
+        "enabled": true
+      },
+      "signal_priority": {
+        "first": "oscelytor",
+        "second": "lc",
+        "third": "none"
+      },
+      "trend_filter": {
+        "enabled": false
+      },
+      "moneyManagement": {
         "position_size_percent": 2.0,
         "stop_loss_percent": 2.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 0
       },
       "entry": {
         "entry_at_first_minute": true,
@@ -169,15 +307,34 @@
       "enabled": true,
       "allocation": 0.1,
       "instruments": ["ALL"],
-      "settings": {
+      "oscelytor": {
         "kc_period": 20,
         "kc_multiplier": 1.5,
         "atr_period": 20
       },
-      "money_management": {
+      "trend": {
+        "enabled": true,
+        "trend_ma_period": 200
+      },
+      "lc": {
+        "enabled": true
+      },
+      "signal_priority": {
+        "first": "lc",
+        "second": "oscelytor",
+        "third": "none"
+      },
+      "trend_filter": {
+        "enabled": true,
+        "bullish": "LONG_ONLY",
+        "bearish": "SHORT_ONLY",
+        "neutral": "BOTH"
+      },
+      "moneyManagement": {
         "position_size_percent": 2.0,
         "stop_loss_percent": 2.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 7
       },
       "entry": {
         "entry_at_first_minute": false,
@@ -189,19 +346,34 @@
       "name": "turtle",
       "enabled": true,
       "allocation": 0.05,
-      "instruments": ["TEST"],
-      "settings": {
+      "instruments": ["SBER", "GAZP", "LKOH"],
+      "oscelytor": {
         "system1_entry": 20,
         "system1_exit": 10,
         "system2_entry": 55,
         "system2_exit": 20,
         "use_system1": true,
-        "use_system2": false
+        "use_system2": true
       },
-      "money_management": {
+      "trend": {
+        "enabled": false
+      },
+      "lc": {
+        "enabled": false
+      },
+      "signal_priority": {
+        "first": "oscelytor",
+        "second": "none",
+        "third": "none"
+      },
+      "trend_filter": {
+        "enabled": false
+      },
+      "moneyManagement": {
         "position_size_percent": 2.0,
         "stop_loss_percent": 2.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 0
       },
       "entry": {
         "entry_at_first_minute": false,
@@ -213,14 +385,32 @@
       "name": "elliott",
       "enabled": true,
       "allocation": 0.05,
-      "instruments": ["SBER", "GAZP", "LKOH"],
-      "settings": {
-        "min_wave_amplitude": 2.0
+      "instruments": ["SBER", "GAZP", "LKOH", "TATN"],
+      "oscelytor": {
+        "min_wave_lookback": 5,
+        "max_wave_lookback": 200,
+        "min_extreme_deviation": 0.01,
+        "min_wave_amplitude": 0.02
       },
-      "money_management": {
+      "trend": {
+        "enabled": false
+      },
+      "lc": {
+        "enabled": true
+      },
+      "signal_priority": {
+        "first": "lc",
+        "second": "none",
+        "third": "none"
+      },
+      "trend_filter": {
+        "enabled": false
+      },
+      "moneyManagement": {
         "position_size_percent": 1.0,
         "stop_loss_percent": 1.0,
-        "apply_commission": true
+        "apply_commission": true,
+        "max_holding_days": 0
       },
       "entry": {
         "entry_at_first_minute": true,

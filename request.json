@@ -6,7 +6,7 @@
           "FEES", "FIVE", "HYDR", "IRAO", "MAGN", "MFON", "MVID", "NLMK", "PHOR", "PIKK",
            "POLY", "RASP", "RUAL", "SBERP", "SELG", "SGZH", "SIBN", "SMLT", "TRNFP", "UPRO"],
   "from_date": "2024-04-14",
-  "till_date": "2026-04-15",
+  "till_date": "2024-11-15",
   "parameters": {
     
     "strategies": {
